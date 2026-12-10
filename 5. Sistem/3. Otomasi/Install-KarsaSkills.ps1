@@ -22,7 +22,7 @@ if (-not (Test-Path -LiteralPath $VaultSkills)) {
 }
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host " BRAIN OS STARTER - INSTALL GLOBAL RULES & SKILLS" -ForegroundColor Cyan
+Write-Host " KARSA - INSTALL GLOBAL RULES & SKILLS" -ForegroundColor Cyan
 Write-Host "====================================================" -ForegroundColor Cyan
 
 # 1. Sync modular Global Rules

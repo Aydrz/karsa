@@ -1,6 +1,6 @@
 ---
 name: user-profile
-description: "Use when grounding responses in the Vault owner's identity, working style, active projects, tech stack, communication preferences, document formatting rules, and Brain OS safety rules. Filled automatically during onboarding interview."
+description: "Use when grounding responses in the Vault owner's identity, working style, active projects, tech stack, communication preferences, document formatting rules, and Karsa safety rules. Filled automatically during onboarding interview."
 metadata:
   version: "1.0.0"
   last_updated: "2026-12-10"

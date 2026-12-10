@@ -14,4 +14,4 @@ review_cycle: weekly
 
 | Timestamp | AI Identity | Task Description | Process Skill Loaded | Domain Skill Loaded | Verification Exit Code |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-10 | Starter Init | Milestone #001: Inisialisasi Brain OS Starter (`ForDoc` + 26 repo upstream credits). | `verification-before-completion` | `ForDoc`, `user-profile` | Exit Code 0 |
+| 2026-12-10 | Starter Init | Milestone #001: Inisialisasi Karsa (`ForDoc` + 26 repo upstream credits). | `verification-before-completion` | `ForDoc`, `user-profile` | Exit Code 0 |

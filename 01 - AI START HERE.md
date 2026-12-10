@@ -1,5 +1,5 @@
 ---
-title: "AI Start Here - Brain OS Onboarding Entrypoint"
+title: "AI Start Here - Karsa Onboarding Entrypoint"
 type: system
 status: aktif
 area: sistem
@@ -11,7 +11,7 @@ source_of_truth: true
 review_cycle: on-change
 ---
 
-# 01 - AI START HERE (Brain OS Starter)
+# 01 - AI START HERE (Karsa)
 
 > **Pemilik Vault:** [DIISI SAAT ONBOARDING] | **AI Partner:** [DIISI SAAT ONBOARDING]
 > **Status Onboarding:** Jika masih berupa template, baca `ONBOARDING-PROMPT.md` dan wawancarai pengguna terlebih dahulu untuk mengisi seluruh identitas & preferensi!
@@ -25,4 +25,4 @@ review_cycle: on-change
 ## Ringkasan Cepat
 - **Topologi Folder:** `1. Proyek/`, `2. Kerja/`, `3. Referensi/`, `4. Memori/`, `5. Sistem/`, `6. Arsip/`, `.agents/`.
 - **Daftar Skill & Kredit:** 5 skill lokal bawaan (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`) + 58 skill pihak ketiga dari 26 repo GitHub (`CREDITS-AND-LICENSES.md`).
-- **Verifikasi Akhir:** Jalankan `5. Sistem/3. Otomasi/Tidy-Vault.ps1`, `Audit-BrainOS.ps1`, dan `Test-BrainOS.ps1` hingga `Exit Code 0`.
+- **Verifikasi Akhir:** Jalankan `5. Sistem/3. Otomasi/Tidy-Vault.ps1`, `Audit-Karsa.ps1`, dan `Test-Karsa.ps1` hingga `Exit Code 0`.

@@ -1,5 +1,5 @@
 ---
-title: "Protokol Memori Brain OS"
+title: "Protokol Memori Karsa"
 type: system
 status: aktif
 area: sistem

@@ -15,7 +15,7 @@ $sourcesPath = Join-Path $resolvedVault "5. Sistem\1. Konfigurasi\skill-sources.
 $skillsRoot = Join-Path $resolvedVault ".agents\skills"
 $globalSkillsRoot = Join-Path $env:USERPROFILE ".gemini\config\skills"
 $superpowersPluginDir = Join-Path $env:USERPROFILE ".gemini\config\plugins\superpowers\skills"
-$scratchRoot = Join-Path $env:TEMP "brain-os-starter-bootstrap"
+$scratchRoot = Join-Path $env:TEMP "karsa-bootstrap"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $gitExe = "git"
@@ -94,7 +94,7 @@ if (-not $SkipGlobalMirror -and -not (Test-Path -LiteralPath $globalSkillsRoot))
 }
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host " BRAIN OS STARTER - BOOTSTRAP 58 THIRD-PARTY SKILLS" -ForegroundColor Cyan
+Write-Host " KARSA - BOOTSTRAP 58 THIRD-PARTY SKILLS" -ForegroundColor Cyan
 Write-Host " Vault : $resolvedVault" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 

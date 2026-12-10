@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <title>Karsa - AI Personal Memory Vault</title>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17,19,24,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="#F6F4EE"/>
+  <rect width="1200" height="320" rx="20" fill="url(#g)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="rgba(17,19,24,0.12)" stroke-width="2"/>
+  <rect x="0" y="0" width="12" height="320" fill="#1E6BF1"/>
+  <g transform="translate(96, 62) scale(0.76)">
+    <path fill="#111318" d="M 56 28 L 88 28 L 88 228 L 36 228 L 36 48 Z"/>
+    <path fill="#1E6BF1" d="M 164 28 L 220 28 L 136 112 L 108 112 L 108 84 Z"/>
+    <path fill="#111318" d="M 108 128 L 154 128 L 220 228 L 162 228 L 108 148 Z"/>
+  </g>
+  <g transform="translate(324, 92) scale(0.92)" fill="#111318">
+    
+  <path d="M 0 0 L 20 0 L 20 38 L 58 0 L 82 0 L 42 40 L 82 88 L 56 88 L 20 46 L 20 88 L 0 88 Z"/>
+  <path fill-rule="evenodd" d="M 130 0 L 152 0 L 186 88 L 164 88 L 156 67 L 124 67 L 116 88 L 94 88 Z M 141 21 L 130 50 L 151 50 Z"/>
+  <path fill-rule="evenodd" d="M 202 0 L 254 0 C 272 0 284 11 284 27 C 284 40 276 49 263 53 L 284 88 L 260 88 L 241 56 L 222 56 L 222 88 L 202 88 Z M 222 17 L 222 39 L 250 39 C 258 39 263 35 263 28 C 263 21 258 17 250 17 Z"/>
+  <path d="M 304 64 L 323 61 C 325 69 332 73 343 73 C 354 73 360 69 360 62 C 360 56 355 53 341 51 L 333 49 C 313 46 304 37 304 24 C 304 9 318 -1 340 -1 C 362 -1 375 8 378 22 L 359 25 C 357 18 350 14 340 14 C 330 14 324 18 324 24 C 324 29 329 32 342 34 L 351 36 C 371 39 380 48 380 61 C 380 78 366 89 342 89 C 319 89 306 79 304 64 Z"/>
+  <path fill-rule="evenodd" d="M 432 0 L 454 0 L 488 88 L 466 88 L 458 67 L 426 67 L 418 88 L 396 88 Z M 443 21 L 432 50 L 453 50 Z"/>
+
+  </g>
+  <rect x="326" y="198" width="188" height="34" rx="6" fill="#111318"/>
+  <text x="342" y="220" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#F6F4EE">AI MEMORY VAULT</text>
+  <text x="532" y="220" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="500" fill="#475569">Offline-First Knowledge System  ·  63 Curated Skills  ·  ForDoc Inside</text>
+</svg>

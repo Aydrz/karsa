@@ -1,5 +1,5 @@
 ---
-title: "Skill Registry - Brain OS Skill Routing Directory"
+title: "Skill Registry - Karsa Skill Routing Directory"
 type: system
 status: aktif
 area: sistem
@@ -11,7 +11,7 @@ source_of_truth: true
 review_cycle: monthly
 ---
 
-# Skill Registry - Brain OS (63 Active Skills After Bootstrap)
+# Skill Registry - Karsa (63 Active Skills After Bootstrap)
 
 Direktori routing untuk **63 active skills** (`5` skill lokal bawaan di `.agents/skills/` + `58` skill pihak ketiga yang dipasang via `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` dari `26` repo GitHub). Lihat kredit & lisensi lengkap di [[CREDITS-AND-LICENSES]].
 

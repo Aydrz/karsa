@@ -1,6 +1,6 @@
 # Credits & Third-Party Skill Licenses
 
-**Brain OS Starter** memisahkan secara tegas antara template kerangka kerja lokal (MIT License) dan **58 skill open-source milik pihak ketiga dari 26 repositori GitHub upstream**.
+**Karsa** memisahkan secara tegas antara template kerangka kerja lokal (MIT License) dan **58 skill open-source milik pihak ketiga dari 26 repositori GitHub upstream**.
 
 Seluruh skill pihak ketiga **tidak** diklaim sebagai karya pemilik starter kit ini. Skrip `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` mengunduh masing-masing skill langsung dari repositori resmi pembuat aslinya agar atribusi, pembaruan, dan lisensi asli selalu terjaga.
 

@@ -16,7 +16,7 @@ $required = @(
     'GEMINI.md',
     'CLAUDE.md',
     '.gitignore',
-    '.agents/global-rules/brain-os-core.md',
+    '.agents/global-rules/karsa-core.md',
     '.agents/skills/ForDoc/SKILL.md',
     '.agents/skills/user-profile/SKILL.md',
     '.agents/skills/malingwarna/SKILL.md',
@@ -28,8 +28,8 @@ $required = @(
     '4. Memori/13-ai-telemetry-ledger.md',
     '5. Sistem/1. Konfigurasi/skill-sources.json',
     '5. Sistem/3. Otomasi/Bootstrap-Skills.ps1',
-    '5. Sistem/3. Otomasi/Install-AntigravitySkills.ps1',
-    '5. Sistem/3. Otomasi/Update-VaultAndSkills.ps1'
+    '5. Sistem/3. Otomasi/Install-KarsaSkills.ps1',
+    '5. Sistem/3. Otomasi/Update-KarsaSkills.ps1'
 )
 
 $fails = 0
@@ -60,5 +60,5 @@ foreach ($sm in (Get-ChildItem -Path (Join-Path $VaultPath '.agents/skills/*/SKI
 }
 
 if ($fails -gt 0) { exit 1 }
-Write-Host "[PASS] Brain OS Starter validation passed ($($required.Count) checks, 0 BOM, JSON valid)." -ForegroundColor Green
+Write-Host "[PASS] Karsa validation passed ($($required.Count) checks, 0 BOM, JSON valid)." -ForegroundColor Green
 exit 0

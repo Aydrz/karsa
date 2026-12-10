@@ -16,7 +16,7 @@ $resolvedVault = (Resolve-Path -LiteralPath $VaultPath).Path
 $sourcesPath = Join-Path $resolvedVault "5. Sistem\1. Konfigurasi\skill-sources.json"
 $skillsRoot = Join-Path $resolvedVault ".agents\skills"
 $globalSkillsRoot = Join-Path $env:USERPROFILE ".gemini\config\skills"
-$scratchRoot = Join-Path $env:TEMP "brain-os-skill-updates"
+$scratchRoot = Join-Path $env:TEMP "karsa-skill-updates"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $gitExe = "git"

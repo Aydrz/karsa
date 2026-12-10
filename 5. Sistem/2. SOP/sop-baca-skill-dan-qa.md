@@ -14,4 +14,4 @@ review_cycle: monthly
 
 1. Cek `4. Memori/08-skill-registry.md` lalu baca penuh `.agents/skills/<skill>/SKILL.md` (`<= 800` baris).
 2. Jika domain berubah di tengah percakapan, baca ulang skill domain baru tersebut.
-3. Setelah pekerjaan selesai, jalankan `Tidy-Vault.ps1`, `Audit-BrainOS.ps1`, dan `Test-BrainOS.ps1` hingga `Exit Code 0`.
+3. Setelah pekerjaan selesai, jalankan `Tidy-Vault.ps1`, `Audit-Karsa.ps1`, dan `Test-Karsa.ps1` hingga `Exit Code 0`.

@@ -74,8 +74,8 @@ Setiap pembelajaran diklasifikasikan ke dalam 4 pilar memori utama:
    - Pastikan format markdown rapi dan terstruktur.
 
 5. **Verifikasi & Sinkronisasi:**
-   - Jalankan `Test-BrainOS.ps1` atau `Lint-Constitution.ps1` jika memori sistem terpengaruh.
-   - Jalankan `Sync-BrainOS.ps1` untuk menjaga paritas lokal dan cloud mirror.
+   - Jalankan `Test-Karsa.ps1` atau `Lint-Constitution.ps1` jika memori sistem terpengaruh.
+   - Jalankan `Sync-Karsa.ps1` untuk menjaga paritas lokal dan cloud mirror.
 
 ---
 

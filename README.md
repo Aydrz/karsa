@@ -1,4 +1,19 @@
-# Brain OS Starter - AI Personal Memory Vault & 63-Skill Ecosystem
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/svg/karsa-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="brand/svg/karsa-banner-light.svg">
+    <img alt="Karsa - AI Personal Memory Vault" src="brand/svg/karsa-banner-dark.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Offline-First AI Personal Memory Vault &amp; 63-Skill Ecosystem</strong><br>
+  Satu sistem memori jangka panjang, aturan anti-slop, skill dokumen <code>ForDoc</code>, dan 63 skill lintas AI coding assistant.
+</p>
+
+---
+
+# Karsa - AI Personal Memory Vault & 63-Skill Ecosystem
 
 Starter kit (bibit) **offline-first AI Memory Vault** siap pakai untuk membangun sistem pengetahuan pribadi, manajemen proyek, memori sesi AI, aturan kerja anti-slop, dan ekosistem **63 agent skills** lintas AI coding assistant (**Antigravity, Claude Code, Cursor, Windsurf, Copilot, Cline, ChatGPT**).
 
@@ -29,15 +44,15 @@ Cukup clone repositori ini, jalankan 1 skrip bootstrap untuk menarik seluruh ski
 
 ### 1. Clone Repositori
 ```powershell
-git clone https://github.com/Aydrz/brain-os-starter.git "My-Brain-Vault"
-cd "My-Brain-Vault"
+git clone https://github.com/Aydrz/karsa.git "My-Karsa-Vault"
+cd "My-Karsa-Vault"
 ```
 
 ### 2. Pasang Seluruh 58 Skill Pihak Ketiga & Global Rules
 Jalankan sekali lewat PowerShell (membutuhkan Git):
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Bootstrap-Skills.ps1"
-powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Install-AntigravitySkills.ps1"
+powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Install-KarsaSkills.ps1"
 ```
 > Detail instalasi, prasyarat, cara update berkala, dan troubleshooting ada di [INSTALL.md](INSTALL.md).
 
@@ -45,11 +60,14 @@ powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Install-Antigra
 Buka folder Vault ini di **Antigravity / Cursor / Claude Code / Windsurf**, lalu salin prompt di [ONBOARDING-PROMPT.md](ONBOARDING-PROMPT.md). AI akan menanyakan data dirimu dalam 1 batch singkat dan langsung mengisi seluruh file memori serta `user-profile`.
 
 ## Perawatan & QA Bawaan
-- **Update seluruh 26 repo skill GitHub:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-VaultAndSkills.ps1"`
+- **Update seluruh 26 repo skill GitHub:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"`
 - **Rapikan indeks & whitespace:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Vault.ps1"`
-- **Audit broken link & metadata:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-BrainOS.ps1"`
-- **Validasi integritas Vault:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-BrainOS.ps1"`
+- **Audit broken link & metadata:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-Karsa.ps1"`
+- **Validasi integritas Vault:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-Karsa.ps1"`
 
 ## Kredit & Lisensi
 - Kerangka kerja starter kit, skrip otomasi, dan 5 skill lokal dirilis di bawah **MIT License** ([LICENSE](LICENSE)).
 - Seluruh **58 skill pihak ketiga** dari **26 repositori upstream** tetap tunduk pada lisensi dan hak cipta masing-masing pembuat aslinya. Daftar lengkap kredit, tautan resmi, dan lisensi tercantum di [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md).
+
+## Identitas Visual & Logo Kit
+Seluruh aset logo resmi **Karsa** (SVG, PNG resolusi tinggi, dark/light/mono, favicon & web icons) serta panduan pemakaian tersedia di folder [brand/](brand/) dan [BRAND-GUIDELINES.md](brand/BRAND-GUIDELINES.md).

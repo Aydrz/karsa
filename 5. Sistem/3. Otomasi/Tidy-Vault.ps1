@@ -19,7 +19,7 @@ review_cycle: weekly
 ---
 # Master Directory & Topology
 
-Peta otomatis seluruh catatan aktif Vault Brain OS.
+Peta otomatis seluruh catatan aktif Vault Karsa.
 "@
 
 $body = ""

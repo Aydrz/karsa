@@ -13,4 +13,4 @@ review_cycle: on-change
 # Konteks Percakapan Aktif
 
 ## Aktif & Menunggu Aksi
-- **Onboarding Vault:** Menunggu pemilik baru menjalankan `Bootstrap-Skills.ps1`, `Install-AntigravitySkills.ps1`, dan sesi wawancara dari `ONBOARDING-PROMPT.md`.
+- **Onboarding Vault:** Menunggu pemilik baru menjalankan `Bootstrap-Skills.ps1`, `Install-KarsaSkills.ps1`, dan sesi wawancara dari `ONBOARDING-PROMPT.md`.
