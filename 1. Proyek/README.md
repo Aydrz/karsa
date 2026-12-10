@@ -1,5 +1,5 @@
 ---
-title: "Project Index - Daftar Proyek Aktif"
+title: "Project Index - Active Projects"
 type: index
 status: aktif
 area: proyek
@@ -10,10 +10,10 @@ source_of_truth: true
 review_cycle: on-change
 ---
 
-# Daftar Proyek
+# Project index
 
-| Proyek | Kategori | Status | Tech Stack | Dokumentasi |
+| Project | Category | Status | Tech stack | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Contoh Proyek** | Template | Draft | - | [[1. Proyek/contoh-proyek/README|README]] |
+| **Sample Project** | Template | Draft | - | [[1. Proyek/contoh-proyek/README|README]] |
 
-*(Tambahkan proyek aktifmu saat sesi onboarding AI atau kapan pun memulai proyek baru.)*
+*(Add your active projects during the AI onboarding session or whenever you start a new project.)*

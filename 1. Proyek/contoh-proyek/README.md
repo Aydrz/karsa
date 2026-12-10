@@ -1,5 +1,5 @@
 ---
-title: "Contoh Proyek - Template Dokumentasi Proyek"
+title: "Sample Project - Project Documentation Template"
 type: project
 status: draft
 area: proyek
@@ -10,16 +10,18 @@ source_of_truth: true
 review_cycle: on-change
 ---
 
-# Contoh Proyek (Template)
+# Sample project (template)
 
-- **Tujuan:** Jelaskan masalah yang diselesaikan proyek ini dalam 1-2 kalimat.
-- **Lokasi Lokal:** `[Isi path folder lokal]`
-- **Repositori Git:** `[Private/Public - URL opsional]`
-- **Tech Stack:** `[Contoh: Next.js, TypeScript, Tailwind CSS, PostgreSQL]`
-- **Status Terkini:** `[Draft / Aktif / Live / Selesai]`
+- **Goal:** Describe the problem this project solves in one or two sentences.
+- **Local path:** `[Fill in local folder path]`
+- **Git repository:** `[Private/Public - optional URL]`
+- **Tech stack:** `[Example: Next.js, TypeScript, Tailwind CSS, PostgreSQL]`
+- **Current status:** `[Draft / Active / Live / Completed]`
 
-## Keputusan Arsitektur Penting
-- Catat keputusan teknis utama agar AI tidak mengulang diskusi lama.
+## Architectural decisions
 
-## Tugas Berikutnya
-- [ ] Ganti template ini dengan proyek pertamamu.
+- Record key technical decisions here so your AI assistant does not repeat settled discussions.
+
+## Next tasks
+
+- [ ] Replace this template with your first project.

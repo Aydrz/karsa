@@ -1,5 +1,5 @@
 ---
-title: "Area Kerja & Operasional"
+title: "Work and Operations Area"
 type: index
 status: aktif
 area: kerja
@@ -10,6 +10,6 @@ source_of_truth: true
 review_cycle: monthly
 ---
 
-# 2. Kerja
+# 2. Kerja (Work and operations)
 
-Simpan catatan pekerjaan kantor, freelance, bisnis, SOP operasional, atau perencanaan keuangan pribadi di folder ini (khusus di Vault pribadimu, jangan pernah push data sensitif ke repo publik).
+Store day-job notes, freelance work, business SOPs, or private financial planning here inside your personal vault. Never push sensitive notes or credentials to a public repository.

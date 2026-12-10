@@ -7,67 +7,85 @@
 </p>
 
 <p align="center">
-  <strong>Offline-First AI Personal Memory Vault &amp; 63-Skill Ecosystem</strong><br>
-  Satu sistem memori jangka panjang, aturan anti-slop, skill dokumen <code>ForDoc</code>, dan 63 skill lintas AI coding assistant.
+  <strong>Offline-first AI personal memory vault and 63-skill ecosystem</strong><br>
+  Long-term AI memory, anti-slop rules, the <code>ForDoc</code> document engine, and 63 curated skills across AI coding assistants.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Aydrz/karsa/releases/latest">
+    <img src="https://img.shields.io/badge/Download-Karsa%20v1.0.0%20Starter%20ZIP-1e6bf1?style=for-the-badge" alt="Download Karsa v1.0.0 Starter ZIP" />
+  </a>
 </p>
 
 ---
 
-# Karsa - AI Personal Memory Vault & 63-Skill Ecosystem
+# Karsa
 
-Starter kit (bibit) **offline-first AI Memory Vault** siap pakai untuk membangun sistem pengetahuan pribadi, manajemen proyek, memori sesi AI, aturan kerja anti-slop, dan ekosistem **63 agent skills** lintas AI coding assistant (**Antigravity, Claude Code, Cursor, Windsurf, Copilot, Cline, ChatGPT**).
+Karsa is an offline-first starter kit for running a personal AI memory vault. It stores project context, session history, writing rules, and 63 agent skills in plain local files that work across Antigravity, Claude Code, Cursor, Windsurf, GitHub Copilot, Cline, and ChatGPT.
 
-Cukup clone repositori ini, jalankan 1 skrip bootstrap untuk menarik seluruh skill open-source langsung dari author aslinya, lalu tempel prompt wawancara onboarding agar AI mengisi seluruh Vault sesuai identitas, pekerjaan, kampus, dan proyek milikmu.
+Download the latest release ZIP or clone the repository, run one PowerShell bootstrap script to pull all third-party skills directly from their original authors, then paste the onboarding prompt so your AI assistant fills the vault with your profile, preferences, and active projects.
 
-## Fitur Utama
-- **Struktur Vault Rapi Berurutan (`1..6`):** Topologi bersih tanpa angka lompat (`01 - AI START HERE.md`, `02 - MASTER DIRECTORY.md`, `1. Proyek/` s.d. `6. Arsip/`).
-- **Wawancara Onboarding Otomatis (`ONBOARDING-PROMPT.md`):** AI akan mewawancarai pemilik baru secara terstruktur lalu mengisi identitas, preferensi, gaya bahasa, dan daftar proyek secara otomatis.
-- **Skill `ForDoc` Bawaan:** Mesin dokumen formal/akademik native `.docx`/`.pdf` (standar pengetikan karya ilmiah `A4`, margin `4-4-3-3 cm`, TNR 12 pt, 5-Tier QA) + alur pembuatan & eksekusi PRD tugas aplikasi, dapat disesuaikan dengan pedoman kampus/instansi mana pun.
-- **Ekosistem 63 Skill Terkurasi + Atribusi Transparan:** 5 skill lokal bawaan (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`) + **58 skill open-source dari 26 repo GitHub** (`unslop` wajib UI, `hyperframes` 6 Core Skills video, `superpowers` 15 skill engineering, `impeccable`, `antislop` 7/7, `design-md-catalog` 134 brand, `shadcn`, `playwright-cli`, `supabase`, `craft-anything`, `logo-design`, `brand-identity`, `manim`, `remotion`, `onetake`, dll.). Lihat kredit lengkap di [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md).
-- **Auto-Update & QA Otomatis:** Skrip PowerShell portabel (`$env:USERPROFILE`, skip Git LFS otomatis, anti-BOM, anti-jargon, cek broken links, dan paritas global).
-- **Zero Vendor Lock-In:** Satu sumber aturan utama di `AGENTS.md` dengan adapter tipis untuk `GEMINI.md`, `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`, dan `.github/copilot-instructions.md`.
+## What is included
 
-## Struktur Folder
-| Lokasi | Fungsi |
+- **Ordered vault topology (`1..6`):** Clean numbered directories (`01 - AI START HERE.md`, `02 - MASTER DIRECTORY.md`, `1. Proyek/` through `6. Arsip/`) with no skipped numbers.
+- **Guided onboarding interview (`ONBOARDING-PROMPT.md`):** A single prompt that has your AI ask for your background, communication style, and projects, then write your memory files and `user-profile` automatically.
+- **Built-in `ForDoc` skill:** Produces native `.docx` and `.pdf` academic or formal documents (default `A4`, `4-4-3-3 cm` margins, Times New Roman `12 pt`, 5-tier QA) and guides 7-section PRD planning and execution for software projects. Campus or institutional guidelines always override the built-in preset.
+- **63 curated skills with full attribution:** Five local skills (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`) plus 58 open-source skills from 26 upstream GitHub repositories (`unslop` for UI, `hyperframes` 6 core video skills, `superpowers` 15 engineering skills, `impeccable`, `antislop` 7/7, `design-md-catalog` with 134 brand specs, `shadcn`, `playwright-cli`, `supabase`, `craft-anything`, `logo-design`, `brand-identity`, `manim`, `remotion`, `onetake`, and more). See [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md) for every author, link, and license.
+- **Portable maintenance and QA scripts:** PowerShell tooling using `$env:USERPROFILE` with automatic Git LFS skip, UTF-8 BOM checks, broken-link audits, and global skill parity verification.
+- **Single source of rules across editors:** Core rules live in `AGENTS.md` with thin adapters for `GEMINI.md`, `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`, and `.github/copilot-instructions.md`.
+
+## Folder structure
+
+| Path | Purpose |
 | :--- | :--- |
-| `01 - AI START HERE.md` | Pintu masuk utama yang pertama dibaca AI setiap sesi baru. |
-| `02 - MASTER DIRECTORY.md` | Peta indeks otomatis seluruh catatan Vault (digenerate `Tidy-Vault.ps1`). |
-| `1. Proyek/` | Sumber fakta primer setiap proyek (`README.md`, `CONTEXT.md`, arsitektur). |
-| `2. Kerja/` | Catatan operasional kerja, layanan, klien, atau perencanaan pribadi. |
-| `3. Referensi/` | Glosarium istilah kanonis dan referensi teknis lintas proyek. |
-| `4. Memori/` | Memori inti AI (`01`..`13`), audit, ringkasan proyek, dan template. |
-| `5. Sistem/` | Konfigurasi (`skill-sources.json`, konstitusi), SOP, dan skrip otomasi PowerShell. |
-| `6. Arsip/` | Penyimpanan riwayat sesi lama & skill lama (tidak dibaca sebagai status aktif). |
-| `.agents/` | Skill lokal (`ForDoc`, `user-profile`, dll.), aturan Vault, dan template Global Rules. |
+| `01 - AI START HERE.md` | Entry point that the AI reads first at the start of every session. |
+| `02 - MASTER DIRECTORY.md` | Auto-generated index of all notes in the vault (built by `Tidy-Vault.ps1`). |
+| `1. Proyek/` | Primary source of truth for each project (`README.md`, `CONTEXT.md`, architecture notes). |
+| `2. Kerja/` | Work notes, client operations, SOPs, and private planning. |
+| `3. Referensi/` | Canonical glossary and technical references shared across projects. |
+| `4. Memori/` | Core AI memory files (`01` through `13`), audit reports, project summaries, and templates. |
+| `5. Sistem/` | Configuration (`skill-sources.json`, vault constitution), SOPs, and PowerShell automation scripts. |
+| `6. Arsip/` | Archived session logs and retired skills (kept out of active context). |
+| `.agents/` | Local skills (`ForDoc`, `user-profile`, and others), vault rules, and global rule templates. |
 
-## Quickstart (3 Langkah)
+## Quickstart
 
-### 1. Clone Repositori
+### 1. Download or clone
+
+Download `Karsa-v1.0.0-Starter.zip` from the [latest release](https://github.com/Aydrz/karsa/releases/latest) and extract it, or clone with Git:
+
 ```powershell
 git clone https://github.com/Aydrz/karsa.git "My-Karsa-Vault"
 cd "My-Karsa-Vault"
 ```
 
-### 2. Pasang Seluruh 58 Skill Pihak Ketiga & Global Rules
-Jalankan sekali lewat PowerShell (membutuhkan Git):
+### 2. Install the 58 upstream skills and global rules
+
+Run both scripts once in PowerShell (requires Git):
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Bootstrap-Skills.ps1"
 powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Install-KarsaSkills.ps1"
 ```
-> Detail instalasi, prasyarat, cara update berkala, dan troubleshooting ada di [INSTALL.md](INSTALL.md).
 
-### 3. Jalankan Wawancara Onboarding dengan AI
-Buka folder Vault ini di **Antigravity / Cursor / Claude Code / Windsurf**, lalu salin prompt di [ONBOARDING-PROMPT.md](ONBOARDING-PROMPT.md). AI akan menanyakan data dirimu dalam 1 batch singkat dan langsung mengisi seluruh file memori serta `user-profile`.
+Prerequisites, update schedules, and troubleshooting notes are documented in [INSTALL.md](INSTALL.md).
 
-## Perawatan & QA Bawaan
-- **Update seluruh 26 repo skill GitHub:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"`
-- **Rapikan indeks & whitespace:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Vault.ps1"`
-- **Audit broken link & metadata:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-Karsa.ps1"`
-- **Validasi integritas Vault:** `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-Karsa.ps1"`
+### 3. Run the AI onboarding interview
 
-## Kredit & Lisensi
-- Kerangka kerja starter kit, skrip otomasi, dan 5 skill lokal dirilis di bawah **MIT License** ([LICENSE](LICENSE)).
-- Seluruh **58 skill pihak ketiga** dari **26 repositori upstream** tetap tunduk pada lisensi dan hak cipta masing-masing pembuat aslinya. Daftar lengkap kredit, tautan resmi, dan lisensi tercantum di [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md).
+Open the vault folder in Antigravity, Cursor, Claude Code, or Windsurf, then paste the prompt from [ONBOARDING-PROMPT.md](ONBOARDING-PROMPT.md). The assistant will ask for your details in one short batch and populate your memory files and `user-profile`.
 
-## Identitas Visual & Logo Kit
-Seluruh aset logo resmi **Karsa** (SVG, PNG resolusi tinggi, dark/light/mono, favicon & web icons) serta panduan pemakaian tersedia di folder [brand/](brand/) dan [BRAND-GUIDELINES.md](brand/BRAND-GUIDELINES.md).
+## Built-in maintenance and QA
+
+- Update all 26 upstream GitHub skill repositories: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"`
+- Rebuild the directory index and trim whitespace: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Vault.ps1"`
+- Check broken wikilinks and metadata: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-Karsa.ps1"`
+- Run vault integrity validation: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-Karsa.ps1"`
+
+## Brand identity and logo kit
+
+Production **Karsa Fold** brand assets (master SVGs, retina PNGs in dark, light, and mono variants, favicons, web manifest, and usage guidelines) live in [brand/](brand/) and [BRAND-GUIDELINES.md](brand/BRAND-GUIDELINES.md), or as a standalone download (`Karsa-v1.0.0-Brand-Kit.zip`) on the [Releases page](https://github.com/Aydrz/karsa/releases/latest).
+
+## Credits and license
+
+- The starter kit structure, automation scripts, brand assets, and 5 local skills are released under the **MIT License** ([LICENSE](LICENSE)).
+- All 58 third-party skills from the 26 upstream repositories remain under their original authors' copyrights and licenses. Full attribution is listed in [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md).
