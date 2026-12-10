@@ -1,0 +1,119 @@
+[CmdletBinding()]
+param(
+    [string]$VaultPath = "",
+    [switch]$CheckOnly,
+    [switch]$ForceSync,
+    [string]$SkillFilter = ""
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+if (-not $VaultPath) {
+    $VaultPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+}
+$resolvedVault = (Resolve-Path -LiteralPath $VaultPath).Path
+$sourcesPath = Join-Path $resolvedVault "5. Sistem\1. Konfigurasi\skill-sources.json"
+$skillsRoot = Join-Path $resolvedVault ".agents\skills"
+$globalSkillsRoot = Join-Path $env:USERPROFILE ".gemini\config\skills"
+$scratchRoot = Join-Path $env:TEMP "brain-os-skill-updates"
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+$gitExe = "git"
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    $gitCandidate = "C:\Program Files\Git\cmd\git.exe"
+    if (Test-Path -LiteralPath $gitCandidate) { $gitExe = $gitCandidate }
+    else { Write-Error "git.exe tidak ditemukan."; exit 1 }
+}
+
+function Remove-DirSafe {
+    param([string]$PathToRemove)
+    if (-not (Test-Path -LiteralPath $PathToRemove)) { return }
+    try { Remove-Item -LiteralPath $PathToRemove -Recurse -Force -ErrorAction Stop }
+    catch {
+        $longPath = if ($PathToRemove -notlike '\\?\*') { "\\?\$PathToRemove" } else { $PathToRemove }
+        cmd.exe /c "rmdir /s /q `"$longPath`"" 2>&1 | Out-Null
+    }
+}
+
+function Invoke-GitSafe {
+    param([string[]]$GitArgs)
+    $prevPref = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $prevLfs = $env:GIT_LFS_SKIP_SMUDGE; $env:GIT_LFS_SKIP_SMUDGE = '1'
+    try {
+        $out = & $gitExe @GitArgs 2>&1
+        return @{ Code = $LASTEXITCODE; Output = (($out | Out-String).Trim()) }
+    } finally {
+        if ($null -eq $prevLfs) { Remove-Item Env:GIT_LFS_SKIP_SMUDGE -ErrorAction SilentlyContinue } else { $env:GIT_LFS_SKIP_SMUDGE = $prevLfs }
+        $ErrorActionPreference = $prevPref
+    }
+}
+
+$registry = [System.IO.File]::ReadAllText($sourcesPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+$nowIso = (Get-Date).ToString("yyyy-MM-dd HH:mm")
+$todayIso = (Get-Date).ToString("yyyy-MM-dd")
+
+$checked = 0; $upToDate = 0; $updated = 0; $failed = 0
+foreach ($prop in $registry.repos.PSObject.Properties) {
+    $slug = $prop.Name; $entry = $prop.Value
+    if ($SkillFilter -and $slug -notlike "*$SkillFilter*" -and -not ($entry.skills -like "*$SkillFilter*")) { continue }
+    $checked++
+    $ls = Invoke-GitSafe -GitArgs @('ls-remote', $entry.url, $entry.branch)
+    if ($ls.Code -ne 0 -or -not $ls.Output) {
+        $failed++; Write-Host " [WARN] $slug : gagal cek remote" -ForegroundColor Red; continue
+    }
+    $remoteSha = (($ls.Output.Split("`n")[0].Trim()) -split "\s+")[0].Trim()
+    $entry.last_checked = $nowIso
+    if (-not $ForceSync -and $entry.last_sha -eq $remoteSha) {
+        $upToDate++; Write-Host " [OK]   $slug (up-to-date)" -ForegroundColor Green; continue
+    }
+    Write-Host " [NEW]  $slug -> $($remoteSha.Substring(0, [Math]::Min(10, $remoteSha.Length))) ($($entry.update_mode))" -ForegroundColor Yellow
+    if ($CheckOnly) { continue }
+    if ($entry.update_mode -eq "check_commit") {
+        $entry.last_sha = $remoteSha
+        $updated++
+        continue
+    }
+    if (-not (Test-Path -LiteralPath $scratchRoot)) { New-Item -ItemType Directory -Path $scratchRoot -Force | Out-Null }
+    $tmp = Join-Path $scratchRoot ($slug -replace '[^A-Za-z0-9_-]', '_')
+    Remove-DirSafe -PathToRemove $tmp
+    $cl = Invoke-GitSafe -GitArgs @('-c', 'filter.lfs.smudge=', '-c', 'filter.lfs.process=', '-c', 'filter.lfs.required=false', '-c', 'core.longpaths=true', 'clone', '--quiet', '--depth', '1', '--single-branch', $entry.url, $tmp)
+    if ($cl.Code -eq 0) {
+        $repoMap = if ($entry.PSObject.Properties.Name -contains 'path_map') { $entry.path_map } else { $null }
+        foreach ($sk in $entry.skills) {
+            $src = $null
+            if ($null -ne $repoMap -and $repoMap.PSObject.Properties.Name -contains $sk) {
+                $cand = Join-Path $tmp ($repoMap.$sk -replace '/', '\')
+                if (Test-Path -LiteralPath (Join-Path $cand "SKILL.md")) { $src = $cand }
+            }
+            if (-not $src) {
+                foreach ($c in @((Join-Path $tmp "skills\$sk"), (Join-Path $tmp ".agents\skills\$sk"), (Join-Path $tmp $sk), $tmp)) {
+                    if (Test-Path -LiteralPath (Join-Path $c "SKILL.md")) { $src = $c; break }
+                }
+            }
+            if ($src) {
+                $dst = Join-Path $skillsRoot $sk
+                if (-not (Test-Path -LiteralPath $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }
+                foreach ($f in (Get-ChildItem -LiteralPath $src -Recurse -File | Where-Object { $_.FullName -notmatch '\\(\.git|cases|examples|evals)\\' -and $_.Name -notin @('.DS_Store', 'Thumbs.db', 'desktop.ini') })) {
+                    $rel = $f.FullName.Substring((Get-Item -LiteralPath $src).FullName.TrimEnd('\', '/').Length).TrimStart('\', '/')
+                    $tf = Join-Path $dst $rel
+                    $tp = Split-Path -Parent $tf
+                    if (-not (Test-Path -LiteralPath $tp)) { New-Item -ItemType Directory -Path $tp -Force | Out-Null }
+                    Copy-Item -LiteralPath $f.FullName -Destination $tf -Force
+                }
+            }
+        }
+        $entry.last_sha = $remoteSha
+        $entry.last_updated = $todayIso
+        $updated++
+    } else {
+        $failed++
+    }
+    Remove-DirSafe -PathToRemove $tmp
+}
+Remove-DirSafe -PathToRemove $scratchRoot
+$registry.updated = $todayIso
+[System.IO.File]::WriteAllText($sourcesPath, (($registry | ConvertTo-Json -Depth 8) + "`n"), $utf8NoBom)
+Write-Host "`nRingkasan: Dicek=$checked | Terbaru=$upToDate | Diperbarui=$updated | Gagal=$failed" -ForegroundColor Cyan
+if ($failed -gt 0) { exit 1 }
+exit 0

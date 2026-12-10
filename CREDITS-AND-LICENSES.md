@@ -1,0 +1,49 @@
+# Credits & Third-Party Skill Licenses
+
+**Brain OS Starter** memisahkan secara tegas antara template kerangka kerja lokal (MIT License) dan **58 skill open-source milik pihak ketiga dari 26 repositori GitHub upstream**.
+
+Seluruh skill pihak ketiga **tidak** diklaim sebagai karya pemilik starter kit ini. Skrip `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` mengunduh masing-masing skill langsung dari repositori resmi pembuat aslinya agar atribusi, pembaruan, dan lisensi asli selalu terjaga.
+
+## 1. Skill Bawaan Starter Kit (5 Skill Lokal)
+| No | Skill | Keterangan | Lisensi |
+| :--- | :--- | :--- | :--- |
+| 1 | `ForDoc` | Mesin dokumen formal/akademik native `.docx`/`.pdf` + partner studi & PRD tugas (universal, configurable). | MIT |
+| 2 | `user-profile` | Template profil pemilik Vault (otomatis diisi AI lewat wawancara onboarding). | MIT |
+| 3 | `malingwarna` | Analisis warna foto referensi ke preset Lightroom `.xmp` & 3D LUT `.cube` secara offline. | MIT |
+| 4 | `learn` | Protokol penyimpanan pelajaran dan koreksi berulang ke memori jangka panjang Vault. | MIT |
+| 5 | `framer-motion-react` | Pola animasi React/Next.js SSR-safe dengan Framer Motion. | MIT |
+
+## 2. Daftar Lengkap 26 Repositori Skill Pihak Ketiga (58 Skill)
+| No | Repositori GitHub Resmi | Pembuat / Maintainer | Lisensi | Skill Terpasang | Ringkasan |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent (obra) | MIT | `brainstorming`, `diagnosing-superpowers`, `dispatching-parallel-agents`, `executing-plans`, `finishing-a-development-branch`, `receiving-code-review`, `requesting-code-review`, `subagent-driven-development`, `systematic-debugging`, `test-driven-development`, `using-git-worktrees`, `using-superpowers`, `verification-before-completion`, `writing-plans`, `writing-skills` | 15 process & engineering workflow skills (brainstorming, TDD, debugging, planning, verification) |
+| 2 | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) | Miqdad Badjuber | MIT / Upstream | `antislop`, `antislop-code`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-ui`, `antislop-pixel` | 7 UI, copywriting, accessibility, mobile layout, code hygiene, and pixel reproduction skills |
+| 3 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 / Upstream | `impeccable` | Frontend design critique, polish, hardening, and design system craft |
+| 4 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx | Upstream | `design-taste-frontend` | Design taste & modern visual refinement guidance (`design-taste-frontend`) |
+| 5 | [blader/humanizer](https://github.com/blader/humanizer) | Siqi Chen (blader) | MIT / Upstream | `humanizer` | Natural prose rewriting to eliminate AI writing patterns |
+| 6 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | Vincentwei1021 | Upstream | `video-shotcraft` | Shot-card choreography & programmatic video craft |
+| 7 | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Remotion Team | Upstream | `remotion-best-practices` | Official best practices for React-based Remotion video production |
+| 8 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Vercel Labs | MIT / Apache-2.0 | `vercel-react-best-practices` | React & Next.js performance optimization rules (`vercel-react-best-practices`) |
+| 9 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Supabase | Apache-2.0 | `supabase`, `supabase-postgres-best-practices` | Supabase workflow & PostgreSQL performance/RLS best practices |
+| 10 | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic | Apache-2.0 / Source-Available | `docx`, `xlsx`, `pptx`, `pdf`, `frontend-design` | Official document & frontend skills (`docx`, `xlsx`, `pptx`, `pdf`, `frontend-design`) |
+| 11 | [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT / Upstream | `handoff` | Compact session state handoff packet skill (`handoff`) |
+| 12 | [199-biotechnologies/claude-deep-research-skill](https://github.com/199-biotechnologies/claude-deep-research-skill) | 199 Biotechnologies | MIT / Upstream | `deep-research` | Structured multi-source research & synthesis (`deep-research`) |
+| 13 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | VoltAgent Community | MIT / Upstream | `design-md-catalog` | Catalog of 134 production `DESIGN.md` design token references (`design-md-catalog`) |
+| 14 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | shadcn | MIT | `shadcn` | Official shadcn/ui component, preset, and registry management skill |
+| 15 | [storytold/craft-anything](https://github.com/storytold/craft-anything) | storytold | Upstream | `craft-anything` | Evidence-based binary/app/web analysis and recreation skill (`craft-anything`) |
+| 16 | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Microsoft | Apache-2.0 | `playwright-cli` | Headless browser automation and UI testing via Playwright CLI |
+| 17 | [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | zhuyansen | MIT / Upstream | `video-skills-catalog` | Curated catalog of 600+ open-source video agent skills (`video-skills-catalog`) |
+| 18 | [feitangyuan/onetake](https://github.com/feitangyuan/onetake) | feitangyuan | Upstream | `onetake` | Continuous single-take motion video composition & rhythm craft |
+| 19 | [adithya-s-k/manim_skill](https://github.com/adithya-s-k/manim_skill) | Adithya S Kolavi | MIT / Upstream | `manim-composer`, `manimce-best-practices`, `manimgl-best-practices` | 3 mathematical & explainer animation skills (`manim-composer`, `manimce-best-practices`, `manimgl-best-practices`) |
+| 20 | [diffusionstudio/lottie](https://github.com/diffusionstudio/lottie) | Diffusion Studio | MIT / Upstream | `text-to-lottie` | Programmatic Lottie/Bodymovin JSON motion graphics (`text-to-lottie`) |
+| 21 | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | Kaan Kiziltug | Upstream | `logo-design` | SVG logo design system & curated vector mark library (`logo-design`) |
+| 22 | [fatihaydost/brand-identity-skill](https://github.com/fatihaydost/brand-identity-skill) | Fatih Aydost | Upstream | `brand-identity` | End-to-end brand identity system, contrast & typography verification (`brand-identity`) |
+| 23 | [nolangz/pixel2motion](https://github.com/nolangz/pixel2motion) | nolangz | Upstream | `pixel2motion` | Logo vectorization and HTML motion animation (`pixel2motion`) |
+| 24 | [social-media-skills/ai-clipping-skill](https://github.com/social-media-skills/ai-clipping-skill) | social-media-skills | Upstream | `ai-clipping-skill` | Automated vertical social video clipping pipeline (`ai-clipping-skill`) |
+| 25 | [heydamir/unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky (@heydamir) | CC-BY-4.0 (attribution required) | `unslop` | Mandatory 9-pass UI anti-slop redline and design craft skill (`unslop`) |
+| 26 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | HeyGen | Apache-2.0 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` | 6 Core Skills for deterministic HTML-to-MP4 video rendering (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`) |
+
+## 3. Catatan Atribusi Penting
+- **`heydamir/unslop` (`CC-BY-4.0`):** Karya Damir Sokolovsky (`https://x.com/heydamir`, `https://heydamir.design/unslop`). Wajib mempertahankan kredit pembuat asli pada setiap salinan atau adaptasi.
+- **`heygen-com/hyperframes` (`Apache-2.0`):** Karya HeyGen. Skrip bootstrap otomatis menonaktifkan Git LFS (`GIT_LFS_SKIP_SMUDGE=1`) agar hanya mengambil folder 6 Core Skills yang ringan.
+- Setiap pengguna wajib mematuhi ketentuan lisensi masing-masing repositori upstream di atas saat menggunakan, memodifikasi, atau mendistribusikan ulang skill terkait.

@@ -1,0 +1,392 @@
+{
+    "schema_version": 1,
+    "updated": "2026-12-10",
+    "repos": {
+        "obra/superpowers": {
+            "url": "https://github.com/obra/superpowers.git",
+            "branch": "HEAD",
+            "last_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "sync_dir",
+            "skills": [
+                "brainstorming",
+                "diagnosing-superpowers",
+                "dispatching-parallel-agents",
+                "executing-plans",
+                "finishing-a-development-branch",
+                "receiving-code-review",
+                "requesting-code-review",
+                "subagent-driven-development",
+                "systematic-debugging",
+                "test-driven-development",
+                "using-git-worktrees",
+                "using-superpowers",
+                "verification-before-completion",
+                "writing-plans",
+                "writing-skills"
+            ],
+            "author": "Jesse Vincent (obra)",
+            "license": "MIT"
+        },
+        "miqdadbadjuber/anti-slop": {
+            "url": "https://github.com/miqdadbadjuber/anti-slop.git",
+            "branch": "HEAD",
+            "last_sha": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-08",
+            "update_mode": "sync_dir",
+            "skills": [
+                "antislop",
+                "antislop-code",
+                "antislop-copywriting",
+                "antislop-human",
+                "antislop-layoutmobile",
+                "antislop-ui",
+                "antislop-pixel"
+            ],
+            "path_map": {
+                "antislop-pixel": "skills/antislop-pixel"
+            },
+            "author": "Miqdad Badjuber",
+            "license": "MIT / Upstream"
+        },
+        "pbakaus/impeccable": {
+            "url": "https://github.com/pbakaus/impeccable.git",
+            "branch": "HEAD",
+            "last_sha": "ea6c368455ab63a77ae59aabe933fa560691c019",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-10",
+            "update_mode": "sync_dir",
+            "skills": [
+                "impeccable"
+            ],
+            "author": "Paul Bakaus",
+            "license": "Apache-2.0 / Upstream"
+        },
+        "Leonxlnx/taste-skill": {
+            "url": "https://github.com/Leonxlnx/taste-skill.git",
+            "branch": "HEAD",
+            "last_sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "check_commit",
+            "skills": [
+                "design-taste-frontend"
+            ],
+            "path_map": {
+                "design-taste-frontend": "skills/taste-skill"
+            },
+            "author": "Leonxlnx",
+            "license": "Upstream"
+        },
+        "blader/humanizer": {
+            "url": "https://github.com/blader/humanizer.git",
+            "branch": "HEAD",
+            "last_sha": "a32f24407364c74c812b43c15926d638bee1e072",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "check_commit",
+            "skills": [
+                "humanizer"
+            ],
+            "author": "Siqi Chen (blader)",
+            "license": "MIT / Upstream"
+        },
+        "Vincentwei1021/video-shotcraft": {
+            "url": "https://github.com/Vincentwei1021/video-shotcraft.git",
+            "branch": "HEAD",
+            "last_sha": "24243efc76d8b73f5d21345f3bd077eb68ad7777",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "check_commit",
+            "skills": [
+                "video-shotcraft"
+            ],
+            "author": "Vincentwei1021",
+            "license": "Upstream"
+        },
+        "remotion-dev/skills": {
+            "url": "https://github.com/remotion-dev/skills.git",
+            "branch": "HEAD",
+            "last_sha": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-04",
+            "update_mode": "check_commit",
+            "skills": [
+                "remotion-best-practices"
+            ],
+            "author": "Remotion Team",
+            "license": "Upstream"
+        },
+        "vercel-labs/agent-skills": {
+            "url": "https://github.com/vercel-labs/agent-skills.git",
+            "branch": "HEAD",
+            "last_sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "sync_dir",
+            "skills": [
+                "vercel-react-best-practices"
+            ],
+            "path_map": {
+                "vercel-react-best-practices": "skills/react-best-practices"
+            },
+            "author": "Vercel Labs",
+            "license": "MIT / Apache-2.0"
+        },
+        "supabase/agent-skills": {
+            "url": "https://github.com/supabase/agent-skills.git",
+            "branch": "HEAD",
+            "last_sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "sync_dir",
+            "skills": [
+                "supabase",
+                "supabase-postgres-best-practices"
+            ],
+            "author": "Supabase",
+            "license": "Apache-2.0"
+        },
+        "anthropics/skills": {
+            "url": "https://github.com/anthropics/skills.git",
+            "branch": "HEAD",
+            "last_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-08",
+            "update_mode": "sync_dir",
+            "skills": [
+                "docx",
+                "xlsx",
+                "pptx",
+                "pdf",
+                "frontend-design"
+            ],
+            "author": "Anthropic",
+            "license": "Apache-2.0 / Source-Available"
+        },
+        "mattpocock/skills": {
+            "url": "https://github.com/mattpocock/skills.git",
+            "branch": "HEAD",
+            "last_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "check_commit",
+            "skills": [
+                "handoff"
+            ],
+            "author": "Matt Pocock",
+            "license": "MIT / Upstream"
+        },
+        "199-biotechnologies/claude-deep-research-skill": {
+            "url": "https://github.com/199-biotechnologies/claude-deep-research-skill.git",
+            "branch": "HEAD",
+            "last_sha": "f2f2c0fa4e7617ca84c86b63f4bb40f77a746933",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-22",
+            "update_mode": "check_commit",
+            "skills": [
+                "deep-research"
+            ],
+            "author": "199 Biotechnologies",
+            "license": "MIT / Upstream"
+        },
+        "VoltAgent/awesome-design-md": {
+            "url": "https://github.com/VoltAgent/awesome-design-md.git",
+            "branch": "HEAD",
+            "last_sha": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-04",
+            "update_mode": "check_commit",
+            "skills": [
+                "design-md-catalog"
+            ],
+            "author": "VoltAgent Community",
+            "license": "MIT / Upstream"
+        },
+        "shadcn-ui/ui": {
+            "url": "https://github.com/shadcn-ui/ui.git",
+            "branch": "HEAD",
+            "last_sha": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-08",
+            "update_mode": "sync_dir",
+            "skills": [
+                "shadcn"
+            ],
+            "author": "shadcn",
+            "license": "MIT"
+        },
+        "storytold/craft-anything": {
+            "url": "https://github.com/storytold/craft-anything.git",
+            "branch": "HEAD",
+            "last_sha": "c4412fce8bdec458df093e0e1fcd2a2090105159",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-27",
+            "update_mode": "check_commit",
+            "skills": [
+                "craft-anything"
+            ],
+            "author": "storytold",
+            "license": "Upstream"
+        },
+        "microsoft/playwright-cli": {
+            "url": "https://github.com/microsoft/playwright-cli.git",
+            "branch": "HEAD",
+            "last_sha": "783ef86e2b59985e5af2d0056c64801266c8e0a9",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-10",
+            "update_mode": "sync_dir",
+            "skills": [
+                "playwright-cli"
+            ],
+            "author": "Microsoft",
+            "license": "Apache-2.0"
+        },
+        "zhuyansen/awesome-claude-video-skills": {
+            "url": "https://github.com/zhuyansen/awesome-claude-video-skills.git",
+            "branch": "HEAD",
+            "last_sha": "4244ef42ebe2a8e0c876eb2f80e19c7728665f12",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-04",
+            "update_mode": "check_commit",
+            "skills": [
+                "video-skills-catalog"
+            ],
+            "author": "zhuyansen",
+            "license": "MIT / Upstream"
+        },
+        "feitangyuan/onetake": {
+            "url": "https://github.com/feitangyuan/onetake.git",
+            "branch": "HEAD",
+            "last_sha": "10ca725efa17697e31fd48394df0921b18509d97",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-04",
+            "update_mode": "check_commit",
+            "skills": [
+                "onetake"
+            ],
+            "author": "feitangyuan",
+            "license": "Upstream"
+        },
+        "adithya-s-k/manim_skill": {
+            "url": "https://github.com/adithya-s-k/manim_skill.git",
+            "branch": "HEAD",
+            "last_sha": "cef045011722d285692e3381d12d4d637da56e18",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-27",
+            "update_mode": "sync_dir",
+            "skills": [
+                "manim-composer",
+                "manimce-best-practices",
+                "manimgl-best-practices"
+            ],
+            "author": "Adithya S Kolavi",
+            "license": "MIT / Upstream"
+        },
+        "diffusionstudio/lottie": {
+            "url": "https://github.com/diffusionstudio/lottie.git",
+            "branch": "HEAD",
+            "last_sha": "3c72912fad543897f90045ed4d355813837927fc",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-27",
+            "update_mode": "sync_dir",
+            "skills": [
+                "text-to-lottie"
+            ],
+            "author": "Diffusion Studio",
+            "license": "MIT / Upstream"
+        },
+        "kaankiziltug/logo-design-skill": {
+            "url": "https://github.com/kaankiziltug/logo-design-skill.git",
+            "branch": "HEAD",
+            "last_sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-08",
+            "update_mode": "sync_dir",
+            "skills": [
+                "logo-design"
+            ],
+            "author": "Kaan Kiziltug",
+            "license": "Upstream"
+        },
+        "fatihaydost/brand-identity-skill": {
+            "url": "https://github.com/fatihaydost/brand-identity-skill.git",
+            "branch": "HEAD",
+            "last_sha": "4639362602153ddeed49b593dd7f286bfa9627c2",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-10",
+            "update_mode": "sync_dir",
+            "skills": [
+                "brand-identity"
+            ],
+            "author": "Fatih Aydost",
+            "license": "Upstream"
+        },
+        "nolangz/pixel2motion": {
+            "url": "https://github.com/nolangz/pixel2motion.git",
+            "branch": "HEAD",
+            "last_sha": "2ac10005bed10e5bd316dca55dac1702b6f22506",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-11-27",
+            "update_mode": "check_commit",
+            "skills": [
+                "pixel2motion"
+            ],
+            "author": "nolangz",
+            "license": "Upstream"
+        },
+        "social-media-skills/ai-clipping-skill": {
+            "url": "https://github.com/social-media-skills/ai-clipping-skill.git",
+            "branch": "HEAD",
+            "last_sha": "1ad8906ca39f1a30d650f3e9f1e38baa99195c27",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-02",
+            "update_mode": "sync_dir",
+            "skills": [
+                "ai-clipping-skill"
+            ],
+            "author": "social-media-skills",
+            "license": "Upstream"
+        },
+        "heydamir/unslop": {
+            "url": "https://github.com/heydamir/unslop.git",
+            "branch": "HEAD",
+            "last_sha": "8091f22aaf303843caf45528541f746b4767e3de",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-08",
+            "update_mode": "sync_dir",
+            "skills": [
+                "unslop"
+            ],
+            "author": "Damir Sokolovsky (@heydamir)",
+            "license": "CC-BY-4.0 (attribution required)"
+        },
+        "heygen-com/hyperframes": {
+            "url": "https://github.com/heygen-com/hyperframes.git",
+            "branch": "HEAD",
+            "last_sha": "6f6448f485bf2d1d40f91e0e4580f519ae13808b",
+            "last_checked": "2026-12-10",
+            "last_updated": "2026-12-10",
+            "update_mode": "sync_dir",
+            "skills": [
+                "hyperframes",
+                "hyperframes-cli",
+                "hyperframes-registry",
+                "media-use",
+                "reverse-any-video",
+                "style-sampling"
+            ],
+            "author": "HeyGen",
+            "license": "Apache-2.0"
+        }
+    },
+    "local_only_skills": [
+        "ForDoc",
+        "framer-motion-react",
+        "learn",
+        "malingwarna",
+        "user-profile"
+    ]
+}

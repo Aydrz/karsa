@@ -1,0 +1,22 @@
+# Rahasia & kredensial (WAJIB DIABAIKAN)
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credential*
+
+# File OS & editor sementara
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+__pycache__/
+*.pyc
+node_modules/
+task.md
+
+# Obsidian workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
