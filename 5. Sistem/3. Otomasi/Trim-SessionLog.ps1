@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $VaultPath) { $VaultPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }
 $VaultPath = (Resolve-Path -LiteralPath $VaultPath).Path
-$logPath = Join-Path $VaultPath "4. Memori\07-session-log.md"
+$logPath = Join-Path $VaultPath "4. Memori\07-jejak-sesi.md"
 $archivePath = Join-Path $VaultPath "6. Arsip\1. Sesi Lama\session-log-archive.md"
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 

@@ -55,12 +55,12 @@ Download the latest release ZIP or clone the repository, run one PowerShell boot
 | Path | Purpose |
 | :--- | :--- |
 | `01 - AI START HERE.md` | Entry point that the AI reads first at the start of every session. |
-| `02 - MASTER DIRECTORY.md` | Auto-generated index of all notes in the vault (built by `Tidy-Vault.ps1`). |
+| `02 - MASTER DIRECTORY.md` | Auto-generated index of all notes in the vault (built by `Tidy-Karsa.ps1`). |
 | `1. Proyek/` | Primary source of truth for each project (`README.md`, `CONTEXT.md`, architecture notes). |
 | `2. Kerja/` | Work notes, client operations, SOPs, and private planning. |
 | `3. Referensi/` | Canonical glossary and technical references shared across projects. |
 | `4. Memori/` | Core AI memory files (`01` through `13`), audit reports, project summaries, and templates. |
-| `5. Sistem/` | Configuration (`skill-sources.json`, vault constitution), SOPs, and PowerShell automation scripts. |
+| `5. Sistem/` | Configuration (`skill-sources.json`, vault structure (`tatanan-karsa.md`)), SOPs, and PowerShell automation scripts. |
 | `6. Arsip/` | Archived session logs and retired skills (kept out of active context). |
 | `.agents/` | Local skills (`ForDoc`, `user-profile`, and others), vault rules, and global rule templates. |
 
@@ -93,7 +93,7 @@ Open the vault folder in Antigravity, Cursor, Claude Code, or Windsurf, then pas
 ## Built-in maintenance and QA
 
 - Update all 26 upstream GitHub skill repositories: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"`
-- Rebuild the directory index and trim whitespace: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Vault.ps1"`
+- Rebuild the directory index and trim whitespace: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Karsa.ps1"`
 - Check broken wikilinks and metadata: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-Karsa.ps1"`
 - Run vault integrity validation: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-Karsa.ps1"`
 

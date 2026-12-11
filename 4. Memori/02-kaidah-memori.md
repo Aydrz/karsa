@@ -14,4 +14,4 @@ review_cycle: yearly
 
 1. Prioritas fakta: Instruksi chat terbaru > `1. Proyek/<slug>/README.md` > ringkasan di `4. Memori/`.
 2. Catat hanya fakta terverifikasi (`Exit Code 0` untuk kode/skrip); tandai `-` bila data belum tersedia.
-3. Jaga `07-session-log.md` tetap ramping (`<= 6` sesi aktif) via `Trim-SessionLog.ps1`.
+3. Jaga `07-jejak-sesi.md` tetap ramping (`<= 6` sesi aktif) via `Trim-SessionLog.ps1`.

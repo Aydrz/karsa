@@ -34,7 +34,7 @@ Buka folder Vault di AI editor pilihanmu dan kirim prompt dari [ONBOARDING-PROMP
 
 ### 5. Verifikasi Integritas Vault
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Vault.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Karsa.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-Karsa.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-Karsa.ps1"
 ```

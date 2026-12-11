@@ -24,7 +24,7 @@ Gunakan skill ini secara otomatis ketika mendeteksi salah satu kondisi berikut:
 Setiap pembelajaran diklasifikasikan ke dalam 4 pilar memori utama:
 
 ### Pilar 1: User Preferences & Interaction Rules
-- **Target File:** `4. Memori/04-preference-evolution.md` dan/atau `4. Memori/03-user-identity.md`.
+- **Target File:** `4. Memori/04-gaya-kerja.md` dan/atau `4. Memori/03-jati-diri.md`.
 - **Fokus:** Preferensi komunikasi Pengguna, gaya koding yang disukai/dihindari, konvensi penamaan, dan aturan bisnis.
 - **Format Catatan:**
   ```markdown
@@ -48,8 +48,8 @@ Setiap pembelajaran diklasifikasikan ke dalam 4 pilar memori utama:
 - **Fokus:** Jika pembelajaran berupa prosedur multi-langkah yang dapat digunakan kembali, buat skill baru via `writing-skills` atau perbarui skill yang sudah ada.
 - **Prinsip:** Pastikan setiap `SKILL.md` berukuran `<= 800` baris fisik dan bebas AI slop serta tanda em dash.
 
-### Pilar 4: Active Working Memory (`01-brain-synapse.md`)
-- **Target File:** `4. Memori/01-brain-synapse.md`.
+### Pilar 4: Active Working Memory (`01-inti-karsa.md`)
+- **Target File:** `4. Memori/01-inti-karsa.md`.
 - **Fokus:** Pembaruan status terkini (`Waktu Pembaruan`, `Kondisi Vault Saat Ini`, dan `Catatan Terakhir`).
 - **Prinsip:** Menjaga agar konteks aktif sesi berikutnya langsung menyerap pembaruan tanpa kehilangan riwayat penting.
 

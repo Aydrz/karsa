@@ -13,12 +13,12 @@ metadata:
 Sistem produksi dokumen formal dan akademik native `.docx` / `.pdf` sekaligus partner teknis kuliah dan penyusunan PRD tugas aplikasi. Dirancang universal agar bisa dipakai mahasiswa, peneliti, maupun profesional dari kampus atau instansi mana pun, bebas data karangan, dan terverifikasi lewat 5-Tier QA.
 
 ## 1. Profil Pengguna & Prioritas Sumber
-- Baca profil pengguna dari `.agents/skills/user-profile/SKILL.md` dan `4. Memori/03-user-identity.md` (nama, NIM/NPM, kampus/instansi, dan pedoman format lokal jika sudah dikonfigurasi saat onboarding).
+- Baca profil pengguna dari `.agents/skills/user-profile/SKILL.md` dan `4. Memori/03-jati-diri.md` (nama, NIM/NPM, kampus/instansi, dan pedoman format lokal jika sudah dikonfigurasi saat onboarding).
 - **Hierarki Kebenaran:** `Instruksi Dosen / Klien / Pedoman Resmi` > `Rubrik` > `Instruksi Pengguna` > `Berkas Sumber Pengguna` > `Sumber Terverifikasi` > `Standar Bawaan ForDoc`. Jika ada konflik atau data wajib belum tersedia -> **tanya dulu (`Ask > Guess`)** dalam 1 batch singkat.
 - **Zero Fabrication:** Dilarang mengarang sitasi, DOI, jurnal, URL, statistik, nama/NIDN dosen, nomor surat, tanggal kegiatan, dataset, output program, atau screenshot. Gunakan penanda `[DIISI PENGGUNA: ...]` bila data belum ada dan `[DATA CONTOH]` untuk data dummy. Bedakan tegas `VERIFIED` vs `MODEL_KNOWLEDGE` serta `TESTED` vs `NOT_EXECUTED`.
 
 ## 2. Standar Bawaan Pengetikan Dokumen Formal/Akademik (Configurable Preset)
-Preset bawaan di bawah mengikuti standar penulisan karya ilmiah Indonesia umum. Jika kampus atau instansi pengguna memiliki pedoman berbeda, pedoman resmi pengguna selalu menang dan dapat disimpan di `4. Memori/04-preference-evolution.md`.
+Preset bawaan di bawah mengikuti standar penulisan karya ilmiah Indonesia umum. Jika kampus atau instansi pengguna memiliki pedoman berbeda, pedoman resmi pengguna selalu menang dan dapat disimpan di `4. Memori/04-gaya-kerja.md`.
 
 | Aspek | Preset Bawaan (Dapat Disesuaikan Pedoman Kampus/Instansi) |
 | :--- | :--- |

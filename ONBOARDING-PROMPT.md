@@ -18,7 +18,7 @@ Setelah aku menjawab, langsung isikan seluruh jawabanku ke:
 - `01 - AI START HERE.md`
 - `.agents/global-rules/karsa-core.md`
 - `.agents/skills/user-profile/SKILL.md` (dan mirror ke `%USERPROFILE%\.gemini\config\skills\user-profile\SKILL.md`)
-- `4. Memori/01-brain-synapse.md`, `03-user-identity.md`, `04-preference-evolution.md`, `05-project-memory.md`, `06-conversation-context.md`
+- `4. Memori/01-inti-karsa.md`, `03-jati-diri.md`, `04-gaya-kerja.md`, `05-karya-proyek.md`, `06-konteks-kini.md`
 - `1. Proyek/README.md` dan folder proyek awalku
-Lalu jalankan `Tidy-Vault.ps1`, `Install-KarsaSkills.ps1`, `Audit-Karsa.ps1`, dan `Test-Karsa.ps1` sampai semuanya lulus `Exit Code 0`!
+Lalu jalankan `Tidy-Karsa.ps1`, `Install-KarsaSkills.ps1`, `Audit-Karsa.ps1`, dan `Test-Karsa.ps1` sampai semuanya lulus `Exit Code 0`!
 ```

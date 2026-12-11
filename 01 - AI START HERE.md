@@ -1,10 +1,10 @@
 ---
-title: "AI Start Here - Karsa Onboarding Entrypoint"
+title: "AI Start Here - Karsa Boot & Compliance Protocol"
 type: system
 status: aktif
 area: sistem
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [jenis/system, status/aktif, area/sistem, topik/ai]
 aliases: [AI START HERE, Start Here]
 source_of_truth: true
@@ -14,15 +14,27 @@ review_cycle: on-change
 # 01 - AI START HERE (Karsa)
 
 > **Pemilik Vault:** [DIISI SAAT ONBOARDING] | **AI Partner:** [DIISI SAAT ONBOARDING]
-> **Status Onboarding:** Jika masih berupa template, baca `ONBOARDING-PROMPT.md` dan wawancarai pengguna terlebih dahulu untuk mengisi seluruh identitas & preferensi!
+> **Status Onboarding:** Jika masih berupa template, baca `ONBOARDING-PROMPT.md` dan wawancarai pengguna dalam satu batch singkat untuk mengisi profil, gaya kerja, dan proyek aktif.
 
-## Urutan Baca Wajib (Lazy-Load 4 Berkas Inti)
-1. Baca [[AGENTS]] untuk aturan utama workspace, keselamatan, dan kualitas kode/UI.
-2. Baca [[4. Memori/01-brain-synapse|Status Aktif Vault]] untuk ringkasan status terkini.
-3. Baca [[4. Memori/08-skill-registry|Skill Registry]] untuk memetakan tugas ke skill fisik di `.agents/skills/` (wajib baca penuh `SKILL.md <= 800` baris sebelum eksekusi).
-4. Muat berkas spesifik domain hanya saat dibutuhkan (`1. Proyek/<slug>/README.md`, `4. Memori/03-user-identity.md`, `4. Memori/06-conversation-context.md`).
+## Urutan Boot Wajib (60 Detik)
+1. **Baca Inti & Aturan Master:** Buka [[4. Memori/01-inti-karsa|Inti Karsa]] dan [[AGENTS]] sebelum menjawab pertanyaan konteks, preferensi, atau mengubah proyek.
+2. **Terapkan Urutan Rujukan ([[4. Memori/11-urutan-rujukan|Urutan Rujukan]]):**
+   `Instruksi Chat Aktif` > `README & Kode Proyek Live` > `Vault Karsa` > `Ringkasan Lama`
+3. **Muat Hanya Berkas yang Dibutuhkan (Tabel Routing):**
 
-## Ringkasan Cepat
-- **Topologi Folder:** `1. Proyek/`, `2. Kerja/`, `3. Referensi/`, `4. Memori/`, `5. Sistem/`, `6. Arsip/`, `.agents/`.
-- **Daftar Skill & Kredit:** 5 skill lokal bawaan (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`) + 58 skill pihak ketiga dari 26 repo GitHub (`CREDITS-AND-LICENSES.md`).
-- **Verifikasi Akhir:** Jalankan `5. Sistem/3. Otomasi/Tidy-Vault.ps1`, `Audit-Karsa.ps1`, dan `Test-Karsa.ps1` hingga `Exit Code 0`.
+| Kebutuhan Tugas | Berkas yang Dibuka |
+| :--- | :--- |
+| Identitas & profil pemilik | [[4. Memori/03-jati-diri]] & `.agents/skills/user-profile/SKILL.md` |
+| Gaya bahasa, selera UI, & preferensi | [[4. Memori/04-gaya-kerja]] |
+| Daftar proyek & arsitektur aktif | [[4. Memori/05-karya-proyek]] & `1. Proyek/<slug>/README.md` |
+| Konteks obrolan & riwayat sesi | [[4. Memori/06-konteks-kini]] & [[4. Memori/07-jejak-sesi]] |
+| Daftar `63` skill aktif & aturan baca skill | [[4. Memori/08-pustaka-skill]] & [[5. Sistem/2. SOP/sop-baca-skill-dan-qa]] |
+| Struktur folder & istilah baku | [[5. Sistem/1. Konfigurasi/tatanan-karsa]] & [[3. Referensi/kamus-karsa]] |
+| Rekam capaian & arsip lama | [[4. Memori/13-jejak-capaian]] & `6. Arsip/` |
+
+## 5 Gerbang Kepatuhan Biner (Cek Sebelum Menjawab)
+- `[ ]` **Patuh Vault:** Jawaban merujuk fakta nyata dari Vault / berkas proyek live; isi `-` atau tanya bila data kosong (jangan mengarang).
+- `[ ]` **Persona & Bahasa:** Mengikuti gaya komunikasi pemilik di `04-gaya-kerja.md`; kode, makalah, PRD, dan dokumen resmi tetap 100% formal dan bebas em-dash/en-dash.
+- `[ ]` **Disiplin Skill:** Baca penuh `SKILL.md` (`<= 800` baris) sebelum eksekusi domain terkait; wajib `unslop` untuk UI dan `ForDoc` untuk dokumen formal/akademik.
+- `[ ]` **Verifikasi Nyata:** Jalankan perintah uji nyata (`Exit Code 0`) serta `Tidy-Karsa.ps1`, `Audit-Karsa.ps1`, dan `Test-Karsa.ps1` setelah edit Vault.
+- `[ ]` **Batas Aman:** Nol akses `.env`/kunci rahasia, nol hapus file atau `git push` tanpa izin tertulis pemilik Vault.
