@@ -1,54 +1,54 @@
-# Panduan Instalasi & Pemakaian Karsa
+# Karsa Installation and Usage Guide
 
-## Prasyarat
-- **Windows 10/11** dengan PowerShell 5.1+ (atau macOS/Linux untuk penggunaan manual folder `.agents/skills/`).
-- **Git** terpasang dan dapat diakses di terminal (`git --version`).
-- Opsional: **Obsidian** (untuk membaca/mengelola Vault secara visual), **Node.js 22+** & **FFmpeg** (untuk skill video seperti `hyperframes` dan `remotion`), **Python 3.11+** (untuk `malingwarna`, `pdf`, `docx`, dan skrip analisis).
+## Prerequisites
+- **Windows 10/11** with PowerShell 5.1+ (or macOS/Linux for manual `.agents/skills/` usage).
+- **Git** installed and available in your terminal (`git --version`).
+- Optional: **Obsidian** (for browsing Vault links visually), **Node.js 22+ & FFmpeg** (for video skills such as `hyperframes` and `remotion`), **Python 3.11+** (for `malingwarna`, `pdf`, `docx`, and analysis scripts).
 
-## Langkah Instalasi Lengkap
+## Installation Steps
 
-### 1. Clone atau Unduh Starter Kit
+### 1. Clone or Download the Starter Kit
 ```powershell
 git clone https://github.com/Aydrz/karsa.git "My-Karsa"
 cd "My-Karsa"
 ```
-*(Saran: hapus folder `.git` starter atau ubah `origin` ke repositori **Private** milikmu sendiri jika ingin mem-backup catatan pribadimu. Jangan pernah mem-push catatan pribadi atau `.env` ke repo publik!)*
+*(Tip: remove the starter `.git` folder or re-point `origin` to your own **Private** repository before recording personal notes. Never push personal information or `.env` files to a public repository.)*
 
-### 2. Tarik 58 Skill Pihak Ketiga dari Author Aslinya
+### 2. Fetch 58 Third-Party Skills from Upstream Authors
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Bootstrap-Skills.ps1"
 ```
-Apa yang dilakukan skrip ini?
-- Membaca daftar 26 repositori GitHub resmi di `5. Sistem/1. Konfigurasi/skill-sources.json`.
-- Melakukan shallow clone ringan (`--depth 1`, otomatis menonaktifkan Git LFS & mengaktifkan `core.longpaths=true`).
-- Menyalin seluruh skill bersih (`UTF-8 No-BOM`, `<= 800` baris per `SKILL.md`, tanpa folder demo raksasa) ke `.agents/skills/` dan mencerminkannya ke `%USERPROFILE%\.gemini\config\skills\` (otomatis melewati duplikat jika plugin `superpowers` sudah terpasang).
+What this script does:
+- Reads the 26 upstream GitHub repositories configured in `5. Sistem/1. Konfigurasi/skill-sources.json`.
+- Performs a lightweight shallow clone (`--depth 1`, disabling Git LFS smudge and enabling `core.longpaths=true`).
+- Copies clean skills (`UTF-8 No-BOM`, `<= 800` lines per `SKILL.md`, skipping oversized demo trees) into `.agents/skills/` and mirrors them into `%USERPROFILE%\.gemini\config\skills\` (avoiding duplicates when `superpowers` is installed).
 
-### 3. Sinkronkan Global Rules & Konfigurasi Antigravity
+### 3. Sync Global Rules and Antigravity Configuration
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Install-KarsaSkills.ps1"
 ```
-Skrip ini menyalin 5 Global Rules modular dari `.agents/global-rules/` ke `%USERPROFILE%\.gemini\config\rules/` dan membuat `.agents/skills.json` dengan format UTF-8 tanpa BOM.
+Copies the 5 modular Global Rules from `.agents/global-rules/` to `%USERPROFILE%\.gemini\config\rules/` and writes `.agents/skills.json` as UTF-8 without BOM.
 
-### 4. Lakukan Wawancara Onboarding AI
-Buka folder Vault di AI editor pilihanmu dan kirim prompt dari [ONBOARDING-PROMPT.md](ONBOARDING-PROMPT.md).
+### 4. Run the AI Onboarding Interview
+Open the folder in your preferred AI coding assistant and paste the prompt from [ONBOARDING-PROMPT.md](ONBOARDING-PROMPT.md).
 
-### 5. Verifikasi Integritas Vault
+### 5. Verify Vault Integrity
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Karsa.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-Karsa.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-Karsa.ps1"
 ```
-Pastikan seluruh skrip selesai dengan `Exit Code 0`.
+Verify that all three scripts finish with `Exit Code 0`.
 
-## Pembaruan Skill Berkala
-Kapan pun ingin mengecek pembaruan dari 26 repo upstream:
+## Updating Skills
+To check or pull upstream updates across the 26 tracked repositories:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"
 ```
-Gunakan `-CheckOnly` jika hanya ingin melihat repo mana yang punya commit baru tanpa menimpa file lokal.
+Pass `-CheckOnly` to inspect repositories with new upstream commits without overwriting local files.
 
-## Dual-Sync Lokal <-> Cloud Backup (Opsional)
-Jika kamu menyimpan Vault utama di SSD/disk lokal dan ingin mencerminkannya ke Google Drive / OneDrive:
+## Dual-Sync Local <-> Cloud Backup (Optional)
+If you store your primary Vault on a local SSD and mirror it to Google Drive or OneDrive:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Sync-Karsa.ps1" -SourcePath "D:\My-Karsa" -MirrorPath "G:\My Drive\My-Karsa"
 ```

@@ -1,32 +1,32 @@
-# Karsa - Brand & Logo Usage Guidelines
+# Karsa: Brand and Logo Usage Guidelines
 
-## 1. Filosofi Identitas
-**Karsa** (daya cipta dan kehendak aktif yang diwujudkan menjadi karya nyata) menggunakan monogram arsitektural **Karsa Fold**: satu batang indeks vertikal yang mengunci dua bilah lipatan arsip 45 derajat. Dirancang tahan lama dari favicon 16 px hingga banner repositori, tanpa klise otak/sirkuit AI, tanpa gradient, dan kuat dalam 1 warna.
+## 1. Identity Philosophy
+**Karsa** (creative willpower turned into tangible craft) uses the **Karsa Fold** architectural monogram: one vertical index spine locking two 45-degree archival fold blades. Designed to scale cleanly from a 16 px favicon up to repository banners without AI brain/circuit cliches, gradients, or multi-color noise.
 
-## 2. Palet Warna Resmi
-| Peran | Nama | HEX | RGB | Penggunaan |
+## 2. Official Color Palette
+| Role | Token Name | HEX | RGB | Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| **Primary Ink / Dark Ground** | Obsidian Ink | `#111318` | `17, 19, 24` | Latar mode gelap, batang utama & teks pada latar terang |
-| **Light Ground / Reverse Ink** | Warm Archive Paper | `#F6F4EE` | `246, 244, 238` | Latar mode terang, batang utama & teks pada latar gelap |
-| **Brand Accent** | Electric Cobalt | `#1E6BF1` | `30, 107, 241` | Bilah lipatan atas, tautan utama, aksen aktif (kontras > 4.5:1) |
-| **Muted Neutral** | Slate Gray | `#64748B` | `100, 116, 139` | Metadata, keterangan sekunder, garis halus |
+| **Primary Ink / Dark Ground** | Obsidian Ink | `#111318` | `17, 19, 24` | Dark mode background, primary strokes & ink on light surfaces |
+| **Light Ground / Reverse Ink** | Warm Archive Paper | `#F6F4EE` | `246, 244, 238` | Light mode background, reverse ink on dark surfaces |
+| **Brand Accent** | Electric Cobalt | `#1E6BF1` | `30, 107, 241` | Upper fold blade, primary links, active accents (contrast `> 4.5:1`) |
+| **Muted Neutral** | Slate Gray | `#64748B` | `100, 116, 139` | Metadata, secondary labels, subtle borders |
 
-## 3. Tipografi Rekomendasi
-- **Display & Judul:** `Space Grotesk` / `Poppins` (SemiBold 600 - Bold 700, tracking `-0.02em`).
-- **Teks Antarmuka:** `Inter` / `Poppins` (Regular 400 - Medium 500).
-- **Kode & Metadata:** `JetBrains Mono` (Regular 400 - Medium 500).
+## 3. Recommended Typography
+- **Display & Headings:** `Space Grotesk` / `Poppins` (SemiBold 600 - Bold 700, tracking `-0.02em`).
+- **Interface Copy:** `Inter` / `Poppins` (Regular 400 - Medium 500).
+- **Code & Metadata:** `JetBrains Mono` (Regular 400 - Medium 500).
 
-## 4. Aturan Ruang Aman & Ukuran Minimum
-- **Ruang Kosong Minimum (Clear Space):** Minimal sebesar lebar batang vertikal kiri monogram (`0,2x` tinggi simbol) di keempat sisi logo.
-- **Ukuran Minimum:** Simbol berdiri sendiri minimum `16 px` digital (`6 mm` cetak); lockup horizontal minimum `120 px` lebar (`32 mm` cetak).
-- **Pemakaian Disetujui:** Pakai `karsa-lockup-light.svg` di latar terang (`#F6F4EE` / `#FFFFFF`), `karsa-lockup-dark.svg` di latar gelap (`#111318` / `#0B111C`), serta versi mono hitam/putih untuk stempel atau cetak satu warna.
+## 4. Clear Space and Minimum Sizes
+- **Clear Space:** Reserve a margin of at least the left vertical spine width (`0.2x` symbol height) around all four sides.
+- **Minimum Sizes:** Standalone symbol minimum `16 px` on screen (`6 mm` print); horizontal lockup minimum `120 px` wide (`32 mm` print).
+- **Approved Pairings:** Use `karsa-lockup-light.svg` on light surfaces (`#F6F4EE` / `#FFFFFF`), `karsa-lockup-dark.svg` on dark surfaces (`#111318` / `#0B111C`), and monochrome black/white variants for stamps or single-ink print.
 
-## 5. Larangan Pemakaian (Misuse)
-- Jangan menarik proporsi secara tidak seimbang, memutar sudut logo, atau mengubah sudut 45 derajat bilah lipatan.
-- Jangan menambahkan drop shadow, neon glow, outline luar, atau gradient warna pada simbol.
-- Jangan menaruh simbol warna gelap `#111318` di atas latar gelap tanpa beralih ke varian `dark`/`white`.
+## 5. Misuse Restrictions
+- Never stretch proportions unevenly, rotate the mark, or alter the 45-degree blade angles.
+- Never apply drop shadows, neon glows, outer strokes, or color gradients to the symbol.
+- Never place dark `#111318` marks on dark surfaces; switch to the `dark` or `white` variant.
 
-## 6. Daftar Aset Produksi
-- `brand/svg/`: Master vektor (`symbol`, `lockup`, `stacked`, `banner` dalam varian light, dark, mono, cobalt).
-- `brand/png/`: Render PNG resolusi tinggi `1024 px` transparan & banner.
-- `brand/web/`: `favicon.ico`, set icon 16-512 px, `site.webmanifest`.
+## 6. Production Asset Inventory
+- `brand/svg/`: Clean master vectors (`symbol`, `lockup`, `stacked`, `banner` in light, dark, mono, and cobalt variants).
+- `brand/png/`: High-resolution `1024 px` transparent PNG marks and banners.
+- `brand/web/`: `favicon.ico`, `16-512 px` icon pack, and `site.webmanifest`.

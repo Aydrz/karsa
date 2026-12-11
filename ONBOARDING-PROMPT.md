@@ -1,24 +1,24 @@
-# Prompt Onboarding Wawancara AI (Salin & Tempel di Chat Pertama)
+# AI Onboarding Interview Prompt (Copy and Paste in Your First Session)
 
-Buka folder Vault ini di AI assistant favoritmu (**Antigravity / Claude Code / Cursor / Windsurf**), lalu salin dan kirim teks di bawah ini pada percakapan pertama:
+Open your Vault folder in your AI assistant (**Antigravity / Claude Code / Cursor / Windsurf**), then copy and send this prompt:
 
 ```text
-Halo! Aku baru memasang Karsa ini dan ingin membangun Vault pribadiku dari nol.
-Baca `01 - AI START HERE.md` dan `AGENTS.md` terlebih dahulu, lalu lakukan sesi wawancara singkat (1 batch terstruktur, maksimal 8 pertanyaan inti) untuk mengumpulkan:
-1. Nama lengkap, nama panggilan, domisili/zona waktu.
-2. Nama panggilan AI yang aku inginkan dan gaya komunikasi (santai/formal/ringkas/interaktif).
-3. Peran utama & latar belakang (kuliah/jurusan/kampus, pekerjaan, freelance, atau usaha).
-4. Tech stack, bahasa pemrograman, dan tools kreatif utama yang aku pakai sehari-hari.
-5. Daftar proyek aktif beserta lokasi folder lokalnya (jika ada).
-6. Pedoman penulisan dokumen formal/akademik khusus (jika berbeda dari preset default ForDoc: A4, margin 4-4-3-3 cm, Times New Roman 12 pt, 2 spasi).
-7. Preferensi gaya UI/desain aplikasi favorit (warna aksen, font, dark/light mode).
-8. Lokasi folder Vault utama dan (opsional) lokasi folder cloud backup untuk Dual-Sync.
+Hi! I just installed this Karsa starter kit and want to initialize my personal Vault from scratch.
+Read `01 - AI START HERE.md` and `AGENTS.md` first, then run one structured onboarding interview (maximum 8 concise questions in a single batch) to collect:
+1. Full name, preferred nickname, city/timezone.
+2. Preferred AI assistant name and communication style (casual/formal/concise/interactive).
+3. Primary roles and background (university/major, job, freelance work, or side businesses).
+4. Tech stack, programming languages, and creative tools I use regularly.
+5. Active projects and their local folder paths (if any).
+6. Special formal/academic document formatting rules (if different from the ForDoc preset: A4, 4-4-3-3 cm margins, Times New Roman 12 pt, double spaced).
+7. Preferred UI design tastes (accent palette, fonts, dark/light default).
+8. Primary Vault folder path and optional cloud mirror path for Dual-Sync.
 
-Setelah aku menjawab, langsung isikan seluruh jawabanku ke:
+Once I reply, populate my details cleanly into:
 - `01 - AI START HERE.md`
 - `.agents/global-rules/karsa-core.md`
-- `.agents/skills/user-profile/SKILL.md` (dan mirror ke `%USERPROFILE%\.gemini\config\skills\user-profile\SKILL.md`)
+- `.agents/skills/user-profile/SKILL.md` (and mirror to `%USERPROFILE%\.gemini\config\skills\user-profile\SKILL.md`)
 - `4. Memori/01-inti-karsa.md`, `03-jati-diri.md`, `04-gaya-kerja.md`, `05-karya-proyek.md`, `06-konteks-kini.md`
-- `1. Proyek/README.md` dan folder proyek awalku
-Lalu jalankan `Tidy-Karsa.ps1`, `Install-KarsaSkills.ps1`, `Audit-Karsa.ps1`, dan `Test-Karsa.ps1` sampai semuanya lulus `Exit Code 0`!
+- `1. Proyek/README.md` and my initial project folders
+Then run `Tidy-Karsa.ps1`, `Install-KarsaSkills.ps1`, `Audit-Karsa.ps1`, and `Test-Karsa.ps1` until all checks finish with `Exit Code 0`.
 ```
