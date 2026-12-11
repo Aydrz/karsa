@@ -15,6 +15,10 @@
   <a href="https://github.com/Aydrz/karsa/releases/latest">
     <img src="https://img.shields.io/badge/Download-Karsa%20v1.0.0%20Starter%20ZIP-1e6bf1?style=for-the-badge" alt="Download Karsa v1.0.0 Starter ZIP" />
   </a>
+  &nbsp;
+  <a href="docs/media/karsa-promo.mp4">
+    <img src="https://img.shields.io/badge/Watch-Promo%20Video%20(25s)-0f172a?style=for-the-badge" alt="Watch Karsa Promo Video" />
+  </a>
 </p>
 
 ---
