@@ -29,6 +29,18 @@ Karsa is an offline-first starter kit for running a personal AI memory vault. It
 
 Download the latest release ZIP or clone the repository, run one PowerShell bootstrap script to pull all third-party skills directly from their original authors, then paste the onboarding prompt so your AI assistant fills the vault with your profile, preferences, and active projects.
 
+## Promo Video
+
+<p align="center">
+  <a href="https://github.com/Aydrz/karsa/releases/download/v1.0.0/karsa-promo.mp4">
+    <img src="docs/media/karsa-preview.gif" alt="Karsa 25-Second Promo Video Preview" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Auto-playing animated preview. Click the preview to watch or download the full 1080p HD MP4 with audio (<a href="https://github.com/Aydrz/karsa/releases/download/v1.0.0/karsa-promo.mp4">Direct HD MP4</a> | <a href="docs/media/karsa-promo.mp4">Repository MP4</a>).</sub>
+</p>
+
 ## What is included
 
 - **Ordered vault topology (`1..6`):** Clean numbered directories (`01 - AI START HERE.md`, `02 - MASTER DIRECTORY.md`, `1. Proyek/` through `6. Arsip/`) with no skipped numbers.
