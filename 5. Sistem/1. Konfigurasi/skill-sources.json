@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "updated": "2026-12-10",
+    "updated": "2026-12-14",
     "repos": {
         "obra/superpowers": {
             "url": "https://github.com/obra/superpowers.git",
@@ -387,6 +387,7 @@
         "framer-motion-react",
         "learn",
         "malingwarna",
-        "user-profile"
+        "user-profile",
+        "yama"
     ]
 }

@@ -3,8 +3,8 @@ title: "Master Directory - Vault Topology"
 type: system
 status: aktif
 area: sistem
-created: 2026-12-11
-updated: 2026-12-11
+created: 2026-12-14
+updated: 2026-12-14
 tags: [jenis/system, status/aktif, area/sistem]
 source_of_truth: true
 review_cycle: weekly

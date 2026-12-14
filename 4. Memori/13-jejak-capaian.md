@@ -4,7 +4,7 @@ type: system
 status: aktif
 area: sistem
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 tags: [jenis/system, area/sistem, topik/telemetry]
 source_of_truth: true
 review_cycle: weekly
@@ -15,3 +15,4 @@ review_cycle: weekly
 | Timestamp | AI Identity | Task Description | Process Skill Loaded | Domain Skill Loaded | Verification Exit Code |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-10 | Starter Init | Milestone #001: Inisialisasi Karsa (`ForDoc` + 26 repo upstream credits). | `verification-before-completion` | `ForDoc`, `user-profile` | Exit Code 0 |
+| 2026-12-14 | Starter Maintainer | Milestone #002: Integrasi skill `yama` (`v0.1`) ke Karsa (64 skill aktif). | `verification-before-completion`, `writing-skills` | `yama`, `ForDoc` | Exit Code 0 |

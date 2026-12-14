@@ -4,7 +4,7 @@
 
 None of the third-party skills are claimed as original work of this starter kit. The `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` script downloads each skill directly from its official upstream repository so original attribution, updates, and license terms stay intact.
 
-## 1. Built-In Starter Kit Skills (5 Local Skills)
+## 1. Built-In Starter Kit Skills (6 Local Skills)
 
 | No | Skill | Description | License |
 | :--- | :--- | :--- | :--- |
@@ -13,6 +13,7 @@ None of the third-party skills are claimed as original work of this starter kit.
 | 3 | `malingwarna` | Offline reference photo color analysis generating Lightroom presets (`.xmp`) and 3D LUTs (`.cube`). | MIT |
 | 4 | `learn` | Protocol for capturing durable lessons and recurring corrections into long-term Vault memory. | MIT |
 | 5 | `framer-motion-react` | SSR-safe React and Next.js animation patterns with Framer Motion. | MIT |
+| 6 | `yama` | Two-gate reality arbiter, Complexity Exorcism MVP cutter, and Devil's Pact pre-PRD/skill negotiator (`495w` hybrid core + 3 references; standalone repo [Aydrz/yama](https://github.com/Aydrz/yama)). | MIT |
 
 ## 2. Full Directory of 26 Third-Party Skill Repositories (58 Skills)
 

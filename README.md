@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <strong>Offline-first AI personal memory vault and 63-skill ecosystem</strong><br>
-  Long-term AI memory, anti-slop rules, the <code>ForDoc</code> document engine, and 63 curated skills across AI coding assistants.
+  <strong>Offline-first AI personal memory vault and 64-skill ecosystem</strong><br>
+  Long-term AI memory, anti-slop rules, the <code>ForDoc</code> document engine, the <code>yama</code> reality arbiter, and 64 curated skills across AI coding assistants.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 # Karsa
 
-Karsa is an offline-first starter kit for running a personal AI memory vault. It stores project context, session history, writing rules, and 63 agent skills in plain local files that work across Antigravity, Claude Code, Cursor, Windsurf, GitHub Copilot, Cline, and ChatGPT.
+Karsa is an offline-first starter kit for running a personal AI memory vault. It stores project context, session history, writing rules, and 64 agent skills in plain local files that work across Antigravity, Claude Code, Cursor, Windsurf, GitHub Copilot, Cline, and ChatGPT.
 
 Download the latest release ZIP or clone the repository, run one PowerShell bootstrap script to pull all third-party skills directly from their original authors, then paste the onboarding prompt so your AI assistant fills the vault with your profile, preferences, and active projects.
 
@@ -46,7 +46,8 @@ Download the latest release ZIP or clone the repository, run one PowerShell boot
 - **Ordered vault topology (`1..6`):** Clean numbered directories (`01 - AI START HERE.md`, `02 - MASTER DIRECTORY.md`, `1. Proyek/` through `6. Arsip/`) with no skipped numbers.
 - **Guided onboarding interview (`ONBOARDING-PROMPT.md`):** A single prompt that has your AI ask for your background, communication style, and projects, then write your memory files and `user-profile` automatically.
 - **Built-in `ForDoc` skill:** Produces native `.docx` and `.pdf` academic or formal documents (default `A4`, `4-4-3-3 cm` margins, Times New Roman `12 pt`, 5-tier QA) and guides 7-section PRD planning and execution for software projects. Campus or institutional guidelines always override the built-in preset.
-- **63 curated skills with full attribution:** Five local skills (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`) plus 58 open-source skills from 26 upstream GitHub repositories (`unslop` for UI, `hyperframes` 6 core video skills, `superpowers` 15 engineering skills, `impeccable`, `antislop` 7/7, `design-md-catalog` with 134 brand specs, `shadcn`, `playwright-cli`, `supabase`, `craft-anything`, `logo-design`, `brand-identity`, `manim`, `remotion`, `onetake`, and more). See [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md) for every author, link, and license.
+- **Built-in `yama` skill:** Enforces two-gate reality audits (Viability Audit + Complexity Exorcism), `<=3` non-rubric flows, `Execution Freeze`, and verbatim `Scope Lock (Yama Pact)` agreements before drafting PRDs, code, or redundant agent skills.
+- **64 curated skills with full attribution:** Six local skills (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`, `yama`) plus 58 open-source skills from 26 upstream GitHub repositories (`unslop` for UI, `hyperframes` 6 core video skills, `superpowers` 15 engineering skills, `impeccable`, `antislop` 7/7, `design-md-catalog` with 134 brand specs, `shadcn`, `playwright-cli`, `supabase`, `craft-anything`, `logo-design`, `brand-identity`, `manim`, `remotion`, `onetake`, and more). See [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md) for every author, link, and license.
 - **Portable maintenance and QA scripts:** PowerShell tooling using `$env:USERPROFILE` with automatic Git LFS skip, UTF-8 BOM checks, broken-link audits, and global skill parity verification.
 - **Single source of rules across editors:** Core rules live in `AGENTS.md` with thin adapters for `GEMINI.md`, `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`, and `.github/copilot-instructions.md`.
 
@@ -103,5 +104,5 @@ Production **Karsa Fold** brand assets (master SVGs, retina PNGs in dark, light,
 
 ## Credits and license
 
-- The starter kit structure, automation scripts, brand assets, and 5 local skills are released under the **MIT License** ([LICENSE](LICENSE)).
+- The starter kit structure, automation scripts, brand assets, and 6 local skills are released under the **MIT License** ([LICENSE](LICENSE)).
 - All 58 third-party skills from the 26 upstream repositories remain under their original authors' copyrights and licenses. Full attribution is listed in [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md).

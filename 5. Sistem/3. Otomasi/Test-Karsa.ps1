@@ -22,6 +22,7 @@ $required = @(
     '.agents/skills/malingwarna/SKILL.md',
     '.agents/skills/learn/SKILL.md',
     '.agents/skills/framer-motion-react/SKILL.md',
+    '.agents/skills/yama/SKILL.md',
     '4. Memori/01-inti-karsa.md',
     '4. Memori/07-jejak-sesi.md',
     '4. Memori/08-pustaka-skill.md',

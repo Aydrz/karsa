@@ -4,25 +4,26 @@ type: system
 status: aktif
 area: sistem
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 tags: [jenis/system, topik/skill-routing, topik/ai]
 aliases: [skill registry, skill matrix]
 source_of_truth: true
 review_cycle: monthly
 ---
 
-# Skill Registry - Karsa (63 Active Skills After Bootstrap)
+# Skill Registry - Karsa (64 Active Skills After Bootstrap)
 
-Direktori routing untuk **63 active skills** (`5` skill lokal bawaan di `.agents/skills/` + `58` skill pihak ketiga yang dipasang via `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` dari `26` repo GitHub). Lihat kredit & lisensi lengkap di [[CREDITS-AND-LICENSES]].
+Direktori routing untuk **64 active skills** (`6` skill lokal bawaan di `.agents/skills/` + `58` skill pihak ketiga yang dipasang via `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` dari `26` repo GitHub). Lihat kredit & lisensi lengkap di [[CREDITS-AND-LICENSES]].
 
 ## 1. Alur Pemakaian Skill
 1. Cocokkan tugas ke skill yang relevan di tabel berikut, lalu baca penuh `.agents/skills/<skill>/SKILL.md` (`<= 800` baris) sebelum bekerja.
 2. Baca ulang jika domain tugas berubah.
 
-## 2. Process & Meta Skills (18 Skills)
+## 2. Process & Meta Skills (19 Skills)
 | Kondisi | Skill |
 | :--- | :--- |
 | Profil & aturan umum | `using-superpowers`, `user-profile` |
+| Uji realitas, audit PRD & MVP | `yama` |
 | Desain & rencana | `brainstorming`, `writing-plans` |
 | Eksekusi & paralel | `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents` |
 | Branch Git | `using-git-worktrees`, `finishing-a-development-branch` |
