@@ -6,11 +6,11 @@ Short structural anchors for calibrating verdict discipline, word budgets, and h
 
 Prompt: *"Build a viability audit, pre-mortem, and 4-phase roadmap for a 45-min `$0` Python EXIF photo renamer on copies."*
 ```text
-Verdict: BRAKE - 45-min $0 test on copied files fails faster than any audit.
+Verdict: BRAKE - Don't waste an audit on a 45-min $0 copy script.
 
 - **Risk:** Mixed file extensions or duplicate timestamps overwrite destination filenames.
-- **Live Test:** Run once on 20 copied photos with collision logging (`dry-run` first).
-- **Stop Rule:** Keep only if all 20 rename cleanly with zero errors by +45 min; else delete script.
+- **Safe Test:** Run once on 20 copied photos with collision logging (`dry-run` first).
+- **Stop Rule:** Keep only if all 20 rename cleanly with zero errors by +45 min; else delete. Execute now; bring errors, not theories.
 ```
 
 ## 2. Already-Lean `PROCEED` (Skip Cut Table & Pact)
@@ -22,7 +22,7 @@ Verdict: PROCEED - Single flow, zero server cost, bounded 8h build.
 Confirmed Lean (Cut Table and Devil's Pact skipped):
 - **Risk 1 (Storage Eviction):** Browser cache clears drop local totals; add 1 JSON export backup button.
 - **Risk 2 (Input Friction):** Fat-finger double taps skew counts; debounce clicks (`300ms`).
-- **Stop Check:** Live stall shift uses it daily for 14 days without reverting to paper = PASS; <50% days = archive.
+- **Stop Check:** Live stall shift uses it daily for 14 days without reverting to paper = PASS; <50% days = archive. Ship inside 8h or kill it at Day 14.
 ```
 
 ## 3. `KILL (Sunset Required)` + Override Guard

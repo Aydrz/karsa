@@ -13,7 +13,7 @@ None of the third-party skills are claimed as original work of this starter kit.
 | 3 | `malingwarna` | Offline reference photo color analysis generating Lightroom presets (`.xmp`) and 3D LUTs (`.cube`). | MIT |
 | 4 | `learn` | Protocol for capturing durable lessons and recurring corrections into long-term Vault memory. | MIT |
 | 5 | `framer-motion-react` | SSR-safe React and Next.js animation patterns with Framer Motion. | MIT |
-| 6 | `yama` | Two-gate reality arbiter, Complexity Exorcism MVP cutter, and Devil's Pact pre-PRD/skill negotiator (`495w` hybrid core + 3 references; standalone repo [Aydrz/yama](https://github.com/Aydrz/yama)). | MIT |
+| 6 | `yama` | Two-gate reality arbiter, Complexity Exorcism MVP cutter, and Devil's Pact pre-PRD/skill negotiator (`496w` hybrid core + standalone devil-judge persona + 3 references; standalone repo [Aydrz/yama](https://github.com/Aydrz/yama)). | MIT |
 
 ## 2. Full Directory of 26 Third-Party Skill Repositories (58 Skills)
 
