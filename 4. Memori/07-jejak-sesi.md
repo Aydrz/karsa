@@ -4,7 +4,7 @@ type: memory
 status: aktif
 area: sistem
 created: 2026-12-10
-updated: 2026-12-15
+updated: 2026-12-17
 tags: [jenis/memory, area/sistem, topik/session-log]
 source_of_truth: true
 review_cycle: on-change
@@ -15,6 +15,9 @@ review_cycle: on-change
 > Menyimpan maksimal 5-6 sesi terbaru. Jalankan `Trim-SessionLog.ps1` untuk memindahkan sesi lama ke [[6. Arsip/1. Sesi Lama/session-log-archive]].
 
 ## Riwayat Sesi AI Aktif
+
+## SES-2026-12-17-SYNC-FORDOC-STOPSLOP-SAKHA-MIT-M004
+2026-12-17: Memisahkan `NOTICE` dari `LICENSE` agar GitHub mendeteksi `MIT`, menyinkronkan `.agents/skills/ForDoc/` terbaru (gerbang wajib 3-skill prosa), menambahkan `hardikpandya/stop-slop` & `Aydrz/sakha` (`v0.10`) ke `skill-sources.json` (`28` repo / `60` upstream + `6` lokal = `66` skill), serta memperbarui `README.md`, `INSTALL.md`, dan `CREDITS-AND-LICENSES.md` (`Test-Karsa.ps1` `Exit Code 0`).
 
 ## SES-2026-12-15-YAMA-STANDALONE-PERSONA-M003
 2026-12-15: Pembaruan skill `yama` (`v0.1`, `496` kata `< 500w`) menjadi persona hakim iblis mandiri yang tajam, kejam pada ilusi/bloat, dan tak bertele-tele (`SKILL.md`, `references/examples.md`), serta penambahan aturan override `/yama` netral di `karsa-core.md` dan `global-slash-commands-and-agents.md` (`Test-Karsa.ps1` `Exit Code 0`).

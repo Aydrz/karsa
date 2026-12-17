@@ -94,7 +94,7 @@ if (-not $SkipGlobalMirror -and -not (Test-Path -LiteralPath $globalSkillsRoot))
 }
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host " KARSA - BOOTSTRAP 58 THIRD-PARTY SKILLS" -ForegroundColor Cyan
+Write-Host " KARSA - BOOTSTRAP 60 UPSTREAM SKILLS" -ForegroundColor Cyan
 Write-Host " Vault : $resolvedVault" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 
@@ -165,7 +165,7 @@ try {
 
 Write-Host "`n====================================================" -ForegroundColor Cyan
 Write-Host " BOOTSTRAP SELESAI: $installed dipasang | $skipped dilewati | $($failed.Count) gagal" -ForegroundColor Green
-Write-Host " Kredit penuh 26 author upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
+Write-Host " Kredit penuh 28 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 if ($failed.Count -gt 0) { exit 1 }
 exit 0

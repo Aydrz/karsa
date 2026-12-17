@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "updated": "2026-12-14",
+    "updated": "2026-12-17",
     "repos": {
         "obra/superpowers": {
             "url": "https://github.com/obra/superpowers.git",
@@ -380,6 +380,35 @@
             ],
             "author": "HeyGen",
             "license": "Apache-2.0"
+        },
+        "hardikpandya/stop-slop": {
+            "url": "https://github.com/hardikpandya/stop-slop.git",
+            "branch": "HEAD",
+            "last_sha": "8da1f030185bdfe8471220585162991eaeb970e9",
+            "last_checked": "2026-12-17",
+            "last_updated": "2026-12-16",
+            "update_mode": "sync_dir",
+            "skills": [
+                "stop-slop"
+            ],
+            "author": "Hardik Pandya",
+            "license": "MIT"
+        },
+        "Aydrz/sakha": {
+            "url": "https://github.com/Aydrz/sakha.git",
+            "branch": "HEAD",
+            "last_sha": "67415dfe891ef55f3f8b0fa5127ba31a5a67a98b",
+            "last_checked": "2026-12-17",
+            "last_updated": "2026-12-17",
+            "update_mode": "sync_dir",
+            "path_map": {
+                "sakha": "skills/sakha"
+            },
+            "skills": [
+                "sakha"
+            ],
+            "author": "Aydrz",
+            "license": "MIT"
         }
     },
     "local_only_skills": [

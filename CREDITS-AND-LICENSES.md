@@ -1,6 +1,6 @@
 # Credits and Third-Party Skill Licenses
 
-**Karsa** clearly separates its local workspace template framework (MIT License) from **58 open-source third-party skills sourced from 26 upstream GitHub repositories**.
+**Karsa** clearly separates its local workspace template framework (MIT License) from **60 open-source upstream skills sourced from 28 GitHub repositories**.
 
 None of the third-party skills are claimed as original work of this starter kit. The `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` script downloads each skill directly from its official upstream repository so original attribution, updates, and license terms stay intact.
 
@@ -8,14 +8,14 @@ None of the third-party skills are claimed as original work of this starter kit.
 
 | No | Skill | Description | License |
 | :--- | :--- | :--- | :--- |
-| 1 | `ForDoc` | Native `.docx`/`.pdf` formal and academic document engine with study and PRD workflow support (universal, configurable). | MIT |
+| 1 | `ForDoc` | Native `.docx`/`.pdf` formal and academic document engine (Category Intake Gate, mandatory 3-skill prose gate, zero-dep Python OOXML, 5-tier QA; standalone repo [Aydrz/ForDoc](https://github.com/Aydrz/ForDoc)). | MIT |
 | 2 | `user-profile` | Vault owner profile template populated by the AI during onboarding. | MIT |
 | 3 | `malingwarna` | Offline reference photo color analysis generating Lightroom presets (`.xmp`) and 3D LUTs (`.cube`). | MIT |
 | 4 | `learn` | Protocol for capturing durable lessons and recurring corrections into long-term Vault memory. | MIT |
 | 5 | `framer-motion-react` | SSR-safe React and Next.js animation patterns with Framer Motion. | MIT |
 | 6 | `yama` | Two-gate reality arbiter, Complexity Exorcism MVP cutter, and Devil's Pact pre-PRD/skill negotiator (`496w` hybrid core + standalone devil-judge persona + 3 references; standalone repo [Aydrz/yama](https://github.com/Aydrz/yama)). | MIT |
 
-## 2. Full Directory of 26 Third-Party Skill Repositories (58 Skills)
+## 2. Full Directory of 28 Upstream Skill Repositories (60 Skills)
 
 | No | Official GitHub Repository | Author / Maintainer | License | Installed Skills | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -45,6 +45,8 @@ None of the third-party skills are claimed as original work of this starter kit.
 | 24 | [social-media-skills/ai-clipping-skill](https://github.com/social-media-skills/ai-clipping-skill) | social-media-skills | Upstream | `ai-clipping-skill` | Automated vertical social video clipping pipeline (`ai-clipping-skill`) |
 | 25 | [heydamir/unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky (@heydamir) | CC-BY-4.0 (attribution required) | `unslop` | Mandatory 9-pass UI anti-slop redline and design craft skill (`unslop`) |
 | 26 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | HeyGen | Apache-2.0 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` | 6 Core Skills for deterministic HTML-to-MP4 video rendering (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`) |
+| 27 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | `stop-slop` | AI writing pattern removal, active voice, and 50-point prose rubric (`>= 35/50`) |
+| 28 | [Aydrz/sakha](https://github.com/Aydrz/sakha) | Aydrz | MIT | `sakha` | Optional nameable, self-renaming AI companion skill built on a local `SOUL.md` architecture (`v0.10`) |
 
 ## 3. Attribution Notes
 - **`heydamir/unslop` (`CC-BY-4.0`):** Created by Damir Sokolovsky (`https://x.com/heydamir`, `https://heydamir.design/unslop`). Retain original creator attribution in any copy or adaptation.

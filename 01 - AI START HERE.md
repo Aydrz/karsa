@@ -28,7 +28,7 @@ review_cycle: on-change
 | Gaya bahasa, selera UI, & preferensi | [[4. Memori/04-gaya-kerja]] |
 | Daftar proyek & arsitektur aktif | [[4. Memori/05-karya-proyek]] & `1. Proyek/<slug>/README.md` |
 | Konteks obrolan & riwayat sesi | [[4. Memori/06-konteks-kini]] & [[4. Memori/07-jejak-sesi]] |
-| Daftar `64` skill aktif & aturan baca skill | [[4. Memori/08-pustaka-skill]] & [[5. Sistem/2. SOP/sop-baca-skill-dan-qa]] |
+| Daftar `66` skill aktif & aturan baca skill | [[4. Memori/08-pustaka-skill]] & [[5. Sistem/2. SOP/sop-baca-skill-dan-qa]] |
 | Struktur folder & istilah baku | [[5. Sistem/1. Konfigurasi/tatanan-karsa]] & [[3. Referensi/kamus-karsa]] |
 | Rekam capaian & arsip lama | [[4. Memori/13-jejak-capaian]] & `6. Arsip/` |
 
