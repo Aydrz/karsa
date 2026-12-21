@@ -1,8 +1,9 @@
-"""ForDoc v0.1 Zero-Dependency Native OOXML (.docx) Builder.
+"""ForDoc v0.2 Zero-Dependency Native OOXML (.docx) Builder.
 
 Builds clean, Word-compliant .docx files for both academic (Kuliah: Tugas,
-Makalah, Laporan) and office (Kantor: Surat, Nota Dinas, BAST, Laporan Kerja,
-SOP, Proposal) categories using Python Standard Library only.
+Makalah, Artikel Ilmiah, Laporan/Tesis/Disertasi) and office (Kantor: Surat,
+Nota Dinas, BAST, Laporan Kerja, SOP, Proposal) categories using Python
+Standard Library only.
 
 Usage:
     python scripts/build_docx.py --spec spec.json --output out.docx [--preset akademik-id]
@@ -13,6 +14,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -58,15 +60,18 @@ class DocxPackageBuilder:
         self.media_files: list[tuple[str, bytes]] = []
         self.media_exts: set[str] = set()
         self.extra_rels: list[tuple[str, str, str]] = []
+        self.footnotes: list[tuple[int, str]] = []
+        self._next_footnote_id = 1
         self._next_rid = 10
         self._next_docpr_id = 1
 
-        # Fixed header/footer rIds (rId4..rId8)
+        # Fixed header/footer/footnotes rIds (rId4..rId9)
         self.RID_HDR_EMPTY = "rId4"
         self.RID_HDR_RIGHT = "rId5"
         self.RID_FTR_EMPTY = "rId6"
         self.RID_FTR_CENTER = "rId7"
         self.RID_FTR_RIGHT = "rId8"
+        self.RID_FOOTNOTES = "rId9"
 
         self.font_body = preset["font"]["body_family"]
         self.size_body = float(preset["font"]["body_size_pt"])
@@ -75,6 +80,10 @@ class DocxPackageBuilder:
         self.font_code = preset["font"]["code_family"]
         self.size_code = float(preset["font"]["code_size_pt"])
         self.size_caption = float(preset["font"]["caption_size_pt"])
+        self.size_footnote = float(preset["font"].get("footnote_size_pt", 10.0))
+        self.footnote_restart = str(
+            spec.get("footnote_restart", preset.get("footnote_restart", "continuous"))
+        ).strip()
 
         self.line_body = line_spacing_to_val(preset["spacing"]["body_line"])
         self.line_toc = line_spacing_to_val(preset["spacing"]["toc_line"])
@@ -92,6 +101,37 @@ class DocxPackageBuilder:
         w_twips, _ = get_paper_twips(preset["paper"])
         m = preset["margins_cm"]
         self.content_width_twips = w_twips - cm_to_twips(m["left"]) - cm_to_twips(m["right"])
+
+    def _register_footnote(self, text: str) -> int:
+        fn_id = self._next_footnote_id
+        self._next_footnote_id += 1
+        self.footnotes.append((fn_id, str(text).strip()))
+        return fn_id
+
+    def _rich(
+        self,
+        text: str,
+        size_pt: float | None = None,
+        *,
+        bold: bool = False,
+        italic: bool = False,
+        underline: bool = False,
+        color: str = "000000",
+        allow_footnotes: bool = True,
+    ) -> str:
+        sz = float(size_pt) if size_pt is not None else self.size_body
+        return rich_runs_xml(
+            text,
+            self.font_body,
+            sz,
+            code_family=self.font_code,
+            code_size_pt=self.size_code if sz >= self.size_body else max(8.0, sz - 1.0),
+            bold=bold,
+            italic=italic,
+            underline=underline,
+            color=color,
+            footnote_cb=self._register_footnote if allow_footnotes else None,
+        )
 
     def _add_image(self, image_path: Path, width_cm: float, height_cm: float | None = None) -> tuple[str, int, int]:
         ext, w_px, h_px = read_image_info(image_path)
@@ -162,6 +202,7 @@ class DocxPackageBuilder:
         first_line: int | None = None,
         hanging: int | None = None,
         left_indent: int | None = None,
+        right_indent: int | None = None,
         keep_next: bool = False,
         keep_lines: bool = False,
         page_break_before: bool = False,
@@ -200,6 +241,8 @@ class DocxPackageBuilder:
         ind_attrs = []
         if left_indent is not None:
             ind_attrs.append(f'w:left="{left_indent}"')
+        if right_indent is not None:
+            ind_attrs.append(f'w:right="{right_indent}"')
         if first_line is not None and first_line > 0:
             ind_attrs.append(f'w:firstLine="{first_line}"')
         elif hanging is not None and hanging > 0:
@@ -229,15 +272,7 @@ class DocxPackageBuilder:
             after = pt_to_twips(block["after_pt"]) if "after_pt" in block else self.after_body
             out.append(
                 self._p_xml(
-                    rich_runs_xml(
-                        text,
-                        self.font_body,
-                        self.size_body,
-                        code_family=self.font_code,
-                        code_size_pt=self.size_code,
-                        bold=bold,
-                        italic=italic,
-                    ),
+                    self._rich(text, bold=bold, italic=italic),
                     style="Normal",
                     align=align,
                     line=line,
@@ -245,6 +280,90 @@ class DocxPackageBuilder:
                     first_line=self.indent_first if use_indent else None,
                 )
             )
+            return out
+
+        if btype in ("blockquote", "quote"):
+            # Long direct quotation (>= 40 words / >= 6 lines) or translation: 1.0 spacing, indented left, no quotes
+            text = str(block.get("text", ""))
+            q_indent = cm_to_twips(float(block.get("indent_cm", 1.27)))
+            q_size = float(block.get("size_pt", self.size_caption))
+            q_italic = bool(block.get("italic", False))
+            q_align = str(block.get("align", self.align_body))
+            source = block.get("source")
+            out.append(
+                self._p_xml(
+                    self._rich(text, size_pt=q_size, italic=q_italic),
+                    style="BlockQuote",
+                    align=q_align,
+                    line=self.line_caption,
+                    before=pt_to_twips(6),
+                    after=pt_to_twips(2) if source else pt_to_twips(6),
+                    left_indent=q_indent,
+                )
+            )
+            if source:
+                out.append(
+                    self._p_xml(
+                        self._rich(str(source), size_pt=q_size, italic=True),
+                        style="BlockQuote",
+                        align="right",
+                        line=self.line_caption,
+                        after=pt_to_twips(6),
+                        left_indent=q_indent,
+                    )
+                )
+            return out
+
+        if btype == "abstract":
+            # Academic abstract (1.0 spacing, optional heading, optional symmetric indent, keywords line)
+            ab_heading = block.get("heading")
+            ab_indent_cm = float(block.get("indent_cm", 1.0 if self.doc_type == "artikel" else 0.0))
+            ab_indent = cm_to_twips(ab_indent_cm) if ab_indent_cm > 0 else None
+            ab_size = float(block.get("size_pt", self.size_caption if self.doc_type == "artikel" else self.size_body))
+            ab_italic = bool(block.get("italic", False))
+            if ab_heading:
+                out.append(
+                    self._p_xml(
+                        run_xml(str(ab_heading), self.font_body, self.size_subhead, bold=True, italic=ab_italic),
+                        align="center",
+                        line=self.line_caption,
+                        before=pt_to_twips(8),
+                        after=pt_to_twips(4),
+                        keep_next=True,
+                    )
+                )
+            raw_paras = block.get("paragraphs") or ([block.get("text", "")] if block.get("text") else [])
+            for idx_p, p_txt in enumerate(raw_paras):
+                out.append(
+                    self._p_xml(
+                        self._rich(str(p_txt), size_pt=ab_size, italic=ab_italic, allow_footnotes=False),
+                        style="Normal",
+                        align="both",
+                        line=self.line_caption,
+                        after=pt_to_twips(4) if idx_p < len(raw_paras) - 1 else pt_to_twips(4),
+                        left_indent=ab_indent,
+                        right_indent=ab_indent,
+                    )
+                )
+            keywords = block.get("keywords") or []
+            if keywords:
+                kw_label = str(block.get("keywords_label", "Keywords" if ab_italic else "Kata Kunci")).rstrip(":")
+                kw_text = ", ".join(str(k).strip() for k in keywords if str(k).strip())
+                kw_runs = (
+                    run_xml(f"{kw_label}: ", self.font_body, ab_size, bold=True, italic=ab_italic)
+                    + self._rich(kw_text, size_pt=ab_size, italic=ab_italic, allow_footnotes=False)
+                )
+                out.append(
+                    self._p_xml(
+                        kw_runs,
+                        style="Normal",
+                        align="left",
+                        line=self.line_caption,
+                        after=pt_to_twips(10),
+                        left_indent=ab_indent,
+                        right_indent=ab_indent,
+                    )
+                )
             return out
 
         if btype == "heading":
@@ -299,13 +418,7 @@ class DocxPackageBuilder:
             for item in block.get("items", []):
                 out.append(
                     self._p_xml(
-                        rich_runs_xml(
-                            str(item),
-                            self.font_body,
-                            self.size_body,
-                            code_family=self.font_code,
-                            code_size_pt=self.size_code,
-                        ),
+                        self._rich(str(item)),
                         style="Normal",
                         align=self.align_body,
                         line=self.line_body,
@@ -533,6 +646,12 @@ class DocxPackageBuilder:
                 )
             return out
 
+        if btype == "signature":
+            return self._render_signatures([block])
+
+        if btype == "signatures":
+            return self._render_signatures(list(block.get("items") or []))
+
         return out
 
     def _render_cover(self, cover: dict[str, Any]) -> list[str]:
@@ -711,11 +830,12 @@ class DocxPackageBuilder:
                 cell_body = self._p_xml("", align="left", line=self.line_caption)
             else:
                 ps: list[str] = []
+                sig_align = str(sig.get("align", "right" if len(signatures) == 1 and self.category == "kuliah" else "center"))
                 if sig.get("place_date"):
                     ps.append(
                         self._p_xml(
                             run_xml(str(sig["place_date"]), self.font_body, self.size_body),
-                            align="center",
+                            align=sig_align,
                             line=self.line_caption,
                             before=pt_to_twips(12),
                         )
@@ -724,16 +844,16 @@ class DocxPackageBuilder:
                     ps.append(
                         self._p_xml(
                             run_xml(str(sig["role"]), self.font_body, self.size_body),
-                            align="center",
+                            align=sig_align,
                             line=self.line_caption,
-                            after=pt_to_twips(42),
+                            after=pt_to_twips(54),
                         )
                     )
                 if sig.get("name"):
                     ps.append(
                         self._p_xml(
-                            run_xml(str(sig["name"]), self.font_body, self.size_body, bold=True, underline=True),
-                            align="center",
+                            run_xml(str(sig["name"]), self.font_body, self.size_body, bold=True, underline=bool(sig.get("underline", self.category != "kuliah"))),
+                            align=sig_align,
                             line=self.line_caption,
                         )
                     )
@@ -741,7 +861,7 @@ class DocxPackageBuilder:
                     ps.append(
                         self._p_xml(
                             run_xml(str(sig["id_label"]), self.font_body, self.size_body),
-                            align="center",
+                            align=sig_align,
                             line=self.line_caption,
                         )
                     )
@@ -750,16 +870,30 @@ class DocxPackageBuilder:
         out.append(f"<w:tbl>{tbl_pr}{tbl_grid}<w:tr><w:trPr><w:cantSplit/></w:trPr>{''.join(cells)}</w:tr></w:tbl>")
         return out
 
-    def _render_references(self, refs: list[str], title: str = "DAFTAR PUSTAKA") -> list[str]:
-        out: list[str] = []
+    def _sort_bib_items(self, refs: list[str]) -> list[str]:
         items = list(refs)
-        if not self.spec.get("preserve_reference_order", False):
-            items = sorted(items, key=lambda s: s.strip().lower())
+        if self.spec.get("preserve_reference_order", False):
+            return items
+        if any(re.match(r"^[-_]{3,}", str(s).strip()) for s in items):
+            return items
+        return sorted(
+            items,
+            key=lambda s: re.sub(r"^(?:al-|el-)", "", str(s).strip(), flags=re.IGNORECASE).lower(),
+        )
+
+    def _render_references(
+        self,
+        refs: list[str] | None = None,
+        title: str | None = None,
+        grouped: list[dict[str, Any]] | None = None,
+    ) -> list[str]:
+        out: list[str] = []
+        heading_title = title or str(self.spec.get("references_title", "DAFTAR PUSTAKA"))
         ch_upper = bool(self.preset.get("chapter", {}).get("uppercase", True))
         ch_center = bool(self.preset.get("chapter", {}).get("centered", True))
         out.append(
             self._p_xml(
-                run_xml(title.upper() if ch_upper else title, self.font_body, self.size_chapter, bold=True),
+                run_xml(heading_title.upper() if ch_upper else heading_title, self.font_body, self.size_chapter, bold=True),
                 style="Heading1",
                 align="center" if ch_center else "left",
                 line=self.line_body,
@@ -767,7 +901,42 @@ class DocxPackageBuilder:
                 keep_next=True,
             )
         )
-        for ref in items:
+        if grouped:
+            for grp in grouped:
+                grp_head = str(grp.get("heading", "")).strip()
+                if grp_head:
+                    out.append(
+                        self._p_xml(
+                            run_xml(grp_head, self.font_body, self.size_subhead, bold=True),
+                            style="BibliographyHeading",
+                            align="left",
+                            line=self.line_bib,
+                            before=pt_to_twips(8),
+                            after=pt_to_twips(4),
+                            keep_next=True,
+                        )
+                    )
+                for ref in self._sort_bib_items(grp.get("items") or []):
+                    out.append(
+                        self._p_xml(
+                            rich_runs_xml(
+                                str(ref),
+                                self.font_body,
+                                self.size_body,
+                                code_family=self.font_code,
+                                code_size_pt=self.size_code,
+                            ),
+                            style="Bibliography",
+                            align=self.align_body,
+                            line=self.line_bib,
+                            after=self.after_bib,
+                            left_indent=self.indent_hanging,
+                            hanging=self.indent_hanging,
+                        )
+                    )
+            return out
+
+        for ref in self._sort_bib_items(refs or []):
             out.append(
                 self._p_xml(
                     rich_runs_xml(
@@ -811,12 +980,13 @@ class DocxPackageBuilder:
             fm_elems: list[str] = []
             for idx, fm in enumerate(front_matter):
                 fm_title = str(fm.get("title", "")).upper()
+                is_list_field = bool(fm.get("is_toc") or fm.get("is_lot") or fm.get("is_lof"))
                 fm_elems.append(
                     self._p_xml(
                         run_xml(fm_title, self.font_body, self.size_chapter, bold=True),
-                        style="TOCHeading" if fm.get("is_toc") else "Heading1",
+                        style="TOCHeading" if is_list_field else "Heading1",
                         align="center",
-                        line=self.line_toc if fm.get("is_toc") else self.line_body,
+                        line=self.line_toc if is_list_field else self.line_body,
                         after=pt_to_twips(12),
                         keep_next=True,
                         page_break_before=(idx > 0),
@@ -830,6 +1000,36 @@ class DocxPackageBuilder:
                                 self.font_body,
                                 self.size_body,
                                 placeholder="[Klik kanan -> Update Field di Word/LibreOffice untuk memperbarui Daftar Isi otomatis]",
+                            ),
+                            style="Normal",
+                            align="left",
+                            line=self.line_toc,
+                            after=pt_to_twips(6),
+                        )
+                    )
+                elif fm.get("is_lot"):
+                    fm_elems.append(
+                        self._p_xml(
+                            field_xml(
+                                'TOC \\h \\z \\c "Tabel"',
+                                self.font_body,
+                                self.size_body,
+                                placeholder="[Klik kanan -> Update Field di Word/LibreOffice untuk memperbarui Daftar Tabel otomatis]",
+                            ),
+                            style="Normal",
+                            align="left",
+                            line=self.line_toc,
+                            after=pt_to_twips(6),
+                        )
+                    )
+                elif fm.get("is_lof"):
+                    fm_elems.append(
+                        self._p_xml(
+                            field_xml(
+                                'TOC \\h \\z \\c "Gambar"',
+                                self.font_body,
+                                self.size_body,
+                                placeholder="[Klik kanan -> Update Field di Word/LibreOffice untuk memperbarui Daftar Gambar otomatis]",
                             ),
                             style="Normal",
                             align="left",
@@ -855,16 +1055,20 @@ class DocxPackageBuilder:
         chapters = self.spec.get("chapters") or []
         if chapters:
             ch_cfg = self.preset.get("chapter", {})
-            diff_first = bool(ch_cfg.get("different_first_page", True))
+            diff_first = bool(ch_cfg.get("different_first_page", False))
             first_pos = ch_cfg.get("first_page_number_pos", "footer_center")
-            cont_pos = ch_cfg.get("continuation_page_number_pos", "header_right")
+            cont_pos = ch_cfg.get("continuation_page_number_pos", "footer_center")
 
             hdr_def = self.RID_HDR_RIGHT if cont_pos == "header_right" else self.RID_HDR_EMPTY
             ftr_def = self.RID_FTR_RIGHT if cont_pos == "footer_right" else (
                 self.RID_FTR_CENTER if cont_pos == "footer_center" else self.RID_FTR_EMPTY
             )
             hdr_first = self.RID_HDR_EMPTY
-            ftr_first = self.RID_FTR_CENTER if first_pos == "footer_center" else self.RID_FTR_RIGHT
+            ftr_first = (
+                self.RID_FTR_EMPTY
+                if first_pos == "none"
+                else (self.RID_FTR_CENTER if first_pos == "footer_center" else self.RID_FTR_RIGHT)
+            )
 
             for idx, ch in enumerate(chapters):
                 ch_elems: list[str] = []
@@ -899,8 +1103,9 @@ class DocxPackageBuilder:
                 sections_content.append((ch_elems, ch_sect))
 
             refs = self.spec.get("references") or []
-            if refs:
-                ref_elems = self._render_references(refs)
+            refs_grouped = self.spec.get("references_grouped") or []
+            if refs or refs_grouped:
+                ref_elems = self._render_references(refs, grouped=refs_grouped or None)
                 ref_sect = make_sectpr_xml(
                     self.preset,
                     section_type="nextPage",
@@ -962,12 +1167,21 @@ class DocxPackageBuilder:
                     )
             for blk in self.spec.get("blocks", []):
                 body_elems.extend(self._render_block(blk))
-            if self.spec.get("references"):
-                body_elems.extend(self._render_references(self.spec["references"]))
+            if self.spec.get("references") or self.spec.get("references_grouped"):
+                body_elems.extend(
+                    self._render_references(
+                        self.spec.get("references") or [],
+                        grouped=self.spec.get("references_grouped") or None,
+                    )
+                )
             if self.spec.get("signatures"):
                 body_elems.extend(self._render_signatures(self.spec["signatures"]))
 
             show_page_num = bool(self.spec.get("show_page_numbers", self.category == "kuliah"))
+            flat_pos = self.preset.get("chapter", {}).get("continuation_page_number_pos", "footer_center")
+            flat_ftr = (
+                self.RID_FTR_CENTER if flat_pos == "footer_center" else self.RID_FTR_RIGHT
+            ) if show_page_num else self.RID_FTR_EMPTY
             flat_sect = make_sectpr_xml(
                 self.preset,
                 section_type=None,
@@ -975,7 +1189,7 @@ class DocxPackageBuilder:
                 pg_num_fmt="decimal" if show_page_num else None,
                 pg_num_start=1 if show_page_num else None,
                 header_default_rid=self.RID_HDR_EMPTY,
-                footer_default_rid=self.RID_FTR_RIGHT if show_page_num else self.RID_FTR_EMPTY,
+                footer_default_rid=flat_ftr,
             )
             sections_content.append((body_elems, flat_sect))
 
@@ -1006,6 +1220,7 @@ class DocxPackageBuilder:
         sz_sub = pt_to_half_pt(self.size_subhead)
         sz_code = pt_to_half_pt(self.size_code)
         sz_cap = pt_to_half_pt(self.size_caption)
+        sz_fn = pt_to_half_pt(self.size_footnote)
         return (
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
             f'<w:styles xmlns:w="{W_NS}">'
@@ -1050,20 +1265,47 @@ class DocxPackageBuilder:
             f'<w:rPr><w:rFonts w:ascii="{code_fam}" w:hAnsi="{code_fam}" w:cs="{code_fam}"/>'
             f'<w:sz w:val="{sz_code}"/><w:szCs w:val="{sz_code}"/></w:rPr>'
             "</w:style>"
+            '<w:style w:type="paragraph" w:styleId="BibliographyHeading">'
+            '<w:name w:val="Bibliography Heading"/><w:basedOn w:val="Normal"/>'
+            f'<w:pPr><w:keepNext/><w:spacing w:before="160" w:after="80" w:line="{self.line_bib}" w:lineRule="auto"/></w:pPr>'
+            f'<w:rPr><w:b/><w:sz w:val="{sz_sub}"/><w:szCs w:val="{sz_sub}"/></w:rPr>'
+            "</w:style>"
             '<w:style w:type="paragraph" w:styleId="Bibliography">'
             '<w:name w:val="Bibliography"/><w:basedOn w:val="Normal"/>'
             f'<w:pPr><w:spacing w:after="{self.after_bib}" w:line="{self.line_bib}" w:lineRule="auto"/>'
             f'<w:ind w:left="{self.indent_hanging}" w:hanging="{self.indent_hanging}"/></w:pPr>'
             "</w:style>"
+            '<w:style w:type="paragraph" w:styleId="BlockQuote">'
+            '<w:name w:val="Quote"/><w:basedOn w:val="Normal"/>'
+            f'<w:pPr><w:spacing w:line="{self.line_caption}" w:lineRule="auto"/>'
+            f'<w:ind w:left="{cm_to_twips(1.27)}"/></w:pPr>'
+            f'<w:rPr><w:sz w:val="{sz_cap}"/><w:szCs w:val="{sz_cap}"/></w:rPr>'
+            "</w:style>"
+            '<w:style w:type="character" w:styleId="FootnoteReference">'
+            '<w:name w:val="footnote reference"/>'
+            '<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>'
+            "</w:style>"
+            '<w:style w:type="paragraph" w:styleId="FootnoteText">'
+            '<w:name w:val="footnote text"/><w:basedOn w:val="Normal"/>'
+            f'<w:pPr><w:spacing w:before="0" w:after="40" w:line="{self.line_caption}" w:lineRule="auto"/></w:pPr>'
+            f'<w:rPr><w:rFonts w:ascii="{fam}" w:hAnsi="{fam}" w:cs="{fam}"/>'
+            f'<w:sz w:val="{sz_fn}"/><w:szCs w:val="{sz_fn}"/></w:rPr>'
+            "</w:style>"
             "</w:styles>"
         )
 
     def _build_settings_xml(self) -> str:
+        fn_pr = (
+            '<w:footnotePr><w:numRestart w:val="eachSect"/></w:footnotePr>'
+            if self.footnote_restart == "eachSect"
+            else ""
+        )
         return (
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
             f'<w:settings xmlns:w="{W_NS}">'
             '<w:updateFields w:val="true"/>'
             '<w:defaultTabStop w:val="720"/>'
+            f"{fn_pr}"
             "</w:settings>"
         )
 
@@ -1103,6 +1345,45 @@ class DocxPackageBuilder:
             f'<w:{root_tag} xmlns:w="{W_NS}" xmlns:r="{R_NS}">{inner}</w:{root_tag}>'
         )
 
+    def _build_footnotes_xml(self) -> str:
+        fam = xml_escape(self.font_body)
+        sz_fn = pt_to_half_pt(self.size_footnote)
+        fn_items = [
+            '<w:footnote w:type="separator" w:id="-1">'
+            '<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+            '<w:r><w:separator/></w:r></w:p></w:footnote>',
+            '<w:footnote w:type="continuationSeparator" w:id="0">'
+            '<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+            '<w:r><w:continuationSeparator/></w:r></w:p></w:footnote>',
+        ]
+        for fn_id, fn_text in self.footnotes:
+            ref_run = (
+                "<w:r><w:rPr>"
+                '<w:rStyle w:val="FootnoteReference"/>'
+                f'<w:rFonts w:ascii="{fam}" w:hAnsi="{fam}" w:cs="{fam}"/>'
+                f'<w:sz w:val="{sz_fn}"/><w:szCs w:val="{sz_fn}"/><w:vertAlign w:val="superscript"/>'
+                "</w:rPr><w:footnoteRef/></w:r>"
+            )
+            body_runs = rich_runs_xml(
+                f" {fn_text}",
+                self.font_body,
+                self.size_footnote,
+                code_family=self.font_code,
+                code_size_pt=max(8.0, self.size_footnote - 1.0),
+            )
+            p_xml = self._p_xml(
+                ref_run + body_runs,
+                style="FootnoteText",
+                align="left",
+                line=self.line_caption,
+                after=pt_to_twips(2),
+            )
+            fn_items.append(f'<w:footnote w:id="{fn_id}">{p_xml}</w:footnote>')
+        return (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+            f'<w:footnotes xmlns:w="{W_NS}" xmlns:r="{R_NS}">{"".join(fn_items)}</w:footnotes>'
+        )
+
     def _build_document_rels_xml(self) -> str:
         rels = [
             ("rId1", "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles", "styles.xml"),
@@ -1113,7 +1394,14 @@ class DocxPackageBuilder:
             (self.RID_FTR_EMPTY, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer", "footer_empty.xml"),
             (self.RID_FTR_CENTER, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer", "footer_center.xml"),
             (self.RID_FTR_RIGHT, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer", "footer_right.xml"),
-        ] + self.extra_rels
+        ]
+        if self.footnotes:
+            rels.append((
+                self.RID_FOOTNOTES,
+                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes",
+                "footnotes.xml",
+            ))
+        rels += self.extra_rels
         entries = "".join(
             f'<Relationship Id="{rid}" Type="{rtype}" Target="{target}"/>'
             for rid, rtype, target in rels
@@ -1150,6 +1438,10 @@ class DocxPackageBuilder:
             '<Override PartName="/word/footer_right.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>',
             '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>',
         ]
+        if self.footnotes:
+            overrides.append(
+                '<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/>'
+            )
         return (
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
             f'<Types xmlns="{CT_NS}">{"".join(defaults)}{"".join(overrides)}</Types>'
@@ -1187,6 +1479,8 @@ class DocxPackageBuilder:
             zf.writestr("word/footer_empty.xml", self._hdr_ftr_xml("ftr", None).encode("utf-8"))
             zf.writestr("word/footer_center.xml", self._hdr_ftr_xml("ftr", "center").encode("utf-8"))
             zf.writestr("word/footer_right.xml", self._hdr_ftr_xml("ftr", "right").encode("utf-8"))
+            if self.footnotes:
+                zf.writestr("word/footnotes.xml", self._build_footnotes_xml().encode("utf-8"))
             zf.writestr("word/_rels/document.xml.rels", self._build_document_rels_xml().encode("utf-8"))
             for media_path, media_bytes in self.media_files:
                 zf.writestr(media_path, media_bytes)
@@ -1205,10 +1499,10 @@ def build_docx(spec: dict[str, Any], preset_ref: str | Path | None, output_path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="ForDoc v0.1 Zero-Dependency .docx Builder")
+    parser = argparse.ArgumentParser(description="ForDoc v0.2 Zero-Dependency .docx Builder")
     parser.add_argument("--spec", required=True, help="Path to JSON document specification")
     parser.add_argument("--output", required=True, help="Path to output .docx file")
-    parser.add_argument("--preset", default=None, help="Preset ID (akademik-id, kantor-dinas-id, internasional-apa-ieee) or JSON path")
+    parser.add_argument("--preset", default=None, help="Preset ID (akademik-id, artikel-jurnal-id, pascasarjana-b5-id, kantor-dinas-id, kantor-f4-dinas, internasional-apa-ieee) or JSON path")
     args = parser.parse_args(argv)
 
     spec_path = Path(args.spec)

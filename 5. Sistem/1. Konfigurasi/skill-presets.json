@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-21",
+  "description": "Named skill deployment presets for Install-KarsaSkills.ps1 (inspired by central-library preset separation).",
+  "presets": {
+    "core": {
+      "label": "Core Memory, Discipline & Reality Check",
+      "skills": [
+        "ForDoc",
+        "yama",
+        "sakha",
+        "user-profile",
+        "learn",
+        "humanizer",
+        "stop-slop",
+        "antislop",
+        "antislop-copywriting",
+        "antislop-code"
+      ]
+    },
+    "academic": {
+      "label": "Formal & Academic Writing Suite (ForDoc 6-Skill Bundle + Office Tools)",
+      "skills": [
+        "ForDoc",
+        "naskah-id",
+        "humanizer",
+        "antislop",
+        "antislop-copywriting",
+        "stop-slop",
+        "docx",
+        "pdf",
+        "xlsx"
+      ]
+    },
+    "frontend": {
+      "label": "Web UI, Design Systems & Frontend Craft",
+      "skills": [
+        "unslop",
+        "impeccable",
+        "frontend-design",
+        "design-md-catalog",
+        "design-taste-frontend",
+        "antislop",
+        "antislop-ui",
+        "antislop-human",
+        "antislop-layoutmobile",
+        "antislop-pixel",
+        "shadcn",
+        "vercel-react-best-practices",
+        "framer-motion-react",
+        "logo-design",
+        "brand-identity"
+      ]
+    },
+    "video": {
+      "label": "Motion Graphics & Video Production",
+      "skills": [
+        "hyperframes",
+        "hyperframes-cli",
+        "hyperframes-registry",
+        "media-use",
+        "onetake",
+        "remotion-best-practices",
+        "video-shotcraft",
+        "video-skills-catalog",
+        "reverse-any-video",
+        "style-sampling"
+      ]
+    }
+  }
+}

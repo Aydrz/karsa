@@ -1,6 +1,6 @@
 # Credits and Third-Party Skill Licenses
 
-**Karsa** clearly separates its local workspace template framework (MIT License) from **60 open-source upstream skills sourced from 28 GitHub repositories**.
+**Karsa** clearly separates its local workspace template framework (MIT License) from **61 open-source upstream skills sourced from 29 GitHub repositories**.
 
 None of the third-party skills are claimed as original work of this starter kit. The `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` script downloads each skill directly from its official upstream repository so original attribution, updates, and license terms stay intact.
 
@@ -8,14 +8,14 @@ None of the third-party skills are claimed as original work of this starter kit.
 
 | No | Skill | Description | License |
 | :--- | :--- | :--- | :--- |
-| 1 | `ForDoc` | Native `.docx`/`.pdf` formal and academic document engine (Category Intake Gate, mandatory 3-skill prose gate, zero-dep Python OOXML, 5-tier QA; standalone repo [Aydrz/ForDoc](https://github.com/Aydrz/ForDoc)). | MIT |
+| 1 | `ForDoc` | Native `.docx`/`.pdf` formal and academic document engine (Category Intake Gate, 6 presets incl. `pascasarjana-b5-id` and `MONOGRAF`, 6 bundled MIT skills incl. `naskah-id` + 3-skill prose gate, zero-dep Python OOXML, 5-tier QA; standalone repo [Aydrz/ForDoc](https://github.com/Aydrz/ForDoc)). | MIT |
 | 2 | `user-profile` | Vault owner profile template populated by the AI during onboarding. | MIT |
 | 3 | `malingwarna` | Offline reference photo color analysis generating Lightroom presets (`.xmp`) and 3D LUTs (`.cube`). | MIT |
 | 4 | `learn` | Protocol for capturing durable lessons and recurring corrections into long-term Vault memory. | MIT |
 | 5 | `framer-motion-react` | SSR-safe React and Next.js animation patterns with Framer Motion. | MIT |
 | 6 | `yama` | Two-gate reality arbiter, Complexity Exorcism MVP cutter, and Devil's Pact pre-PRD/skill negotiator (`496w` hybrid core + standalone devil-judge persona + 3 references; standalone repo [Aydrz/yama](https://github.com/Aydrz/yama)). | MIT |
 
-## 2. Full Directory of 28 Upstream Skill Repositories (60 Skills)
+## 2. Full Directory of 29 Upstream Skill Repositories (61 Skills)
 
 | No | Official GitHub Repository | Author / Maintainer | License | Installed Skills | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -47,6 +47,7 @@ None of the third-party skills are claimed as original work of this starter kit.
 | 26 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | HeyGen | Apache-2.0 | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` | 6 Core Skills for deterministic HTML-to-MP4 video rendering (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`) |
 | 27 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | `stop-slop` | AI writing pattern removal, active voice, and 50-point prose rubric (`>= 35/50`) |
 | 28 | [Aydrz/sakha](https://github.com/Aydrz/sakha) | Aydrz | MIT | `sakha` | Optional nameable, self-renaming AI companion skill built on a local `SOUL.md` architecture (`v0.10`) |
+| 29 | [nothinx/naskah-id](https://github.com/nothinx/naskah-id) | nothinx | MIT (core only; CC BY-SA corpus excluded) | `naskah-id` | Indonesian EYD V / KBBI academic proofreader with `periksa.py` (`--banding` fact diff) and `openalex.py` (live OpenAlex/Crossref DOI verifier) |
 
 ## 3. Attribution Notes
 - **`heydamir/unslop` (`CC-BY-4.0`):** Created by Damir Sokolovsky (`https://x.com/heydamir`, `https://heydamir.design/unslop`). Retain original creator attribution in any copy or adaptation.

@@ -33,6 +33,7 @@ $required = @(
     '5. Sistem/1. Konfigurasi/tatanan-karsa.md',
     '5. Sistem/3. Otomasi/Tidy-Karsa.ps1',
     '5. Sistem/1. Konfigurasi/skill-sources.json',
+    '5. Sistem/1. Konfigurasi/skill-presets.json',
     '5. Sistem/3. Otomasi/Bootstrap-Skills.ps1',
     '5. Sistem/3. Otomasi/Install-KarsaSkills.ps1',
     '5. Sistem/3. Otomasi/Update-KarsaSkills.ps1'
@@ -55,6 +56,7 @@ foreach ($rel in $required) {
 
 # Check JSON validity
 $null = [System.IO.File]::ReadAllText((Join-Path $VaultPath '5. Sistem/1. Konfigurasi/skill-sources.json'), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+$null = [System.IO.File]::ReadAllText((Join-Path $VaultPath '5. Sistem/1. Konfigurasi/skill-presets.json'), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 
 # Check all SKILL.md <= 800 lines
 foreach ($sm in (Get-ChildItem -Path (Join-Path $VaultPath '.agents/skills/*/SKILL.md'))) {

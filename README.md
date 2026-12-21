@@ -11,13 +11,13 @@
 <h1>Karsa</h1>
 
 <p>
-  <strong>Offline-first AI personal memory vault starter kit with 66 modular agent skills.</strong><br />
+  <strong>Offline-first AI personal memory vault starter kit with 67 modular agent skills.</strong><br />
   Store project context, session history, writing rules, <code>ForDoc</code>, <code>yama</code>, and optional <code>sakha</code> companion skills in plain local files.
 </p>
 
 <p>
   <a href="https://github.com/Aydrz/karsa/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-1E6BF1?style=flat-square&logo=github&logoColor=FFFFFF" alt="Release v1.0.0" /></a>
-  <img src="https://img.shields.io/badge/Skills-66_(6_Local_%2B_60_Upstream)-0F172A?style=flat-square" alt="66 Skills" />
+  <img src="https://img.shields.io/badge/Skills-67_(6_Local_%2B_61_Upstream)-0F172A?style=flat-square" alt="67 Skills" />
   <img src="https://img.shields.io/badge/Storage-Plain_Markdown_(Offline)-0F172A?style=flat-square&logo=markdown&logoColor=FFFFFF" alt="Plain Markdown Offline" />
   <img src="https://img.shields.io/badge/Adapters-7_AI_Editors-0F172A?style=flat-square" alt="7 AI Editors" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-15803D?style=flat-square" alt="MIT License" /></a>
@@ -41,7 +41,7 @@
 
 </div>
 
-Karsa is an offline-first starter kit for running a personal AI memory vault. It stores project notes, session logs, writing rules, and 66 agent skills in plain local files that work across Antigravity, Claude Code, Cursor, Windsurf, GitHub Copilot, Cline, and ChatGPT.
+Karsa is an offline-first starter kit for running a personal AI memory vault. It stores project notes, session logs, writing rules, and 67 agent skills in plain local files that work across Antigravity, Claude Code, Cursor, Windsurf, GitHub Copilot, Cline, and ChatGPT.
 
 Download the release ZIP or clone this repository, run one PowerShell bootstrap script to fetch all upstream skills straight from their original authors, then paste the onboarding prompt so your assistant fills the vault with your profile, preferences, and active projects.
 
@@ -61,9 +61,11 @@ Download the release ZIP or clone this repository, run one PowerShell bootstrap 
 
 - **Ordered vault topology (`1..6`):** Numbered directories (`01 - AI START HERE.md`, `02 - MASTER DIRECTORY.md`, `1. Proyek/` through `6. Arsip/`) with no skipped numbers.
 - **Guided onboarding interview (`ONBOARDING-PROMPT.md`):** A single prompt where your AI asks for your background, communication style, and projects, then writes your memory files and `user-profile`.
-- **Built-in `ForDoc` skill:** Generates native `.docx` and `.pdf` academic or office documents using zero-dependency Python OOXML scripts, the Academic vs. Office Category Intake Gate, a mandatory 3-skill prose gate (`humanizer`, `antislop-copywriting`, and `stop-slop`), `SOURCE_LOCK`, and 5-tier QA. Standalone repository: [Aydrz/ForDoc](https://github.com/Aydrz/ForDoc).
+- **Built-in `ForDoc` skill:** Generates native `.docx` and `.pdf` academic or office documents using zero-dependency Python OOXML scripts, the Academic vs. Office Category Intake Gate, 6 presets (`A4`/`B5`/`F4`/`Letter`/`MONOGRAF`, per-chapter `eachSect` footnotes, native LOT/LOF), a mandatory prose gate (`humanizer`, `antislop-copywriting`, `stop-slop`) paired with `naskah-id` (`periksa.py` + `openalex.py`), claim-level `SOURCE_LOCK` provenance, and 5-tier QA. Standalone repository: [Aydrz/ForDoc](https://github.com/Aydrz/ForDoc).
 - **Built-in `yama` skill:** Runs two-gate reality audits (Viability Audit and Complexity Exorcism) with a standalone devil-judge persona, `Execution Freeze`, and `Scope Lock (Yama Pact)` agreements before drafting PRDs, code, or redundant skills. Standalone repository: [Aydrz/yama](https://github.com/Aydrz/yama).
-- **66 skills with full attribution:** Six built-in local skills (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`, `yama`) plus 60 open-source skills tracked across 28 upstream GitHub repositories (including `superpowers`, `antislop`, `unslop`, `impeccable`, `humanizer`, `stop-slop`, `sakha`, `hyperframes`, `design-md-catalog`, `shadcn`, `playwright-cli`, `supabase`, `craft-anything`, `logo-design`, `brand-identity`, `remotion`, and `onetake`). See [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md) for every author, link, and license.
+- **Tiered L0/L1/L2 boot, anti-poisoning provenance, and offer-mode handoffs:** Reads stable rules first for prompt-cache efficiency (`01 - AI START HERE.md`), blocks `tool_origin` text from entering standing rules (`02-kaidah-memori.md`), and uses structured `open`/`claimed`/`closed` cross-agent handoff envelopes (`06-konteks-kini.md`) so unrelated sessions never silently consume a pending baton.
+- **Conflict-safe multi-runtime skill deployment & presets:** `Install-KarsaSkills.ps1` deploys named presets (`skill-presets.json`: `core`, `academic`, `frontend`, `video`, `all`) across `antigravity`, `claude`, `codex`, `cursor`, or `agents`, stamps `.karsa-managed.json` ownership metadata, preserves `.sakha-managed.json` companion skills untouched, and refuses unmanaged `TARGET_CONFLICT` overwrites (`-SafeSync`, `-Json`).
+- **67 skills with full attribution:** Six built-in local skills (`ForDoc`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`, `yama`) plus 61 open-source skills tracked across 29 upstream GitHub repositories (including `superpowers`, `antislop`, `unslop`, `impeccable`, `humanizer`, `stop-slop`, `naskah-id`, `sakha`, `hyperframes`, `design-md-catalog`, `shadcn`, `playwright-cli`, `supabase`, `craft-anything`, `logo-design`, `brand-identity`, `remotion`, and `onetake`). See [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md) for every author, link, and license.
 - **Portable maintenance and QA scripts:** PowerShell tooling using `$env:USERPROFILE` with automatic Git LFS skip, UTF-8 BOM checks, broken-link audits, and global skill parity checks.
 - **Single source of rules across editors:** Core rules live in `AGENTS.md` with thin adapters for `GEMINI.md`, `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`, and `.github/copilot-instructions.md`.
 
@@ -77,7 +79,7 @@ Download the release ZIP or clone this repository, run one PowerShell bootstrap 
 | `2. Kerja/` | Work notes, client operations, SOPs, and private planning. |
 | `3. Referensi/` | Shared glossary and technical references across projects. |
 | `4. Memori/` | Core AI memory files (`01` through `13`), audit reports, project summaries, and templates. |
-| `5. Sistem/` | Configuration (`skill-sources.json`, `tatanan-karsa.md`), SOPs, and PowerShell automation scripts. |
+| `5. Sistem/` | Configuration (`skill-sources.json`, `skill-presets.json`, `tatanan-karsa.md`), SOPs, and PowerShell automation scripts. |
 | `6. Arsip/` | Archived session logs and retired skills kept out of active context. |
 | `.agents/` | Local skills (`ForDoc`, `yama`, `user-profile`, `malingwarna`, `learn`, `framer-motion-react`), vault rules, and global rule templates. |
 
@@ -92,7 +94,7 @@ git clone https://github.com/Aydrz/karsa.git "My-Karsa-Vault"
 cd "My-Karsa-Vault"
 ```
 
-### 2. Install the 60 upstream skills and global rules
+### 2. Install the 61 upstream skills and global rules
 
 Run both scripts once in PowerShell (requires Git):
 
@@ -109,7 +111,7 @@ Open the vault folder in Antigravity, Cursor, Claude Code, or Windsurf, then pas
 
 ## Maintenance and QA
 
-- Update all 28 upstream GitHub skill repositories: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"`
+- Update all 29 upstream GitHub skill repositories: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"`
 - Rebuild the directory index and trim whitespace: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Tidy-Karsa.ps1"`
 - Check broken wikilinks and metadata: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Audit-Karsa.ps1"`
 - Run vault integrity checks: `powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test-Karsa.ps1"`
@@ -121,4 +123,4 @@ Open the vault folder in Antigravity, Cursor, Claude Code, or Windsurf, then pas
 ## Credits and license
 
 - The starter kit structure, automation scripts, brand assets, and 6 built-in skills use the **MIT License** ([LICENSE](LICENSE)).
-- All 60 upstream skills from the 28 tracked repositories stay under their original authors' copyrights and licenses. See [NOTICE](NOTICE) and [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md) for details.
+- All 61 upstream skills from the 29 tracked repositories stay under their original authors' copyrights and licenses. See [NOTICE](NOTICE) and [CREDITS-AND-LICENSES.md](CREDITS-AND-LICENSES.md) for details.

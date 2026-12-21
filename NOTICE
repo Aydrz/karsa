@@ -1,6 +1,6 @@
 Third-Party Notice
 
-The 60 third-party skills referenced in `5. Sistem/1. Konfigurasi/skill-sources.json`
+The 61 third-party skills referenced in `5. Sistem/1. Konfigurasi/skill-sources.json`
 and installed via `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` remain the property
 of their respective authors and are governed by their original upstream licenses.
 See `CREDITS-AND-LICENSES.md` for full attribution and license details.

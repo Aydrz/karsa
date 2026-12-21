@@ -60,7 +60,7 @@ function Find-SkillSourceDir {
 }
 
 function Copy-CleanSkillTree {
-    param([string]$SrcDir, [string]$DestDir)
+    param([string]$SrcDir, [string]$DestDir, [string[]]$ExcludePaths = @())
     $resolvedSrc = (Get-Item -LiteralPath $SrcDir).FullName.TrimEnd('\', '/')
     $srcSkillMd = Join-Path $resolvedSrc "SKILL.md"
     if (-not (Test-Path -LiteralPath $srcSkillMd)) { return @{ Ok = $false; Reason = "SKILL.md tidak ditemukan" } }
@@ -74,6 +74,13 @@ function Copy-CleanSkillTree {
     }
     foreach ($item in $items) {
         $rel = $item.FullName.Substring($resolvedSrc.Length).TrimStart('\', '/')
+        $relNorm = $rel -replace '\\', '/'
+        $skip = $false
+        foreach ($ex in $ExcludePaths) {
+            $exNorm = ($ex -replace '\\', '/').Trim('/')
+            if ($relNorm -eq $exNorm -or $relNorm.StartsWith("$exNorm/")) { $skip = $true; break }
+        }
+        if ($skip) { continue }
         $targetFile = Join-Path $DestDir $rel
         $targetParent = Split-Path -Parent $targetFile
         if (-not (Test-Path -LiteralPath $targetParent)) { New-Item -ItemType Directory -Path $targetParent -Force | Out-Null }
@@ -94,7 +101,7 @@ if (-not $SkipGlobalMirror -and -not (Test-Path -LiteralPath $globalSkillsRoot))
 }
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host " KARSA - BOOTSTRAP 60 UPSTREAM SKILLS" -ForegroundColor Cyan
+Write-Host " KARSA - BOOTSTRAP 61 UPSTREAM SKILLS" -ForegroundColor Cyan
 Write-Host " Vault : $resolvedVault" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 
@@ -134,6 +141,7 @@ try {
         }
 
         $repoMap = if ($entry.PSObject.Properties.Name -contains 'path_map') { $entry.path_map } else { $null }
+        $repoExcludes = if ($entry.PSObject.Properties.Name -contains 'exclude_paths') { @($entry.exclude_paths) } else { @() }
         foreach ($sk in $entry.skills) {
             $srcDir = Find-SkillSourceDir -RepoDir $tempDir -SkillName $sk -PathMap $repoMap
             if (-not $srcDir) {
@@ -141,14 +149,14 @@ try {
                 Write-Host "  [SKIP] $sk (folder SKILL.md tidak ditemukan di struktur upstream)" -ForegroundColor DarkYellow
                 continue
             }
-            $res = Copy-CleanSkillTree -SrcDir $srcDir -DestDir (Join-Path $skillsRoot $sk)
+            $res = Copy-CleanSkillTree -SrcDir $srcDir -DestDir (Join-Path $skillsRoot $sk) -ExcludePaths $repoExcludes
             if ($res.Ok) {
                 $installed++
                 Write-Host "  [OK]   $sk ($($res.Lines) baris)" -ForegroundColor Green
                 if (-not $SkipGlobalMirror) {
                     $inPlugin = Test-Path -LiteralPath (Join-Path $superpowersPluginDir "$sk\SKILL.md")
                     if (-not $inPlugin) {
-                        $null = Copy-CleanSkillTree -SrcDir $srcDir -DestDir (Join-Path $globalSkillsRoot $sk)
+                        $null = Copy-CleanSkillTree -SrcDir $srcDir -DestDir (Join-Path $globalSkillsRoot $sk) -ExcludePaths $repoExcludes
                     }
                 }
             } else {
@@ -165,7 +173,7 @@ try {
 
 Write-Host "`n====================================================" -ForegroundColor Cyan
 Write-Host " BOOTSTRAP SELESAI: $installed dipasang | $skipped dilewati | $($failed.Count) gagal" -ForegroundColor Green
-Write-Host " Kredit penuh 28 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
+Write-Host " Kredit penuh 29 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 if ($failed.Count -gt 0) { exit 1 }
 exit 0

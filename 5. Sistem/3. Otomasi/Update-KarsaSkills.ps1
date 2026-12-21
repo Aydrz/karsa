@@ -80,6 +80,7 @@ foreach ($prop in $registry.repos.PSObject.Properties) {
     $cl = Invoke-GitSafe -GitArgs @('-c', 'filter.lfs.smudge=', '-c', 'filter.lfs.process=', '-c', 'filter.lfs.required=false', '-c', 'core.longpaths=true', 'clone', '--quiet', '--depth', '1', '--single-branch', $entry.url, $tmp)
     if ($cl.Code -eq 0) {
         $repoMap = if ($entry.PSObject.Properties.Name -contains 'path_map') { $entry.path_map } else { $null }
+        $repoExcludes = if ($entry.PSObject.Properties.Name -contains 'exclude_paths') { @($entry.exclude_paths) } else { @() }
         foreach ($sk in $entry.skills) {
             $src = $null
             if ($null -ne $repoMap -and $repoMap.PSObject.Properties.Name -contains $sk) {
@@ -96,6 +97,13 @@ foreach ($prop in $registry.repos.PSObject.Properties) {
                 if (-not (Test-Path -LiteralPath $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }
                 foreach ($f in (Get-ChildItem -LiteralPath $src -Recurse -File | Where-Object { $_.FullName -notmatch '\\(\.git|cases|examples|evals)\\' -and $_.Name -notin @('.DS_Store', 'Thumbs.db', 'desktop.ini') })) {
                     $rel = $f.FullName.Substring((Get-Item -LiteralPath $src).FullName.TrimEnd('\', '/').Length).TrimStart('\', '/')
+                    $relNorm = $rel -replace '\\', '/'
+                    $skip = $false
+                    foreach ($ex in $repoExcludes) {
+                        $exNorm = ($ex -replace '\\', '/').Trim('/')
+                        if ($relNorm -eq $exNorm -or $relNorm.StartsWith("$exNorm/")) { $skip = $true; break }
+                    }
+                    if ($skip) { continue }
                     $tf = Join-Path $dst $rel
                     $tp = Split-Path -Parent $tf
                     if (-not (Test-Path -LiteralPath $tp)) { New-Item -ItemType Directory -Path $tp -Force | Out-Null }
