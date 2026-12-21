@@ -14,12 +14,12 @@ cd "My-Karsa"
 ```
 *(Tip: remove the starter `.git` folder or re-point `origin` to your own **Private** repository before recording personal notes. Never push personal information or `.env` files to a public repository.)*
 
-### 2. Fetch 60 Upstream Skills from Upstream Authors
+### 2. Fetch 49 Upstream Skills and Auto-Synced Reference Catalog from Upstream Authors
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Bootstrap-Skills.ps1"
 ```
 What this script does:
-- Reads the 28 upstream GitHub repositories configured in `5. Sistem/1. Konfigurasi/skill-sources.json`.
+- Reads the 21 upstream GitHub repositories configured in `5. Sistem/1. Konfigurasi/skill-sources.json` (20 skill repos + 1 `sync_reference` video skills catalog synced into `3. Referensi/katalog-skill-video.md`).
 - Performs a lightweight shallow clone (`--depth 1`, disabling Git LFS smudge and enabling `core.longpaths=true`).
 - Copies clean skills (`UTF-8 No-BOM`, `<= 800` lines per `SKILL.md`, skipping oversized demo trees) into `.agents/skills/` and mirrors them into `%USERPROFILE%\.gemini\config\skills\` (avoiding duplicates when `superpowers` is installed).
 
@@ -41,7 +41,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Test
 Verify that all three scripts finish with `Exit Code 0`.
 
 ## Updating Skills
-To check or pull upstream updates across the 28 tracked repositories:
+To check or pull upstream updates across the 21 tracked repositories (including `sync_reference` notes):
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Update-KarsaSkills.ps1"
 ```

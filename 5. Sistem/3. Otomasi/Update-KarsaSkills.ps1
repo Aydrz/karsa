@@ -56,7 +56,10 @@ $todayIso = (Get-Date).ToString("yyyy-MM-dd")
 $checked = 0; $upToDate = 0; $updated = 0; $failed = 0
 foreach ($prop in $registry.repos.PSObject.Properties) {
     $slug = $prop.Name; $entry = $prop.Value
-    if ($SkillFilter -and $slug -notlike "*$SkillFilter*" -and -not ($entry.skills -like "*$SkillFilter*")) { continue }
+    if ($SkillFilter) {
+        $refTargetMatch = ($entry.PSObject.Properties.Name -contains 'reference_target') -and ($entry.reference_target -like "*$SkillFilter*")
+        if ($slug -notlike "*$SkillFilter*" -and -not ($entry.skills -like "*$SkillFilter*") -and -not $refTargetMatch) { continue }
+    }
     $checked++
     $ls = Invoke-GitSafe -GitArgs @('ls-remote', $entry.url, $entry.branch)
     if ($ls.Code -ne 0 -or -not $ls.Output) {
@@ -79,35 +82,59 @@ foreach ($prop in $registry.repos.PSObject.Properties) {
     Remove-DirSafe -PathToRemove $tmp
     $cl = Invoke-GitSafe -GitArgs @('-c', 'filter.lfs.smudge=', '-c', 'filter.lfs.process=', '-c', 'filter.lfs.required=false', '-c', 'core.longpaths=true', 'clone', '--quiet', '--depth', '1', '--single-branch', $entry.url, $tmp)
     if ($cl.Code -eq 0) {
-        $repoMap = if ($entry.PSObject.Properties.Name -contains 'path_map') { $entry.path_map } else { $null }
-        $repoExcludes = if ($entry.PSObject.Properties.Name -contains 'exclude_paths') { @($entry.exclude_paths) } else { @() }
-        foreach ($sk in $entry.skills) {
-            $src = $null
-            if ($null -ne $repoMap -and $repoMap.PSObject.Properties.Name -contains $sk) {
-                $cand = Join-Path $tmp ($repoMap.$sk -replace '/', '\')
-                if (Test-Path -LiteralPath (Join-Path $cand "SKILL.md")) { $src = $cand }
-            }
-            if (-not $src) {
-                foreach ($c in @((Join-Path $tmp "skills\$sk"), (Join-Path $tmp ".agents\skills\$sk"), (Join-Path $tmp $sk), $tmp)) {
-                    if (Test-Path -LiteralPath (Join-Path $c "SKILL.md")) { $src = $c; break }
+        if ($entry.update_mode -eq "sync_reference") {
+            $refSourceRel = if ($entry.PSObject.Properties.Name -contains 'reference_source' -and $entry.reference_source) { $entry.reference_source } else { "README.md" }
+            $refTargetRel = if ($entry.PSObject.Properties.Name -contains 'reference_target' -and $entry.reference_target) { $entry.reference_target } else { "" }
+            $srcFile = Join-Path $tmp ($refSourceRel -replace '/', '\')
+            $destFile = if ($refTargetRel) { Join-Path $resolvedVault ($refTargetRel -replace '/', '\') } else { "" }
+            if ($destFile -and (Test-Path -LiteralPath $srcFile) -and (Test-Path -LiteralPath $destFile)) {
+                $shortRemote = $remoteSha.Substring(0, [Math]::Min(10, $remoteSha.Length))
+                $upstreamRaw = [System.IO.File]::ReadAllText($srcFile, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+                $upstreamClean = $upstreamRaw.Replace([string][char]0x2014, ' - ').Replace([string][char]0x2013, '-')
+                $upstreamClean = $upstreamClean.Replace('[[', '[').Replace(']]', ']')
+                $existingRaw = [System.IO.File]::ReadAllText($destFile, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+                $marker = '<!-- KARSA-AUTO-SYNC-START -->'
+                $markerIdx = $existingRaw.IndexOf($marker)
+                if ($markerIdx -ge 0) {
+                    $headerPart = $existingRaw.Substring(0, $markerIdx + $marker.Length)
+                    $headerPart = $headerPart -replace '(?m)^updated:\s*[^\r\n]+', "updated: $todayIso"
+                    $headerPart = $headerPart -replace '(?m)^(-\s+\*\*Latest Upstream Commit:\*\*\s+)[^\r\n]+', "`${1}``$shortRemote`` (auto-synced $nowIso)"
+                    $combined = $headerPart + "`n`n" + $upstreamClean.Trim() + "`n"
+                    [System.IO.File]::WriteAllText($destFile, $combined, $utf8NoBom)
+                    Write-Host "   -> Synced reference note: $refTargetRel @ $shortRemote" -ForegroundColor Green
                 }
             }
-            if ($src) {
-                $dst = Join-Path $skillsRoot $sk
-                if (-not (Test-Path -LiteralPath $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }
-                foreach ($f in (Get-ChildItem -LiteralPath $src -Recurse -File | Where-Object { $_.FullName -notmatch '\\(\.git|cases|examples|evals)\\' -and $_.Name -notin @('.DS_Store', 'Thumbs.db', 'desktop.ini') })) {
-                    $rel = $f.FullName.Substring((Get-Item -LiteralPath $src).FullName.TrimEnd('\', '/').Length).TrimStart('\', '/')
-                    $relNorm = $rel -replace '\\', '/'
-                    $skip = $false
-                    foreach ($ex in $repoExcludes) {
-                        $exNorm = ($ex -replace '\\', '/').Trim('/')
-                        if ($relNorm -eq $exNorm -or $relNorm.StartsWith("$exNorm/")) { $skip = $true; break }
+        } else {
+            $repoMap = if ($entry.PSObject.Properties.Name -contains 'path_map') { $entry.path_map } else { $null }
+            $repoExcludes = if ($entry.PSObject.Properties.Name -contains 'exclude_paths') { @($entry.exclude_paths) } else { @() }
+            foreach ($sk in $entry.skills) {
+                $src = $null
+                if ($null -ne $repoMap -and $repoMap.PSObject.Properties.Name -contains $sk) {
+                    $cand = Join-Path $tmp ($repoMap.$sk -replace '/', '\')
+                    if (Test-Path -LiteralPath (Join-Path $cand "SKILL.md")) { $src = $cand }
+                }
+                if (-not $src) {
+                    foreach ($c in @((Join-Path $tmp "skills\$sk"), (Join-Path $tmp ".agents\skills\$sk"), (Join-Path $tmp $sk), $tmp)) {
+                        if (Test-Path -LiteralPath (Join-Path $c "SKILL.md")) { $src = $c; break }
                     }
-                    if ($skip) { continue }
-                    $tf = Join-Path $dst $rel
-                    $tp = Split-Path -Parent $tf
-                    if (-not (Test-Path -LiteralPath $tp)) { New-Item -ItemType Directory -Path $tp -Force | Out-Null }
-                    Copy-Item -LiteralPath $f.FullName -Destination $tf -Force
+                }
+                if ($src) {
+                    $dst = Join-Path $skillsRoot $sk
+                    if (-not (Test-Path -LiteralPath $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }
+                    foreach ($f in (Get-ChildItem -LiteralPath $src -Recurse -File | Where-Object { $_.FullName -notmatch '\\(\.git|cases|examples|evals)\\' -and $_.Name -notin @('.DS_Store', 'Thumbs.db', 'desktop.ini') })) {
+                        $rel = $f.FullName.Substring((Get-Item -LiteralPath $src).FullName.TrimEnd('\', '/').Length).TrimStart('\', '/')
+                        $relNorm = $rel -replace '\\', '/'
+                        $skip = $false
+                        foreach ($ex in $repoExcludes) {
+                            $exNorm = ($ex -replace '\\', '/').Trim('/')
+                            if ($relNorm -eq $exNorm -or $relNorm.StartsWith("$exNorm/")) { $skip = $true; break }
+                        }
+                        if ($skip) { continue }
+                        $tf = Join-Path $dst $rel
+                        $tp = Split-Path -Parent $tf
+                        if (-not (Test-Path -LiteralPath $tp)) { New-Item -ItemType Directory -Path $tp -Force | Out-Null }
+                        Copy-Item -LiteralPath $f.FullName -Destination $tf -Force
+                    }
                 }
             }
         }

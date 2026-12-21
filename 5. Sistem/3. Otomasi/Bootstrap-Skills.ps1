@@ -101,7 +101,7 @@ if (-not $SkipGlobalMirror -and -not (Test-Path -LiteralPath $globalSkillsRoot))
 }
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host " KARSA - BOOTSTRAP 61 UPSTREAM SKILLS" -ForegroundColor Cyan
+Write-Host " KARSA - BOOTSTRAP 49 UPSTREAM SKILLS + AUTO-SYNC REFERENCES" -ForegroundColor Cyan
 Write-Host " Vault : $resolvedVault" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 
@@ -128,7 +128,11 @@ try {
         $tempDir = Join-Path $scratchRoot ($slug -replace '[^A-Za-z0-9_-]', '_')
         Remove-DirSafe -PathToRemove $tempDir
 
-        Write-Host "`n[FETCH] $slug ($($entry.skills.Count) skill)..." -ForegroundColor Yellow
+        if ($entry.update_mode -eq "sync_reference") {
+            Write-Host "`n[REF]   $slug -> $($entry.reference_target)..." -ForegroundColor Cyan
+        } else {
+            Write-Host "`n[FETCH] $slug ($($entry.skills.Count) skill)..." -ForegroundColor Yellow
+        }
         $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
         & $gitExe -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false -c core.longpaths=true clone --quiet --depth 1 --single-branch $entry.url $tempDir 2>&1 | Out-Null
         $cloneCode = $LASTEXITCODE
@@ -137,6 +141,28 @@ try {
         if ($cloneCode -ne 0) {
             $failed.Add($slug)
             Write-Host "  [ERR] Gagal clone $slug" -ForegroundColor Red
+            continue
+        }
+
+        if ($entry.update_mode -eq "sync_reference") {
+            $refSourceRel = if ($entry.PSObject.Properties.Name -contains 'reference_source' -and $entry.reference_source) { $entry.reference_source } else { "README.md" }
+            $refTargetRel = if ($entry.PSObject.Properties.Name -contains 'reference_target' -and $entry.reference_target) { $entry.reference_target } else { "" }
+            $srcFile = Join-Path $tempDir ($refSourceRel -replace '/', '\')
+            $destFile = if ($refTargetRel) { Join-Path $resolvedVault ($refTargetRel -replace '/', '\') } else { "" }
+            if ($destFile -and (Test-Path -LiteralPath $srcFile) -and (Test-Path -LiteralPath $destFile)) {
+                $upstreamRaw = [System.IO.File]::ReadAllText($srcFile, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+                $upstreamClean = $upstreamRaw.Replace([string][char]0x2014, ' - ').Replace([string][char]0x2013, '-').Replace('[[', '[').Replace(']]', ']')
+                $existingRaw = [System.IO.File]::ReadAllText($destFile, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+                $marker = '<!-- KARSA-AUTO-SYNC-START -->'
+                $markerIdx = $existingRaw.IndexOf($marker)
+                if ($markerIdx -ge 0) {
+                    $headerPart = $existingRaw.Substring(0, $markerIdx + $marker.Length)
+                    $combined = $headerPart + "`n`n" + $upstreamClean.Trim() + "`n"
+                    [System.IO.File]::WriteAllText($destFile, $combined, $utf8NoBom)
+                    Write-Host "  [OK]   Reference synced: $refTargetRel" -ForegroundColor Green
+                }
+            }
+            Remove-DirSafe -PathToRemove $tempDir
             continue
         }
 
@@ -173,7 +199,7 @@ try {
 
 Write-Host "`n====================================================" -ForegroundColor Cyan
 Write-Host " BOOTSTRAP SELESAI: $installed dipasang | $skipped dilewati | $($failed.Count) gagal" -ForegroundColor Green
-Write-Host " Kredit penuh 29 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
+Write-Host " Kredit penuh 21 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 if ($failed.Count -gt 0) { exit 1 }
 exit 0

@@ -28,6 +28,7 @@ $required = @(
     '4. Memori/08-pustaka-skill.md',
     '4. Memori/13-jejak-capaian.md',
     '3. Referensi/kamus-karsa.md',
+    '3. Referensi/katalog-skill-video.md',
     '4. Memori/02-kaidah-memori.md',
     '4. Memori/11-urutan-rujukan.md',
     '5. Sistem/1. Konfigurasi/tatanan-karsa.md',
