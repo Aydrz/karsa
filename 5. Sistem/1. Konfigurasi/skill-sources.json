@@ -149,32 +149,6 @@
             "author": "Anthropic",
             "license": "Apache-2.0 / Source-Available"
         },
-        "mattpocock/skills": {
-            "url": "https://github.com/mattpocock/skills.git",
-            "branch": "HEAD",
-            "last_sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-            "last_checked": "2026-12-26 00:22",
-            "last_updated": "2026-11-22",
-            "update_mode": "check_commit",
-            "skills": [
-                "handoff"
-            ],
-            "author": "Matt Pocock",
-            "license": "MIT / Upstream"
-        },
-        "VoltAgent/awesome-design-md": {
-            "url": "https://github.com/VoltAgent/awesome-design-md.git",
-            "branch": "HEAD",
-            "last_sha": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
-            "last_checked": "2026-12-26 00:22",
-            "last_updated": "2026-12-04",
-            "update_mode": "check_commit",
-            "skills": [
-                "design-md-catalog"
-            ],
-            "author": "VoltAgent Community",
-            "license": "MIT / Upstream"
-        },
         "shadcn-ui/ui": {
             "url": "https://github.com/shadcn-ui/ui.git",
             "branch": "HEAD",
@@ -187,19 +161,6 @@
             ],
             "author": "shadcn",
             "license": "MIT"
-        },
-        "storytold/craft-anything": {
-            "url": "https://github.com/storytold/craft-anything.git",
-            "branch": "HEAD",
-            "last_sha": "1ef349279e543643774c152f500fd3d8a205f2ba",
-            "last_checked": "2026-12-26 00:22",
-            "last_updated": "2026-11-27",
-            "update_mode": "check_commit",
-            "skills": [
-                "craft-anything"
-            ],
-            "author": "storytold",
-            "license": "Upstream"
         },
         "zhuyansen/awesome-claude-video-skills": {
             "url": "https://github.com/zhuyansen/awesome-claude-video-skills.git",
@@ -366,10 +327,9 @@
         }
     },
     "local_only_skills": [
-        "ForDoc",
         "codegraph",
         "context-mode",
-        "framer-motion-react",
+        "ForDoc",
         "learn",
         "malingwarna",
         "user-profile",

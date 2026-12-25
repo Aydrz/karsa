@@ -2,13 +2,20 @@
 param(
     [string]$VaultPath = "",
     [switch]$SkipGlobalMirror,
-    [switch]$SkipCompanionCli,
-    [switch]$SkipMcpConfig,
-    [switch]$SkipAutoUpdateTask
+    [switch]$InstallCompanionTools,
+    [switch]$WireMcp,
+    [switch]$RegisterAutoUpdate,
+    [switch]$FullSetup
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+if ($FullSetup) {
+    $InstallCompanionTools = $true
+    $WireMcp = $true
+    $RegisterAutoUpdate = $true
+}
 
 if (-not $VaultPath) {
     $VaultPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -18,14 +25,14 @@ $sourcesPath = Join-Path $resolvedVault "5. Sistem\1. Konfigurasi\skill-sources.
 $skillsRoot = Join-Path $resolvedVault ".agents\skills"
 $globalSkillsRoot = Join-Path $env:USERPROFILE ".gemini\config\skills"
 $superpowersPluginDir = Join-Path $env:USERPROFILE ".gemini\config\plugins\superpowers\skills"
-$scratchRoot = Join-Path $env:TEMP "karsa-bootstrap"
+$scratchRoot = Join-Path $env:TEMP ("karsa-bootstrap-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $gitExe = "git"
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
     $gitCandidate = "C:\Program Files\Git\cmd\git.exe"
     if (Test-Path -LiteralPath $gitCandidate) { $gitExe = $gitCandidate }
-    else { Write-Error "git.exe tidak ditemukan. Install Git terlebih dahulu: https://git-scm.com/"; exit 1 }
+    else { Write-Error "git.exe not found. Install Git first: https://git-scm.com/"; exit 1 }
 }
 
 function Remove-DirSafe {
@@ -66,9 +73,9 @@ function Copy-CleanSkillTree {
     param([string]$SrcDir, [string]$DestDir, [string[]]$ExcludePaths = @())
     $resolvedSrc = (Get-Item -LiteralPath $SrcDir).FullName.TrimEnd('\', '/')
     $srcSkillMd = Join-Path $resolvedSrc "SKILL.md"
-    if (-not (Test-Path -LiteralPath $srcSkillMd)) { return @{ Ok = $false; Reason = "SKILL.md tidak ditemukan" } }
+    if (-not (Test-Path -LiteralPath $srcSkillMd)) { return @{ Ok = $false; Reason = "SKILL.md not found" } }
     $lineCount = (Get-Content -LiteralPath $srcSkillMd | Measure-Object -Line).Lines
-    if ($lineCount -gt 800) { return @{ Ok = $false; Reason = "SKILL.md > 800 baris ($lineCount)" } }
+    if ($lineCount -gt 800) { return @{ Ok = $false; Reason = "SKILL.md > 800 lines ($lineCount)" } }
     if (-not (Test-Path -LiteralPath $DestDir)) { New-Item -ItemType Directory -Path $DestDir -Force | Out-Null }
 
     $skipDirs = '\\(\.git|cases|examples|evals|node_modules|__pycache__)\\'
@@ -87,7 +94,7 @@ function Copy-CleanSkillTree {
         $targetFile = Join-Path $DestDir $rel
         $targetParent = Split-Path -Parent $targetFile
         if (-not (Test-Path -LiteralPath $targetParent)) { New-Item -ItemType Directory -Path $targetParent -Force | Out-Null }
-        if ($item.Extension -in @('.md', '.txt', '.json', '.ps1', '.py', '.ts', '.tsx', '.js', '.mjs')) {
+        if ($item.Extension -in @('.md', '.txt', '.json', '.ps1', '.py', '.ts', '.tsx', '.js', '.mjs', '.yml', '.yaml')) {
             $raw = [System.IO.File]::ReadAllText($item.FullName, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
             [System.IO.File]::WriteAllText($targetFile, $raw, $utf8NoBom)
         } else {
@@ -98,32 +105,47 @@ function Copy-CleanSkillTree {
 }
 
 $registry = [System.IO.File]::ReadAllText($sourcesPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+$repoCount = @($registry.repos.PSObject.Properties).Count
+$upstreamCount = 0
+$refCount = 0
+foreach ($rp in $registry.repos.PSObject.Properties) {
+    if ($rp.Value.update_mode -eq "sync_reference") { $refCount++ }
+    $upstreamCount += @($rp.Value.skills).Count
+}
+
 if (-not (Test-Path -LiteralPath $scratchRoot)) { New-Item -ItemType Directory -Path $scratchRoot -Force | Out-Null }
 if (-not $SkipGlobalMirror -and -not (Test-Path -LiteralPath $globalSkillsRoot)) {
     New-Item -ItemType Directory -Path $globalSkillsRoot -Force | Out-Null
 }
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host " KARSA - BOOTSTRAP 53 UPSTREAM SKILLS + 3 AUTO-SYNC REFERENCES" -ForegroundColor Cyan
+Write-Host " KARSA - BOOTSTRAP $upstreamCount UPSTREAM SKILLS + $refCount REFERENCES" -ForegroundColor Cyan
 Write-Host " Vault : $resolvedVault" -ForegroundColor Gray
+Write-Host " Mode  : $(if ($FullSetup) { 'FullSetup (Skills + CLI + MCP + Task)' } else { 'Safe Default (Skills & References only; zero OS mutations)' })" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 
 $installed = 0
+$refsSynced = 0
 $skipped = 0
 $failed = [System.Collections.Generic.List[string]]::new()
+$todayIso = (Get-Date).ToString("yyyy-MM-dd")
+$nowIso = (Get-Date).ToString("yyyy-MM-dd HH:mm")
 
-# Mirror local skills to global first
+# Mirror built-in local skills to global first (unless -SkipGlobalMirror)
 if (-not $SkipGlobalMirror) {
     foreach ($lsk in $registry.local_only_skills) {
         $lsrc = Join-Path $skillsRoot $lsk
-        if (Test-Path -LiteralPath (Join-Path $lsrc "SKILL.md")) {
-            $null = Copy-CleanSkillTree -SrcDir $lsrc -DestDir (Join-Path $globalSkillsRoot $lsk)
+        $gDest = Join-Path $globalSkillsRoot $lsk
+        if ((Test-Path -LiteralPath (Join-Path $lsrc "SKILL.md")) -and -not (Test-Path -LiteralPath (Join-Path $gDest ".sakha-managed.json"))) {
+            $null = Copy-CleanSkillTree -SrcDir $lsrc -DestDir $gDest
         }
     }
 }
 
 $prevLfs = $env:GIT_LFS_SKIP_SMUDGE
+$prevPrompt = $env:GIT_TERMINAL_PROMPT
 $env:GIT_LFS_SKIP_SMUDGE = '1'
+$env:GIT_TERMINAL_PROMPT = '0'
 try {
     foreach ($prop in $registry.repos.PSObject.Properties) {
         $slug = $prop.Name
@@ -136,6 +158,7 @@ try {
             $refSourceRel = if ($entry.PSObject.Properties.Name -contains 'reference_source' -and $entry.reference_source) { $entry.reference_source } else { "README.md" }
             $refTargetRel = if ($entry.PSObject.Properties.Name -contains 'reference_target' -and $entry.reference_target) { $entry.reference_target } else { "" }
             $destFile = if ($refTargetRel) { Join-Path $resolvedVault ($refTargetRel -replace '/', '\') } else { "" }
+            $fastSynced = $false
             if ($destFile -and (Test-Path -LiteralPath $destFile)) {
                 $rawUrl = "https://raw.githubusercontent.com/$slug/HEAD/$($refSourceRel -replace '\\', '/')"
                 try {
@@ -147,16 +170,22 @@ try {
                     $markerIdx = $existingRaw.IndexOf($marker)
                     if ($markerIdx -ge 0) {
                         $headerPart = $existingRaw.Substring(0, $markerIdx + $marker.Length)
+                        $headerPart = $headerPart -replace '(?m)^updated:\s*[^\r\n]+', "updated: $todayIso"
                         $combined = $headerPart + "`n`n" + $upstreamClean.Trim() + "`n"
                         [System.IO.File]::WriteAllText($destFile, $combined, $utf8NoBom)
+                        $refsSynced++
+                        $entry.last_checked = $nowIso
+                        $entry.last_updated = $todayIso
                         Write-Host "  [OK]   Reference fast-synced: $refTargetRel" -ForegroundColor Green
-                        continue
+                        $fastSynced = $true
                     }
                 } catch {}
             }
+            if ($fastSynced) { continue }
         } else {
             Write-Host "`n[FETCH] $slug ($($entry.skills.Count) skill)..." -ForegroundColor Yellow
         }
+
         $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
         & $gitExe -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false -c core.longpaths=true clone --quiet --depth 1 --single-branch $entry.url $tempDir 2>&1 | Out-Null
         $cloneCode = $LASTEXITCODE
@@ -164,8 +193,17 @@ try {
 
         if ($cloneCode -ne 0) {
             $failed.Add($slug)
-            Write-Host "  [ERR] Gagal clone $slug" -ForegroundColor Red
+            Write-Host "  [ERR]  Failed to clone $slug" -ForegroundColor Red
             continue
+        }
+
+        $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        $clonedSha = (& $gitExe -C $tempDir rev-parse HEAD 2>$null | Out-String).Trim()
+        $ErrorActionPreference = $prevErr
+        if ($clonedSha) {
+            $entry.last_sha = $clonedSha
+            $entry.last_checked = $nowIso
+            $entry.last_updated = $todayIso
         }
 
         if ($entry.update_mode -eq "sync_reference") {
@@ -183,6 +221,7 @@ try {
                     $headerPart = $existingRaw.Substring(0, $markerIdx + $marker.Length)
                     $combined = $headerPart + "`n`n" + $upstreamClean.Trim() + "`n"
                     [System.IO.File]::WriteAllText($destFile, $combined, $utf8NoBom)
+                    $refsSynced++
                     Write-Host "  [OK]   Reference synced: $refTargetRel" -ForegroundColor Green
                 }
             }
@@ -196,17 +235,18 @@ try {
             $srcDir = Find-SkillSourceDir -RepoDir $tempDir -SkillName $sk -PathMap $repoMap
             if (-not $srcDir) {
                 $skipped++
-                Write-Host "  [SKIP] $sk (folder SKILL.md tidak ditemukan di struktur upstream)" -ForegroundColor DarkYellow
+                Write-Host "  [SKIP] $sk (SKILL.md folder not found in upstream layout)" -ForegroundColor DarkYellow
                 continue
             }
             $res = Copy-CleanSkillTree -SrcDir $srcDir -DestDir (Join-Path $skillsRoot $sk) -ExcludePaths $repoExcludes
             if ($res.Ok) {
                 $installed++
-                Write-Host "  [OK]   $sk ($($res.Lines) baris)" -ForegroundColor Green
+                Write-Host "  [OK]   $sk ($($res.Lines) lines)" -ForegroundColor Green
                 if (-not $SkipGlobalMirror) {
                     $inPlugin = Test-Path -LiteralPath (Join-Path $superpowersPluginDir "$sk\SKILL.md")
-                    if (-not $inPlugin) {
-                        $null = Copy-CleanSkillTree -SrcDir $srcDir -DestDir (Join-Path $globalSkillsRoot $sk) -ExcludePaths $repoExcludes
+                    $gDest = Join-Path $globalSkillsRoot $sk
+                    if (-not $inPlugin -and -not (Test-Path -LiteralPath (Join-Path $gDest ".sakha-managed.json"))) {
+                        $null = Copy-CleanSkillTree -SrcDir $srcDir -DestDir $gDest -ExcludePaths $repoExcludes
                     }
                 }
             } else {
@@ -218,11 +258,16 @@ try {
     }
 } finally {
     if ($null -eq $prevLfs) { Remove-Item Env:GIT_LFS_SKIP_SMUDGE -ErrorAction SilentlyContinue } else { $env:GIT_LFS_SKIP_SMUDGE = $prevLfs }
+    if ($null -eq $prevPrompt) { Remove-Item Env:GIT_TERMINAL_PROMPT -ErrorAction SilentlyContinue } else { $env:GIT_TERMINAL_PROMPT = $prevPrompt }
     Remove-DirSafe -PathToRemove $scratchRoot
 }
 
-if (-not $SkipCompanionCli) {
-    Write-Host "`n--- [Companion CLI Auto-Install: codegraph (MIT) & context-mode (ELv2)] ---" -ForegroundColor Cyan
+$registry.updated = $todayIso
+[System.IO.File]::WriteAllText($sourcesPath, (($registry | ConvertTo-Json -Depth 8) + "`n"), $utf8NoBom)
+
+# Opt-in Step A: Install Companion CLIs (only when -InstallCompanionTools or -FullSetup is explicitly passed)
+if ($InstallCompanionTools) {
+    Write-Host "`n--- [Opt-In: Companion CLI Install: codegraph (MIT) & context-mode (ELv2)] ---" -ForegroundColor Cyan
     $cgCmd = Get-Command codegraph -ErrorAction SilentlyContinue
     $cgLocal = Join-Path $env:LOCALAPPDATA "codegraph\current\bin\codegraph.cmd"
     if (-not $cgCmd -and -not (Test-Path -LiteralPath $cgLocal)) {
@@ -230,9 +275,9 @@ if (-not $SkipCompanionCli) {
             Write-Host " [CLI] Installing codegraph standalone bundle (colbymchenry/codegraph, MIT)..." -ForegroundColor Yellow
             $cgScript = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.ps1"
             Invoke-Expression $cgScript
-            Write-Host " [OK]  codegraph CLI installed. Run 'codegraph install' once to connect your AI editor MCP." -ForegroundColor Green
+            Write-Host " [OK]  codegraph CLI installed." -ForegroundColor Green
         } catch {
-            Write-Host " [WARN] codegraph CLI auto-install skipped (install manually or via skill codegraph): $_" -ForegroundColor DarkYellow
+            Write-Host " [WARN] codegraph CLI install skipped: $_" -ForegroundColor DarkYellow
         }
     } else {
         Write-Host " [OK]  codegraph CLI already installed." -ForegroundColor Green
@@ -258,7 +303,7 @@ if (-not $SkipCompanionCli) {
                 $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
                 try { & $npmCmd.Source i -g context-mode } finally { $ErrorActionPreference = $prevErr }
                 if ($LASTEXITCODE -eq 0) {
-                    Write-Host " [OK]  context-mode installed. Run 'context-mode setup' & 'context-mode doctor'." -ForegroundColor Green
+                    Write-Host " [OK]  context-mode installed." -ForegroundColor Green
                 } else {
                     Write-Host " [WARN] context-mode npm install returned exit $LASTEXITCODE (non-fatal)." -ForegroundColor DarkYellow
                 }
@@ -271,7 +316,8 @@ if (-not $SkipCompanionCli) {
     }
 }
 
-if (-not $SkipMcpConfig) {
+# Opt-in Step B: Wire MCP Server Entries cleanly into ~/.gemini/config/mcp_config.json (only when -WireMcp or -FullSetup)
+if ($WireMcp) {
     $mcpConfigPath = Join-Path $env:USERPROFILE ".gemini\config\mcp_config.json"
     $mcpParent = Split-Path -Parent $mcpConfigPath
     if (Test-Path -LiteralPath $mcpParent) {
@@ -320,7 +366,8 @@ if (-not $SkipMcpConfig) {
     }
 }
 
-if (-not $SkipAutoUpdateTask) {
+# Opt-in Step C: Register Windows Task Scheduler weekly auto-updater (only when -RegisterAutoUpdate or -FullSetup)
+if ($RegisterAutoUpdate) {
     $regTaskScript = Join-Path $PSScriptRoot "Register-KarsaAutoUpdate.ps1"
     if (Test-Path -LiteralPath $regTaskScript) {
         try {
@@ -332,8 +379,11 @@ if (-not $SkipAutoUpdateTask) {
 }
 
 Write-Host "`n====================================================" -ForegroundColor Cyan
-Write-Host " BOOTSTRAP SELESAI: $installed dipasang | $skipped dilewati | $($failed.Count) gagal" -ForegroundColor Green
-Write-Host " Kredit penuh 24 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
+Write-Host " BOOTSTRAP COMPLETE: $installed skills | $refsSynced refs | $skipped skipped | $($failed.Count) failed" -ForegroundColor $(if ($failed.Count -eq 0 -and $skipped -eq 0) { 'Green' } else { 'Yellow' })
+Write-Host " Full upstream credits for $repoCount repositories: CREDITS-AND-LICENSES.md" -ForegroundColor Gray
+if (-not ($InstallCompanionTools -or $WireMcp -or $RegisterAutoUpdate)) {
+    Write-Host " Optional: re-run with -FullSetup (or -InstallCompanionTools -WireMcp -RegisterAutoUpdate) to also install CLIs, wire MCP, and schedule weekly updates." -ForegroundColor Gray
+}
 Write-Host "====================================================" -ForegroundColor Cyan
-if ($failed.Count -gt 0) { exit 1 }
+if ($failed.Count -gt 0 -or $skipped -gt 0) { exit 1 }
 exit 0

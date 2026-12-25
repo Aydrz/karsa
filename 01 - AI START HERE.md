@@ -4,7 +4,7 @@ type: system
 status: aktif
 area: sistem
 created: 2026-12-10
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [jenis/system, status/aktif, area/sistem, topik/ai]
 aliases: [AI START HERE, Start Here]
 source_of_truth: true
@@ -29,7 +29,7 @@ review_cycle: on-change
 | Gaya bahasa, selera UI, & preferensi | [[4. Memori/04-gaya-kerja]] |
 | Daftar proyek & arsitektur aktif | [[4. Memori/05-karya-proyek]] & `1. Proyek/<slug>/README.md` |
 | Konteks obrolan & riwayat sesi | [[4. Memori/06-konteks-kini]] & [[4. Memori/07-jejak-sesi]] |
-| Daftar `61` skill aktif, skill wajib (`codegraph`/`context-mode`/`caveman*`), & aturan baca skill | [[4. Memori/08-pustaka-skill]] & [[5. Sistem/2. SOP/sop-baca-skill-dan-qa]] |
+| Daftar `57` skill terverifikasi (`0` skip), skill wajib (`codegraph`/`context-mode`/`caveman*`), & aturan baca skill | [[4. Memori/08-pustaka-skill]] & [[5. Sistem/2. SOP/sop-baca-skill-dan-qa]] |
 | Struktur folder, istilah baku, & referensi auto-sync (`codegraph`, `context-mode`, video) | [[5. Sistem/1. Konfigurasi/tatanan-karsa]], [[3. Referensi/kamus-karsa]], [[3. Referensi/codegraph]], [[3. Referensi/context-mode]] |
 | Rekam capaian & arsip lama | [[4. Memori/13-jejak-capaian]] & `6. Arsip/` |
 

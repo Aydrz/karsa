@@ -1,0 +1,27 @@
+name: Karsa CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Vault Structure, Links & Scripts
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Audit wikilinks and note references
+        shell: pwsh
+        run: ./"5. Sistem/3. Otomasi/Audit-Karsa.ps1"
+
+      - name: Run Karsa integrity, AST, preset parity, and hygiene tests
+        shell: pwsh
+        run: ./"5. Sistem/3. Otomasi/Test-Karsa.ps1"

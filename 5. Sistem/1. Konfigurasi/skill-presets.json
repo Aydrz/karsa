@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-25",
-  "description": "Named skill deployment presets for Install-KarsaSkills.ps1 (core includes mandatory CodeGraph, Context Mode, and Caveman efficiency skills).",
+  "updated": "2026-12-26",
+  "description": "Named skill deployment presets for Install-KarsaSkills.ps1 (100% parity-checked against skill-sources.json by Test-Karsa.ps1).",
   "presets": {
     "core": {
       "label": "Core Memory, Discipline, Context Efficiency & Reality Check",
@@ -55,7 +55,6 @@
         "unslop",
         "impeccable",
         "frontend-design",
-        "design-md-catalog",
         "antislop",
         "antislop-ui",
         "antislop-human",
@@ -63,7 +62,6 @@
         "antislop-pixel",
         "shadcn",
         "vercel-react-best-practices",
-        "framer-motion-react",
         "logo-design",
         "brand-identity"
       ]
