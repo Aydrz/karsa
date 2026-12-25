@@ -1,12 +1,12 @@
 {
     "schema_version": 1,
-    "updated": "2026-12-25",
+    "updated": "2026-12-26",
     "repos": {
         "obra/superpowers": {
             "url": "https://github.com/obra/superpowers.git",
             "branch": "HEAD",
             "last_sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-15",
             "update_mode": "sync_dir",
             "skills": [
@@ -32,9 +32,9 @@
         "miqdadbadjuber/anti-slop": {
             "url": "https://github.com/miqdadbadjuber/anti-slop.git",
             "branch": "HEAD",
-            "last_sha": "39f240b9d6fbc435ea77ab640dfd1b1df9dc54af",
-            "last_checked": "2026-12-22 02:13",
-            "last_updated": "2026-12-22",
+            "last_sha": "98bad5634f84b5f3f3bcc6fefaca6aa318982e51",
+            "last_checked": "2026-12-26 00:22",
+            "last_updated": "2026-12-25",
             "update_mode": "sync_dir",
             "skills": [
                 "antislop",
@@ -54,9 +54,9 @@
         "pbakaus/impeccable": {
             "url": "https://github.com/pbakaus/impeccable.git",
             "branch": "HEAD",
-            "last_sha": "cd6468b3fa292d0c1625ebf275e0221d14858b77",
-            "last_checked": "2026-12-22 02:13",
-            "last_updated": "2026-12-22",
+            "last_sha": "baf94cc174f06237455ae511b7c0fff5ee38390f",
+            "last_checked": "2026-12-26 00:22",
+            "last_updated": "2026-12-25",
             "update_mode": "sync_dir",
             "skills": [
                 "impeccable"
@@ -68,7 +68,7 @@
             "url": "https://github.com/blader/humanizer.git",
             "branch": "HEAD",
             "last_sha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-11-22",
             "update_mode": "check_commit",
             "skills": [
@@ -80,8 +80,8 @@
         "Vincentwei1021/video-shotcraft": {
             "url": "https://github.com/Vincentwei1021/video-shotcraft.git",
             "branch": "HEAD",
-            "last_sha": "ea1eaab4ede71761e7c12ae0ddfb00d364e845b0",
-            "last_checked": "2026-12-22 02:13",
+            "last_sha": "ab34074c46f78e9bce3ea8455203d5c684f136eb",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-11-22",
             "update_mode": "check_commit",
             "skills": [
@@ -94,7 +94,7 @@
             "url": "https://github.com/remotion-dev/skills.git",
             "branch": "HEAD",
             "last_sha": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-04",
             "update_mode": "check_commit",
             "skills": [
@@ -107,7 +107,7 @@
             "url": "https://github.com/vercel-labs/agent-skills.git",
             "branch": "HEAD",
             "last_sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-12",
             "update_mode": "sync_dir",
             "skills": [
@@ -123,7 +123,7 @@
             "url": "https://github.com/supabase/agent-skills.git",
             "branch": "HEAD",
             "last_sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-11-22",
             "update_mode": "sync_dir",
             "skills": [
@@ -136,9 +136,9 @@
         "anthropics/skills": {
             "url": "https://github.com/anthropics/skills.git",
             "branch": "HEAD",
-            "last_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-            "last_checked": "2026-12-22 02:13",
-            "last_updated": "2026-12-08",
+            "last_sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+            "last_checked": "2026-12-26 00:22",
+            "last_updated": "2026-12-25",
             "update_mode": "sync_dir",
             "skills": [
                 "docx",
@@ -152,8 +152,8 @@
         "mattpocock/skills": {
             "url": "https://github.com/mattpocock/skills.git",
             "branch": "HEAD",
-            "last_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-            "last_checked": "2026-12-22 02:13",
+            "last_sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-11-22",
             "update_mode": "check_commit",
             "skills": [
@@ -166,7 +166,7 @@
             "url": "https://github.com/VoltAgent/awesome-design-md.git",
             "branch": "HEAD",
             "last_sha": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-04",
             "update_mode": "check_commit",
             "skills": [
@@ -178,9 +178,9 @@
         "shadcn-ui/ui": {
             "url": "https://github.com/shadcn-ui/ui.git",
             "branch": "HEAD",
-            "last_sha": "b37b8de86abf8da35698ac8a0249118959330ed6",
-            "last_checked": "2026-12-22 02:13",
-            "last_updated": "2026-12-21",
+            "last_sha": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+            "last_checked": "2026-12-26 00:22",
+            "last_updated": "2026-12-25",
             "update_mode": "sync_dir",
             "skills": [
                 "shadcn"
@@ -191,8 +191,8 @@
         "storytold/craft-anything": {
             "url": "https://github.com/storytold/craft-anything.git",
             "branch": "HEAD",
-            "last_sha": "e40211013753b382c246f1df977801bdea48cd41",
-            "last_checked": "2026-12-22 02:13",
+            "last_sha": "1ef349279e543643774c152f500fd3d8a205f2ba",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-11-27",
             "update_mode": "check_commit",
             "skills": [
@@ -204,9 +204,9 @@
         "zhuyansen/awesome-claude-video-skills": {
             "url": "https://github.com/zhuyansen/awesome-claude-video-skills.git",
             "branch": "HEAD",
-            "last_sha": "01e5da69a1a2c46ba957616eb1d2c814ad445cbb",
-            "last_checked": "2026-12-22 02:13",
-            "last_updated": "2026-12-22",
+            "last_sha": "5fbb5ffddc34e16a2a48026d4b893b40f1c102aa",
+            "last_checked": "2026-12-26 00:22",
+            "last_updated": "2026-12-25",
             "update_mode": "sync_reference",
             "reference_source": "README.md",
             "reference_target": "3. Referensi/katalog-skill-video.md",
@@ -218,7 +218,7 @@
             "url": "https://github.com/kaankiziltug/logo-design-skill.git",
             "branch": "HEAD",
             "last_sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-08",
             "update_mode": "sync_dir",
             "skills": [
@@ -231,7 +231,7 @@
             "url": "https://github.com/fatihaydost/brand-identity-skill.git",
             "branch": "HEAD",
             "last_sha": "4639362602153ddeed49b593dd7f286bfa9627c2",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-10",
             "update_mode": "sync_dir",
             "skills": [
@@ -244,7 +244,7 @@
             "url": "https://github.com/heydamir/unslop.git",
             "branch": "HEAD",
             "last_sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-21",
             "update_mode": "sync_dir",
             "skills": [
@@ -256,9 +256,9 @@
         "heygen-com/hyperframes": {
             "url": "https://github.com/heygen-com/hyperframes.git",
             "branch": "HEAD",
-            "last_sha": "4a6c90c54b9c7f6587a5ba77e953f7d602691099",
-            "last_checked": "2026-12-22 02:13",
-            "last_updated": "2026-12-22",
+            "last_sha": "a85f1e62aee425559bda9077a8e794b29d15270f",
+            "last_checked": "2026-12-26 00:22",
+            "last_updated": "2026-12-26",
             "update_mode": "sync_dir",
             "skills": [
                 "hyperframes",
@@ -275,7 +275,7 @@
             "url": "https://github.com/hardikpandya/stop-slop.git",
             "branch": "HEAD",
             "last_sha": "8da1f030185bdfe8471220585162991eaeb970e9",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-16",
             "update_mode": "sync_dir",
             "skills": [
@@ -287,9 +287,9 @@
         "Aydrz/sakha": {
             "url": "https://github.com/Aydrz/sakha.git",
             "branch": "HEAD",
-            "last_sha": "2c90a04972dbfdbd56e6830702575c00dc683e2d",
-            "last_checked": "2026-12-22",
-            "last_updated": "2026-12-21",
+            "last_sha": "c86a710a21f523e130f63a40344df9928432740e",
+            "last_checked": "2026-12-26 00:23",
+            "last_updated": "2026-12-26",
             "update_mode": "sync_dir",
             "path_map": {
                 "sakha": "skills/sakha"
@@ -304,7 +304,7 @@
             "url": "https://github.com/nothinx/naskah-id.git",
             "branch": "HEAD",
             "last_sha": "e18d574c6b93f407c5339abe03d52d2cfac75992",
-            "last_checked": "2026-12-22 02:13",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-21",
             "update_mode": "sync_dir",
             "exclude_paths": [
@@ -324,7 +324,7 @@
             "url": "https://github.com/juliusbrussee/caveman.git",
             "branch": "HEAD",
             "last_sha": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
-            "last_checked": "2026-12-25 23:28",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-25",
             "update_mode": "sync_dir",
             "skills": [
@@ -340,7 +340,7 @@
             "url": "https://github.com/colbymchenry/codegraph.git",
             "branch": "HEAD",
             "last_sha": "7e146f14258673120bc8bbe4c52489c9c3fbb6c3",
-            "last_checked": "2026-12-25 23:28",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-25",
             "update_mode": "sync_reference",
             "reference_source": "README.md",
@@ -354,7 +354,7 @@
             "url": "https://github.com/mksglu/context-mode.git",
             "branch": "HEAD",
             "last_sha": "15ae6ff672e394b8cb57f59658c38f2b6f243193",
-            "last_checked": "2026-12-25 23:57",
+            "last_checked": "2026-12-26 00:22",
             "last_updated": "2026-12-25",
             "update_mode": "sync_reference",
             "reference_source": "install.md",

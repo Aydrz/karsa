@@ -209,9 +209,20 @@ if (-not $CheckOnly -and -not $SkipCompanionCli) {
         if ($LASTEXITCODE -eq 0) { Write-Host " [OK]   codegraph CLI checked/upgraded." -ForegroundColor Green }
     }
     $cmCmd = Get-Command context-mode -ErrorAction SilentlyContinue
-    if ($cmCmd) {
+    $cmExe = if ($cmCmd) { $cmCmd.Source } else {
+        $uPathEntries = @([Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_ -and $_.Trim() -ne '' })
+        $foundCm = $null
+        foreach ($pe in $uPathEntries) {
+            $cand = Join-Path $pe.Trim() "context-mode.cmd"
+            if (Test-Path -LiteralPath $cand) { $foundCm = $cand; break }
+        }
+        $foundCm
+    }
+    if ($cmExe) {
+        $cmDir = Split-Path -Parent $cmExe
+        $prevPath = $env:PATH; $env:PATH = "$cmDir;$env:PATH"
         $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-        try { & $cmCmd.Source upgrade 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevErr }
+        try { & $cmExe upgrade 2>&1 | Out-Null } finally { $env:PATH = $prevPath; $ErrorActionPreference = $prevErr }
         if ($LASTEXITCODE -eq 0) { Write-Host " [OK]   context-mode CLI checked/upgraded." -ForegroundColor Green }
     }
 }

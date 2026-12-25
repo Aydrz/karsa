@@ -306,7 +306,7 @@ if (-not $SkipMcpConfig) {
                 if (Test-Path -LiteralPath $cmServerJs) {
                     $mcpObj.mcpServers | Add-Member -NotePropertyName 'context-mode' -NotePropertyValue ([PSCustomObject]@{
                         command = $nodeCmdObj.Source
-                        args    = @($cmServerJs)
+                        args    = @($cmServerJs, '--agent', 'gemini')
                     }) -Force
                     $mcpChanged = $true
                     Write-Host " [MCP] Added 'context-mode' to $mcpConfigPath" -ForegroundColor Green
