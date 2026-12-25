@@ -27,7 +27,7 @@
 <p>
   <a href="https://github.com/Aydrz/karsa/releases/latest"><img src="https://img.shields.io/badge/Download-Karsa_v1.0.0_Starter_ZIP-1E6BF1?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="Download Karsa v1.0.0 Starter ZIP" /></a>
   &nbsp;
-  <a href="https://github.com/Aydrz/karsa/releases/download/v1.0.0/karsa-promo.mp4"><img src="https://img.shields.io/badge/Watch-Promo_Video_(20s)-0F172A?style=for-the-badge" alt="Watch Karsa Promo Video" /></a>
+  <a href="https://github.com/Aydrz/karsa/releases/download/v1.0.0/karsa-promo.mp4"><img src="https://img.shields.io/badge/Watch-Promo_Video_(25s)-0F172A?style=for-the-badge" alt="Watch Karsa Promo Video" /></a>
 </p>
 
 <p>
@@ -50,12 +50,12 @@ Download the release ZIP or clone this repository, run one PowerShell bootstrap 
 
 <p align="center">
   <a href="https://github.com/Aydrz/karsa/releases/download/v1.0.0/karsa-promo.mp4">
-    <img src="docs/media/karsa-preview.gif" alt="Karsa 20-second promo video preview" width="100%" />
+    <img src="docs/media/karsa-preview.gif" alt="Karsa 25-second promo video preview" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <sub>20-second animated preview (800x450 GIF, 1.00 MB). Click to watch or download the 1080p HD MP4 with audio (2.07 MB): <a href="https://github.com/Aydrz/karsa/releases/download/v1.0.0/karsa-promo.mp4">Direct HD MP4</a> | <a href="docs/media/karsa-promo.mp4">Repository MP4</a>.</sub>
+  <sub>25-second animated preview (800x450 GIF, 1.52 MB). Click to watch or download the 1080p HD MP4 with audio (2.73 MB): <a href="https://github.com/Aydrz/karsa/releases/download/v1.0.0/karsa-promo.mp4">Direct HD MP4</a> | <a href="docs/media/karsa-promo.mp4">Repository MP4</a>.</sub>
 </p>
 
 ## What is included
