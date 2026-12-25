@@ -220,9 +220,16 @@ if (-not $CheckOnly -and -not $SkipCompanionCli) {
     }
     if ($cmExe) {
         $cmDir = Split-Path -Parent $cmExe
+        $npmInDir = Join-Path $cmDir "npm.cmd"
         $prevPath = $env:PATH; $env:PATH = "$cmDir;$env:PATH"
         $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-        try { & $cmExe upgrade 2>&1 | Out-Null } finally { $env:PATH = $prevPath; $ErrorActionPreference = $prevErr }
+        try {
+            if (Test-Path -LiteralPath $npmInDir) {
+                & $npmInDir install -g context-mode@latest --no-audit --no-fund 2>&1 | Out-Null
+            } else {
+                & $cmExe upgrade --yes --quiet 2>&1 | Out-Null
+            }
+        } finally { $env:PATH = $prevPath; $ErrorActionPreference = $prevErr }
         if ($LASTEXITCODE -eq 0) { Write-Host " [OK]   context-mode CLI checked/upgraded." -ForegroundColor Green }
     }
 }
