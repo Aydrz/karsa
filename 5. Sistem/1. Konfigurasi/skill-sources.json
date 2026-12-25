@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "updated": "2026-12-22",
+    "updated": "2026-12-25",
     "repos": {
         "obra/superpowers": {
             "url": "https://github.com/obra/superpowers.git",
@@ -319,10 +319,56 @@
             ],
             "author": "nothinx",
             "license": "MIT (core only; CC BY-SA corpus excluded)"
+        },
+        "juliusbrussee/caveman": {
+            "url": "https://github.com/juliusbrussee/caveman.git",
+            "branch": "HEAD",
+            "last_sha": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+            "last_checked": "2026-12-25 23:28",
+            "last_updated": "2026-12-25",
+            "update_mode": "sync_dir",
+            "skills": [
+                "caveman",
+                "caveman-compress",
+                "caveman-commit",
+                "caveman-review"
+            ],
+            "author": "Julius Brussee",
+            "license": "Apache-2.0"
+        },
+        "colbymchenry/codegraph": {
+            "url": "https://github.com/colbymchenry/codegraph.git",
+            "branch": "HEAD",
+            "last_sha": "7e146f14258673120bc8bbe4c52489c9c3fbb6c3",
+            "last_checked": "2026-12-25 23:28",
+            "last_updated": "2026-12-25",
+            "update_mode": "sync_reference",
+            "reference_source": "README.md",
+            "reference_target": "3. Referensi/codegraph.md",
+            "companion_cli": "codegraph",
+            "skills": [],
+            "author": "Colby McHenry",
+            "license": "MIT"
+        },
+        "mksglu/context-mode": {
+            "url": "https://github.com/mksglu/context-mode.git",
+            "branch": "HEAD",
+            "last_sha": "15ae6ff672e394b8cb57f59658c38f2b6f243193",
+            "last_checked": "2026-12-25 23:57",
+            "last_updated": "2026-12-25",
+            "update_mode": "sync_reference",
+            "reference_source": "install.md",
+            "reference_target": "3. Referensi/context-mode.md",
+            "companion_cli": "context-mode",
+            "skills": [],
+            "author": "Mert Koseoglu (mksglu)",
+            "license": "Elastic License 2.0 (ELv2)"
         }
     },
     "local_only_skills": [
         "ForDoc",
+        "codegraph",
+        "context-mode",
         "framer-motion-react",
         "learn",
         "malingwarna",

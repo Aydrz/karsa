@@ -1,21 +1,23 @@
 # Credits and Third-Party Skill Licenses
 
-**Karsa** clearly separates its local workspace template framework (MIT License) from **49 open-source upstream skills and 1 auto-synced reference catalog sourced from 21 GitHub repositories**.
+**Karsa** clearly separates its local workspace template framework (MIT License) from **53 open-source upstream skills and 3 auto-synced upstream references sourced from 24 GitHub repositories**.
 
-None of the third-party skills are claimed as original work of this starter kit. The `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` script downloads each skill directly from its official upstream repository so original attribution, updates, and license terms stay intact.
+None of the third-party skills or tools are claimed as original work of this starter kit. The `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` and `Update-KarsaSkills.ps1` scripts fetch upstream skills and docs directly from their official repositories so original attribution, updates, and license terms stay intact.
 
-## 1. Built-In Starter Kit Skills (6 Local Skills)
+## 1. Built-In Starter Kit Skills (8 Local & Mandatory Bridge Skills)
 
 | No | Skill | Description | License |
 | :--- | :--- | :--- | :--- |
 | 1 | `ForDoc` | Native `.docx`/`.pdf` formal and academic document engine (Category Intake Gate, 6 presets incl. `pascasarjana-b5-id` and `MONOGRAF`, 6 bundled MIT skills incl. `naskah-id` + 3-skill prose gate, zero-dep Python OOXML, 5-tier QA; standalone repo [Aydrz/ForDoc](https://github.com/Aydrz/ForDoc)). | MIT |
-| 2 | `user-profile` | Vault owner profile template populated by the AI during onboarding. | MIT |
-| 3 | `malingwarna` | Offline reference photo color analysis generating Lightroom presets (`.xmp`) and 3D LUTs (`.cube`). | MIT |
-| 4 | `learn` | Protocol for capturing durable lessons and recurring corrections into long-term Vault memory. | MIT |
-| 5 | `framer-motion-react` | SSR-safe React and Next.js animation patterns with Framer Motion. | MIT |
-| 6 | `yama` | Two-gate reality arbiter, Complexity Exorcism MVP cutter, and Devil's Pact pre-PRD/skill negotiator (`496w` hybrid core + standalone devil-judge persona + 3 references; standalone repo [Aydrz/yama](https://github.com/Aydrz/yama)). | MIT |
+| 2 | `codegraph` | Mandatory Karsa auto-use & auto-install bridge skill for **CodeGraph** semantic code knowledge graph (`colbymchenry/codegraph`, MIT, Colby McHenry). Auto-invokes `codegraph_explore` before multi-file grep/read loops and auto-installs the standalone CLI on first use. | MIT (Upstream: MIT) |
+| 3 | `context-mode` | Mandatory Karsa auto-use & auto-install bridge skill for **Context Mode** local OSS MCP sandbox (`mksglu/context-mode`, Elastic License 2.0 / ELv2, Mert Koseoglu). Keeps raw tool outputs `>= 5 KB` out of context and falls back to bounded local filtering when Node `< 24.15.0`. | MIT wrapper (Upstream: ELv2) |
+| 4 | `user-profile` | Vault owner profile template populated by the AI during onboarding. | MIT |
+| 5 | `malingwarna` | Offline reference photo color analysis generating Lightroom presets (`.xmp`) and 3D LUTs (`.cube`). | MIT |
+| 6 | `learn` | Protocol for capturing durable lessons and recurring corrections into long-term Vault memory. | MIT |
+| 7 | `framer-motion-react` | SSR-safe React and Next.js animation patterns with Framer Motion. | MIT |
+| 8 | `yama` | Two-gate reality arbiter, Complexity Exorcism MVP cutter, and Devil's Pact pre-PRD/skill negotiator (`496w` hybrid core + standalone devil-judge persona + 3 references; standalone repo [Aydrz/yama](https://github.com/Aydrz/yama)). | MIT |
 
-## 2. Full Directory of 21 Upstream Repositories (49 Skills + 1 Auto-Synced Reference)
+## 2. Full Directory of 24 Upstream Repositories (53 Skills + 3 Auto-Synced References)
 
 | No | Official GitHub Repository | Author / Maintainer | License | Installed Skills / Reference | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -40,8 +42,14 @@ None of the third-party skills are claimed as original work of this starter kit.
 | 19 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | `stop-slop` | AI writing pattern removal, active voice, and 50-point prose rubric (`>= 35/50`) |
 | 20 | [Aydrz/sakha](https://github.com/Aydrz/sakha) | Aydrz | MIT | `sakha` | Optional nameable, self-renaming AI companion skill built on a local `SOUL.md` architecture (`v0.10`) |
 | 21 | [nothinx/naskah-id](https://github.com/nothinx/naskah-id) | nothinx | MIT (core only; CC BY-SA corpus excluded) | `naskah-id` | Indonesian EYD V / KBBI academic proofreader with `periksa.py` (`--banding` fact diff) and `openalex.py` (live OpenAlex/Crossref DOI verifier) |
+| 22 | [juliusbrussee/caveman](https://github.com/juliusbrussee/caveman) | Julius Brussee | Apache-2.0 | `caveman`, `caveman-compress`, `caveman-commit`, `caveman-review` | 4 mandatory token-efficiency skills (terse execution voice, memory file compression, terse Conventional Commits, one-line PR review) auto-synced via `sync_dir` |
+| 23 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | Colby McHenry | MIT | Reference: `3. Referensi/codegraph.md` (`sync_reference`) + companion CLI `codegraph` | Local AST-parsed semantic code knowledge graph and `codegraph_explore` MCP server for 30+ languages and Antigravity/Claude/Cursor/Codex; paired with built-in mandatory skill `codegraph` |
+| 24 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | Mert Koseoglu (`mksglu`) | Elastic License 2.0 (ELv2) | Reference: `3. Referensi/context-mode.md` (`sync_reference`) + companion CLI `context-mode` | Local OSS MCP sandbox & SQLite FTS5 context-window protector (~98% raw output reduction; requires Node `>= 24.15.0`); paired with built-in mandatory skill `context-mode` |
 
-## 3. Attribution Notes
+## 3. Attribution & License Compliance Notes
 - **`heydamir/unslop` (`CC-BY-4.0`):** Created by Damir Sokolovsky (`https://x.com/heydamir`, `https://heydamir.design/unslop`). Retain original creator attribution in any copy or adaptation.
 - **`heygen-com/hyperframes` (`Apache-2.0`):** Created by HeyGen. The bootstrap script disables Git LFS (`GIT_LFS_SKIP_SMUDGE=1`) so only the lightweight 6 Core Skills folder is fetched.
-- Every user must comply with the license terms of each upstream repository listed above when using, modifying, or redistributing the corresponding skills.
+- **`colbymchenry/codegraph` (`MIT`):** Created by Colby McHenry (`https://github.com/colbymchenry/codegraph`). Karsa auto-syncs its upstream `README.md` into `3. Referensi/codegraph.md`, pairs it with the built-in `codegraph` auto-install/auto-use bridge skill, and auto-upgrades the standalone `codegraph` CLI when installed.
+- **`juliusbrussee/caveman` (`Apache-2.0`):** Created by Julius Brussee (`https://github.com/juliusbrussee/caveman`). Karsa tracks and auto-syncs the 4 core skills (`caveman`, `caveman-compress`, `caveman-commit`, `caveman-review`) directly from upstream while keeping formal code, papers, PRDs, and official documents exempt from terse compression.
+- **`mksglu/context-mode` (`Elastic License 2.0 / ELv2`):** Created by Mert Koseoglu (`https://github.com/mksglu/context-mode`). ELv2 is source-available and free for local personal/internal usage, with explicit limitations prohibiting offering the software as a hosted or managed third-party service. Karsa configures only the **Local OSS Plugin** (`npm i -g context-mode`, never `npx @context-mode/cli`) and auto-syncs `install.md` into `3. Referensi/context-mode.md`.
+- Every user must comply with the license terms of each upstream repository listed above when using, modifying, or redistributing the corresponding skills or companion tools.

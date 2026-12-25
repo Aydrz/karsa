@@ -1,21 +1,38 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-22",
-  "description": "Named skill deployment presets for Install-KarsaSkills.ps1 (inspired by central-library preset separation).",
+  "updated": "2026-12-25",
+  "description": "Named skill deployment presets for Install-KarsaSkills.ps1 (core includes mandatory CodeGraph, Context Mode, and Caveman efficiency skills).",
   "presets": {
     "core": {
-      "label": "Core Memory, Discipline & Reality Check",
+      "label": "Core Memory, Discipline, Context Efficiency & Reality Check",
       "skills": [
         "ForDoc",
         "yama",
         "sakha",
         "user-profile",
         "learn",
+        "codegraph",
+        "context-mode",
+        "caveman",
+        "caveman-compress",
+        "caveman-commit",
+        "caveman-review",
         "humanizer",
         "stop-slop",
         "antislop",
         "antislop-copywriting",
         "antislop-code"
+      ]
+    },
+    "efficiency": {
+      "label": "Mandatory Code Intelligence, Context Sandbox & Token Efficiency Suite",
+      "skills": [
+        "codegraph",
+        "context-mode",
+        "caveman",
+        "caveman-compress",
+        "caveman-commit",
+        "caveman-review"
       ]
     },
     "academic": {

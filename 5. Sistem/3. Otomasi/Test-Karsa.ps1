@@ -18,6 +18,8 @@ $required = @(
     '.gitignore',
     '.agents/global-rules/karsa-core.md',
     '.agents/skills/ForDoc/SKILL.md',
+    '.agents/skills/codegraph/SKILL.md',
+    '.agents/skills/context-mode/SKILL.md',
     '.agents/skills/user-profile/SKILL.md',
     '.agents/skills/malingwarna/SKILL.md',
     '.agents/skills/learn/SKILL.md',
@@ -29,6 +31,8 @@ $required = @(
     '4. Memori/13-jejak-capaian.md',
     '3. Referensi/kamus-karsa.md',
     '3. Referensi/katalog-skill-video.md',
+    '3. Referensi/codegraph.md',
+    '3. Referensi/context-mode.md',
     '4. Memori/02-kaidah-memori.md',
     '4. Memori/11-urutan-rujukan.md',
     '5. Sistem/1. Konfigurasi/tatanan-karsa.md',
@@ -37,7 +41,8 @@ $required = @(
     '5. Sistem/1. Konfigurasi/skill-presets.json',
     '5. Sistem/3. Otomasi/Bootstrap-Skills.ps1',
     '5. Sistem/3. Otomasi/Install-KarsaSkills.ps1',
-    '5. Sistem/3. Otomasi/Update-KarsaSkills.ps1'
+    '5. Sistem/3. Otomasi/Update-KarsaSkills.ps1',
+    '5. Sistem/3. Otomasi/Register-KarsaAutoUpdate.ps1'
 )
 
 $fails = 0

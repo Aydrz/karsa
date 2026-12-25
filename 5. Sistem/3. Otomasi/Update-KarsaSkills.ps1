@@ -3,7 +3,8 @@ param(
     [string]$VaultPath = "",
     [switch]$CheckOnly,
     [switch]$ForceSync,
-    [string]$SkillFilter = ""
+    [string]$SkillFilter = "",
+    [switch]$SkipCompanionCli
 )
 
 Set-StrictMode -Version Latest
@@ -16,6 +17,7 @@ $resolvedVault = (Resolve-Path -LiteralPath $VaultPath).Path
 $sourcesPath = Join-Path $resolvedVault "5. Sistem\1. Konfigurasi\skill-sources.json"
 $skillsRoot = Join-Path $resolvedVault ".agents\skills"
 $globalSkillsRoot = Join-Path $env:USERPROFILE ".gemini\config\skills"
+$superpowersPluginDir = Join-Path $env:USERPROFILE ".gemini\config\plugins\superpowers\skills"
 $scratchRoot = Join-Path $env:TEMP "karsa-skill-updates"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
@@ -40,10 +42,12 @@ function Invoke-GitSafe {
     param([string[]]$GitArgs)
     $prevPref = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     $prevLfs = $env:GIT_LFS_SKIP_SMUDGE; $env:GIT_LFS_SKIP_SMUDGE = '1'
+    $prevPrompt = $env:GIT_TERMINAL_PROMPT; $env:GIT_TERMINAL_PROMPT = '0'
     try {
         $out = & $gitExe @GitArgs 2>&1
         return @{ Code = $LASTEXITCODE; Output = (($out | Out-String).Trim()) }
     } finally {
+        if ($null -eq $prevPrompt) { Remove-Item Env:GIT_TERMINAL_PROMPT -ErrorAction SilentlyContinue } else { $env:GIT_TERMINAL_PROMPT = $prevPrompt }
         if ($null -eq $prevLfs) { Remove-Item Env:GIT_LFS_SKIP_SMUDGE -ErrorAction SilentlyContinue } else { $env:GIT_LFS_SKIP_SMUDGE = $prevLfs }
         $ErrorActionPreference = $prevPref
     }
@@ -76,6 +80,39 @@ foreach ($prop in $registry.repos.PSObject.Properties) {
         $entry.last_sha = $remoteSha
         $updated++
         continue
+    }
+    if ($entry.update_mode -eq "sync_reference") {
+        $refSourceRel = if ($entry.PSObject.Properties.Name -contains 'reference_source' -and $entry.reference_source) { $entry.reference_source } else { "README.md" }
+        $refTargetRel = if ($entry.PSObject.Properties.Name -contains 'reference_target' -and $entry.reference_target) { $entry.reference_target } else { "" }
+        $destFile = if ($refTargetRel) { Join-Path $resolvedVault ($refTargetRel -replace '/', '\') } else { "" }
+        $rawFetched = $false
+        if ($destFile -and (Test-Path -LiteralPath $destFile)) {
+            $shortRemote = $remoteSha.Substring(0, [Math]::Min(10, $remoteSha.Length))
+            $rawUrl = "https://raw.githubusercontent.com/$slug/$remoteSha/$($refSourceRel -replace '\\', '/')"
+            try {
+                $resp = Invoke-WebRequest -Uri $rawUrl -UseBasicParsing -TimeoutSec 25
+                $upstreamRaw = ([string]$resp.Content).TrimStart([char]0xFEFF)
+                $upstreamClean = $upstreamRaw.Replace([string][char]0x2014, ' - ').Replace([string][char]0x2013, '-').Replace('[[', '[').Replace(']]', ']')
+                $existingRaw = [System.IO.File]::ReadAllText($destFile, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+                $marker = '<!-- KARSA-AUTO-SYNC-START -->'
+                $markerIdx = $existingRaw.IndexOf($marker)
+                if ($markerIdx -ge 0) {
+                    $headerPart = $existingRaw.Substring(0, $markerIdx + $marker.Length)
+                    $headerPart = $headerPart -replace '(?m)^updated:\s*[^\r\n]+', "updated: $todayIso"
+                    $headerPart = $headerPart -replace '(?m)^(-\s+\*\*Latest Upstream Commit:\*\*\s+)[^\r\n]+', "`${1}``$shortRemote`` (auto-synced $nowIso)"
+                    $combined = $headerPart + "`n`n" + $upstreamClean.Trim() + "`n"
+                    [System.IO.File]::WriteAllText($destFile, $combined, $utf8NoBom)
+                    Write-Host "   -> Fast-synced reference note: $refTargetRel @ $shortRemote" -ForegroundColor Green
+                    $entry.last_sha = $remoteSha
+                    $entry.last_updated = $todayIso
+                    $updated++
+                    $rawFetched = $true
+                }
+            } catch {
+                Write-Host "   -> Raw fetch fallback to git clone for ${slug}: $_" -ForegroundColor DarkYellow
+            }
+        }
+        if ($rawFetched) { continue }
     }
     if (-not (Test-Path -LiteralPath $scratchRoot)) { New-Item -ItemType Directory -Path $scratchRoot -Force | Out-Null }
     $tmp = Join-Path $scratchRoot ($slug -replace '[^A-Za-z0-9_-]', '_')
@@ -135,6 +172,18 @@ foreach ($prop in $registry.repos.PSObject.Properties) {
                         if (-not (Test-Path -LiteralPath $tp)) { New-Item -ItemType Directory -Path $tp -Force | Out-Null }
                         Copy-Item -LiteralPath $f.FullName -Destination $tf -Force
                     }
+                    # Mirror updated skill into global ~/.gemini/config/skills unless owned by superpowers or Sakha
+                    $gDst = Join-Path $globalSkillsRoot $sk
+                    if ((Test-Path -LiteralPath $globalSkillsRoot) -and -not (Test-Path -LiteralPath (Join-Path $superpowersPluginDir "$sk\SKILL.md")) -and -not (Test-Path -LiteralPath (Join-Path $gDst ".sakha-managed.json"))) {
+                        if (-not (Test-Path -LiteralPath $gDst)) { New-Item -ItemType Directory -Path $gDst -Force | Out-Null }
+                        foreach ($f in (Get-ChildItem -LiteralPath $dst -Recurse -File | Where-Object { $_.Name -notin @('.DS_Store', 'Thumbs.db', 'desktop.ini') })) {
+                            $rel = $f.FullName.Substring((Get-Item -LiteralPath $dst).FullName.TrimEnd('\', '/').Length).TrimStart('\', '/')
+                            $gtf = Join-Path $gDst $rel
+                            $gtp = Split-Path -Parent $gtf
+                            if (-not (Test-Path -LiteralPath $gtp)) { New-Item -ItemType Directory -Path $gtp -Force | Out-Null }
+                            Copy-Item -LiteralPath $f.FullName -Destination $gtf -Force
+                        }
+                    }
                 }
             }
         }
@@ -149,6 +198,24 @@ foreach ($prop in $registry.repos.PSObject.Properties) {
 Remove-DirSafe -PathToRemove $scratchRoot
 $registry.updated = $todayIso
 [System.IO.File]::WriteAllText($sourcesPath, (($registry | ConvertTo-Json -Depth 8) + "`n"), $utf8NoBom)
+
+# Auto-upgrade installed companion CLIs (codegraph & context-mode)
+if (-not $CheckOnly -and -not $SkipCompanionCli) {
+    $cgCmd = Get-Command codegraph -ErrorAction SilentlyContinue
+    $cgExe = if ($cgCmd) { $cgCmd.Source } elseif (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA "codegraph\current\bin\codegraph.cmd")) { Join-Path $env:LOCALAPPDATA "codegraph\current\bin\codegraph.cmd" } else { $null }
+    if ($cgExe) {
+        $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        try { & $cgExe upgrade 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevErr }
+        if ($LASTEXITCODE -eq 0) { Write-Host " [OK]   codegraph CLI checked/upgraded." -ForegroundColor Green }
+    }
+    $cmCmd = Get-Command context-mode -ErrorAction SilentlyContinue
+    if ($cmCmd) {
+        $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        try { & $cmCmd.Source upgrade 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevErr }
+        if ($LASTEXITCODE -eq 0) { Write-Host " [OK]   context-mode CLI checked/upgraded." -ForegroundColor Green }
+    }
+}
+
 Write-Host "`nRingkasan: Dicek=$checked | Terbaru=$upToDate | Diperbarui=$updated | Gagal=$failed" -ForegroundColor Cyan
 if ($failed -gt 0) { exit 1 }
 exit 0

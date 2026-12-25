@@ -1,6 +1,9 @@
 Third-Party Notice
 
-The 61 third-party skills referenced in `5. Sistem/1. Konfigurasi/skill-sources.json`
+The 53 third-party skills, 3 auto-synced upstream references, and optional
+companion CLIs (`codegraph` [MIT] and `context-mode` [Elastic License 2.0 / ELv2])
+referenced across 24 upstream repositories in `5. Sistem/1. Konfigurasi/skill-sources.json`
 and installed via `5. Sistem/3. Otomasi/Bootstrap-Skills.ps1` remain the property
-of their respective authors and are governed by their original upstream licenses.
+of their respective authors and are governed by their original upstream licenses
+(including MIT, Apache-2.0, CC-BY-4.0, and Elastic License 2.0 / ELv2).
 See `CREDITS-AND-LICENSES.md` for full attribution and license details.

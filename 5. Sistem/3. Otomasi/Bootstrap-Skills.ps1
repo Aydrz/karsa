@@ -1,7 +1,10 @@
 [CmdletBinding()]
 param(
     [string]$VaultPath = "",
-    [switch]$SkipGlobalMirror
+    [switch]$SkipGlobalMirror,
+    [switch]$SkipCompanionCli,
+    [switch]$SkipMcpConfig,
+    [switch]$SkipAutoUpdateTask
 )
 
 Set-StrictMode -Version Latest
@@ -101,7 +104,7 @@ if (-not $SkipGlobalMirror -and -not (Test-Path -LiteralPath $globalSkillsRoot))
 }
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host " KARSA - BOOTSTRAP 49 UPSTREAM SKILLS + AUTO-SYNC REFERENCES" -ForegroundColor Cyan
+Write-Host " KARSA - BOOTSTRAP 53 UPSTREAM SKILLS + 3 AUTO-SYNC REFERENCES" -ForegroundColor Cyan
 Write-Host " Vault : $resolvedVault" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 
@@ -130,6 +133,27 @@ try {
 
         if ($entry.update_mode -eq "sync_reference") {
             Write-Host "`n[REF]   $slug -> $($entry.reference_target)..." -ForegroundColor Cyan
+            $refSourceRel = if ($entry.PSObject.Properties.Name -contains 'reference_source' -and $entry.reference_source) { $entry.reference_source } else { "README.md" }
+            $refTargetRel = if ($entry.PSObject.Properties.Name -contains 'reference_target' -and $entry.reference_target) { $entry.reference_target } else { "" }
+            $destFile = if ($refTargetRel) { Join-Path $resolvedVault ($refTargetRel -replace '/', '\') } else { "" }
+            if ($destFile -and (Test-Path -LiteralPath $destFile)) {
+                $rawUrl = "https://raw.githubusercontent.com/$slug/HEAD/$($refSourceRel -replace '\\', '/')"
+                try {
+                    $resp = Invoke-WebRequest -Uri $rawUrl -UseBasicParsing -TimeoutSec 25
+                    $upstreamRaw = ([string]$resp.Content).TrimStart([char]0xFEFF)
+                    $upstreamClean = $upstreamRaw.Replace([string][char]0x2014, ' - ').Replace([string][char]0x2013, '-').Replace('[[', '[').Replace(']]', ']')
+                    $existingRaw = [System.IO.File]::ReadAllText($destFile, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF)
+                    $marker = '<!-- KARSA-AUTO-SYNC-START -->'
+                    $markerIdx = $existingRaw.IndexOf($marker)
+                    if ($markerIdx -ge 0) {
+                        $headerPart = $existingRaw.Substring(0, $markerIdx + $marker.Length)
+                        $combined = $headerPart + "`n`n" + $upstreamClean.Trim() + "`n"
+                        [System.IO.File]::WriteAllText($destFile, $combined, $utf8NoBom)
+                        Write-Host "  [OK]   Reference fast-synced: $refTargetRel" -ForegroundColor Green
+                        continue
+                    }
+                } catch {}
+            }
         } else {
             Write-Host "`n[FETCH] $slug ($($entry.skills.Count) skill)..." -ForegroundColor Yellow
         }
@@ -197,9 +221,119 @@ try {
     Remove-DirSafe -PathToRemove $scratchRoot
 }
 
+if (-not $SkipCompanionCli) {
+    Write-Host "`n--- [Companion CLI Auto-Install: codegraph (MIT) & context-mode (ELv2)] ---" -ForegroundColor Cyan
+    $cgCmd = Get-Command codegraph -ErrorAction SilentlyContinue
+    $cgLocal = Join-Path $env:LOCALAPPDATA "codegraph\current\bin\codegraph.cmd"
+    if (-not $cgCmd -and -not (Test-Path -LiteralPath $cgLocal)) {
+        try {
+            Write-Host " [CLI] Installing codegraph standalone bundle (colbymchenry/codegraph, MIT)..." -ForegroundColor Yellow
+            $cgScript = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.ps1"
+            Invoke-Expression $cgScript
+            Write-Host " [OK]  codegraph CLI installed. Run 'codegraph install' once to connect your AI editor MCP." -ForegroundColor Green
+        } catch {
+            Write-Host " [WARN] codegraph CLI auto-install skipped (install manually or via skill codegraph): $_" -ForegroundColor DarkYellow
+        }
+    } else {
+        Write-Host " [OK]  codegraph CLI already installed." -ForegroundColor Green
+    }
+
+    $cmCmd = Get-Command context-mode -ErrorAction SilentlyContinue
+    if (-not $cmCmd) {
+        $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+        $nodeOk = $false; $nodeRaw = "none"
+        if ($nodeCmd) {
+            try {
+                $nodeRaw = (& $nodeCmd.Source -v 2>$null).Trim()
+                if ($nodeRaw -match '^v(\d+)\.(\d+)\.(\d+)') {
+                    $maj = [int]$Matches[1]; $min = [int]$Matches[2]
+                    if ($maj -gt 24 -or ($maj -eq 24 -and $min -ge 15)) { $nodeOk = $true }
+                }
+            } catch {}
+        }
+        if ($nodeOk) {
+            $npmCmd = Get-Command npm -ErrorAction SilentlyContinue
+            if ($npmCmd) {
+                Write-Host " [CLI] Installing context-mode local OSS plugin (mksglu/context-mode, ELv2)..." -ForegroundColor Yellow
+                $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+                try { & $npmCmd.Source i -g context-mode } finally { $ErrorActionPreference = $prevErr }
+                if ($LASTEXITCODE -eq 0) {
+                    Write-Host " [OK]  context-mode installed. Run 'context-mode setup' & 'context-mode doctor'." -ForegroundColor Green
+                } else {
+                    Write-Host " [WARN] context-mode npm install returned exit $LASTEXITCODE (non-fatal)." -ForegroundColor DarkYellow
+                }
+            }
+        } else {
+            Write-Host " [INFO] context-mode v2 requires Node >= 24.15.0 (detected: $nodeRaw). Fallback sandbox discipline remains active via skill context-mode." -ForegroundColor Gray
+        }
+    } else {
+        Write-Host " [OK]  context-mode CLI already installed." -ForegroundColor Green
+    }
+}
+
+if (-not $SkipMcpConfig) {
+    $mcpConfigPath = Join-Path $env:USERPROFILE ".gemini\config\mcp_config.json"
+    $mcpParent = Split-Path -Parent $mcpConfigPath
+    if (Test-Path -LiteralPath $mcpParent) {
+        $mcpObj = if (Test-Path -LiteralPath $mcpConfigPath) {
+            [System.IO.File]::ReadAllText($mcpConfigPath, [System.Text.Encoding]::UTF8).TrimStart([char]0xFEFF) | ConvertFrom-Json
+        } else {
+            [PSCustomObject]@{ mcpServers = [PSCustomObject]@{} }
+        }
+        if (-not ($mcpObj.PSObject.Properties.Name -contains 'mcpServers') -or $null -eq $mcpObj.mcpServers) {
+            $mcpObj | Add-Member -NotePropertyName 'mcpServers' -NotePropertyValue ([PSCustomObject]@{}) -Force
+        }
+        $mcpChanged = $false
+
+        $cgBin = Join-Path $env:LOCALAPPDATA "codegraph\current\bin\codegraph.cmd"
+        $cgCmdObj = Get-Command codegraph -ErrorAction SilentlyContinue
+        $cgResolved = if (Test-Path -LiteralPath $cgBin) { $cgBin } elseif ($cgCmdObj) { $cgCmdObj.Source } else { $null }
+        if ($cgResolved -and -not ($mcpObj.mcpServers.PSObject.Properties.Name -contains 'codegraph')) {
+            $mcpObj.mcpServers | Add-Member -NotePropertyName 'codegraph' -NotePropertyValue ([PSCustomObject]@{
+                command = $cgResolved
+                args    = @('serve', '--mcp')
+            }) -Force
+            $mcpChanged = $true
+            Write-Host " [MCP] Added 'codegraph' to $mcpConfigPath" -ForegroundColor Green
+        }
+
+        $nodeCmdObj = Get-Command node -ErrorAction SilentlyContinue
+        $npmCmdObj = Get-Command npm -ErrorAction SilentlyContinue
+        if ($nodeCmdObj -and $npmCmdObj -and -not ($mcpObj.mcpServers.PSObject.Properties.Name -contains 'context-mode')) {
+            try {
+                $npmPfx = (& $npmCmdObj.Source prefix -g 2>$null).Trim()
+                $cmServerJs = Join-Path $npmPfx "node_modules\context-mode\server.mjs"
+                if (Test-Path -LiteralPath $cmServerJs) {
+                    $mcpObj.mcpServers | Add-Member -NotePropertyName 'context-mode' -NotePropertyValue ([PSCustomObject]@{
+                        command = $nodeCmdObj.Source
+                        args    = @($cmServerJs)
+                    }) -Force
+                    $mcpChanged = $true
+                    Write-Host " [MCP] Added 'context-mode' to $mcpConfigPath" -ForegroundColor Green
+                }
+            } catch {}
+        }
+
+        if ($mcpChanged) {
+            [System.IO.File]::WriteAllText($mcpConfigPath, (($mcpObj | ConvertTo-Json -Depth 8) + "`n"), $utf8NoBom)
+        }
+    }
+}
+
+if (-not $SkipAutoUpdateTask) {
+    $regTaskScript = Join-Path $PSScriptRoot "Register-KarsaAutoUpdate.ps1"
+    if (Test-Path -LiteralPath $regTaskScript) {
+        try {
+            & $regTaskScript -VaultPath $resolvedVault
+        } catch {
+            Write-Host " [WARN] Auto-update Task Scheduler registration skipped: $_" -ForegroundColor DarkYellow
+        }
+    }
+}
+
 Write-Host "`n====================================================" -ForegroundColor Cyan
 Write-Host " BOOTSTRAP SELESAI: $installed dipasang | $skipped dilewati | $($failed.Count) gagal" -ForegroundColor Green
-Write-Host " Kredit penuh 21 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
+Write-Host " Kredit penuh 24 repositori upstream ada di CREDITS-AND-LICENSES.md" -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 if ($failed.Count -gt 0) { exit 1 }
 exit 0

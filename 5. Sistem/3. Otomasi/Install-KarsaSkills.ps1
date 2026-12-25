@@ -5,6 +5,7 @@ param(
     [string]$Preset = "all",
     [switch]$SafeSync,
     [switch]$Force,
+    [switch]$InstallCompanionTools,
     [switch]$Json
 )
 
@@ -148,6 +149,48 @@ foreach ($rt in $resolvedTargets) {
 $wsSkillsJson = @{ entries = @(@{ path = ".agents/skills" }) } | ConvertTo-Json -Depth 5
 [System.IO.File]::WriteAllText((Join-Path $VaultPath ".agents\skills.json"), ($wsSkillsJson + "`n"), $utf8NoBom)
 
+# 4. Optional companion CLI auto-install (codegraph MIT & context-mode ELv2)
+$companionStatus = [ordered]@{ codegraph = "absent"; context_mode = "absent" }
+$cgCmd = Get-Command codegraph -ErrorAction SilentlyContinue
+$cgLocal = Join-Path $env:LOCALAPPDATA "codegraph\current\bin\codegraph.cmd"
+if ($cgCmd -or (Test-Path -LiteralPath $cgLocal)) {
+    $companionStatus.codegraph = "installed"
+} elseif ($InstallCompanionTools) {
+    try {
+        $cgInstaller = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.ps1"
+        Invoke-Expression $cgInstaller
+        $companionStatus.codegraph = "installed"
+    } catch {
+        $companionStatus.codegraph = "install_failed"
+    }
+}
+
+$cmCmd = Get-Command context-mode -ErrorAction SilentlyContinue
+if ($cmCmd) {
+    $companionStatus.context_mode = "installed"
+} elseif ($InstallCompanionTools) {
+    $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+    $nodeOk = $false
+    if ($nodeCmd) {
+        try {
+            $nv = (& $nodeCmd.Source -v 2>$null).Trim()
+            if ($nv -match '^v(\d+)\.(\d+)\.(\d+)') {
+                if ([int]$Matches[1] -gt 24 -or ([int]$Matches[1] -eq 24 -and [int]$Matches[2] -ge 15)) { $nodeOk = $true }
+            }
+        } catch {}
+    }
+    if ($nodeOk) {
+        $npmCmd = Get-Command npm -ErrorAction SilentlyContinue
+        if ($npmCmd) {
+            $prevErr = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+            try { & $npmCmd.Source i -g context-mode 2>&1 | Out-Null } finally { $ErrorActionPreference = $prevErr }
+            if ($LASTEXITCODE -eq 0) { $companionStatus.context_mode = "installed" } else { $companionStatus.context_mode = "install_failed" }
+        }
+    } else {
+        $companionStatus.context_mode = "skipped_node_below_24_15"
+    }
+}
+
 $ok = ($conflicts.Count -eq 0)
 if ($Json) {
     $outObj = [PSCustomObject]@{
@@ -159,6 +202,7 @@ if ($Json) {
         mirrored_count = $mirroredTotal
         skipped_sakha  = $skippedSakha
         conflicts      = $conflicts
+        companion_cli  = $companionStatus
     }
     Write-Output ($outObj | ConvertTo-Json -Depth 6)
 } else {

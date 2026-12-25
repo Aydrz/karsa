@@ -3,8 +3,8 @@ title: "Master Directory - Vault Topology"
 type: system
 status: aktif
 area: sistem
-created: 2026-12-22
-updated: 2026-12-22
+created: 2026-12-26
+updated: 2026-12-26
 tags: [jenis/system, status/aktif, area/sistem]
 source_of_truth: true
 review_cycle: weekly
@@ -21,6 +21,8 @@ Peta otomatis seluruh catatan aktif Vault Karsa.
 - [[2. Kerja/README.md|README]]
 
 ## 3. Referensi
+- [[3. Referensi/codegraph.md|codegraph]]
+- [[3. Referensi/context-mode.md|context-mode]]
 - [[3. Referensi/kamus-karsa.md|kamus-karsa]]
 - [[3. Referensi/katalog-skill-video.md|katalog-skill-video]]
 
