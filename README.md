@@ -63,9 +63,10 @@ Download the release ZIP or clone this repository, run one PowerShell bootstrap 
 - **Ordered vault topology (`1..6`):** Numbered directories (`01 - AI START HERE.md`, `02 - MASTER DIRECTORY.md`, `1. Proyek/` through `6. Arsip/`) with no skipped numbers.
 - **Guided onboarding interview (`ONBOARDING-PROMPT.md`):** A single prompt where your AI asks for your background, communication style, and projects, then writes your memory files and `user-profile`.
 - **Mandatory Code Intelligence, Context Protection & Token Efficiency Suite (auto-install + auto-use + auto-update):**
-  - **`codegraph`** ([colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) by **Colby McHenry**, **MIT**): Built-in mandatory skill that auto-invokes `codegraph_explore` before multi-file grep/read loops on source repos, auto-installs the standalone CLI bundle on first use, auto-syncs upstream docs into `3. Referensi/codegraph.md`, and runs `codegraph upgrade` via `Update-KarsaSkills.ps1`.
-  - **`context-mode`** ([mksglu/context-mode](https://github.com/mksglu/context-mode) by **Mert Koseoglu**, **Elastic License 2.0 / ELv2**): Built-in mandatory skill that keeps raw command/log/web outputs `>= 5 KB` out of context via the Local OSS SQLite FTS5 MCP sandbox (auto-installs when Node `>= 24.15.0` is available, never calls `npx @context-mode/cli` hosted Gateway, falls back cleanly to local bounded filtering on older Node), auto-syncs `3. Referensi/context-mode.md`, and runs `context-mode upgrade`.
+  - **`codegraph`** ([colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) by **Colby McHenry**, **MIT**): Built-in mandatory skill that auto-invokes `codegraph_explore` before multi-file grep/read loops on source repos, auto-installs the standalone CLI bundle (`Bootstrap-Skills.ps1` or first use), auto-wires `codegraph serve --mcp` into `%USERPROFILE%\.gemini\config\mcp_config.json`, auto-syncs upstream docs into `3. Referensi/codegraph.md`, and runs `codegraph upgrade` via `Update-KarsaSkills.ps1`.
+  - **`context-mode`** ([mksglu/context-mode](https://github.com/mksglu/context-mode) by **Mert Koseoglu**, **Elastic License 2.0 / ELv2**): Built-in mandatory skill that keeps raw command/log/web outputs `>= 5 KB` out of context via the Local OSS SQLite FTS5 MCP sandbox (`server.mjs --agent gemini`, auto-installed and MCP-wired when Node `>= 24.15.0` is available, never calls `npx @context-mode/cli` hosted Gateway, falls back cleanly to local bounded filtering on older Node), auto-syncs `3. Referensi/context-mode.md`, and upgrades non-interactively via `Update-KarsaSkills.ps1`.
   - **`caveman`, `caveman-compress`, `caveman-commit`, `caveman-review`** ([juliusbrussee/caveman](https://github.com/juliusbrussee/caveman) by **Julius Brussee**, **Apache-2.0**): 4 upstream skills auto-synced via `sync_dir` and included in the `core` and `efficiency` presets for terse Conventional Commits, one-line PR reviews, memory file compression, and opt-in terse technical sessions (keeping source code, academic papers, PRDs, and official documents 100% formal).
+- **Zero-Touch Background Auto-Updates (`Register-KarsaAutoUpdate.ps1`):** `Bootstrap-Skills.ps1` automatically registers a weekly Windows Task Scheduler job (`Karsa-AutoUpdate`, Sunday `09:00`, catch-up on wake) so all 24 upstream repositories, 3 `sync_reference` docs, and installed `codegraph`/`context-mode` CLIs stay fresh automatically without slowing down chat startup.
 - **Built-in `ForDoc` skill:** Generates native `.docx` and `.pdf` academic or office documents using zero-dependency Python OOXML scripts, the Academic vs. Office Category Intake Gate, 6 presets (`A4`/`B5`/`F4`/`Letter`/`MONOGRAF`, per-chapter `eachSect` footnotes, native LOT/LOF), zero-account academic research (`naskah-id` OpenAlex/Crossref verifier + compatible with free IDE literature plugins like `Scientific Literature`), a mandatory 3-skill prose gate (`humanizer`, `antislop-copywriting`, `stop-slop`), claim-level `SOURCE_LOCK` provenance, and 5-tier QA. Standalone repository: [Aydrz/ForDoc](https://github.com/Aydrz/ForDoc).
 - **Built-in `yama` skill:** Runs two-gate reality audits (Viability Audit and Complexity Exorcism) with a standalone devil-judge persona, `Execution Freeze`, and `Scope Lock (Yama Pact)` agreements before drafting PRDs, code, or redundant skills. Standalone repository: [Aydrz/yama](https://github.com/Aydrz/yama).
 - **Tiered L0/L1/L2 boot, anti-poisoning provenance, and offer-mode handoffs:** Reads stable rules first for prompt-cache efficiency (`01 - AI START HERE.md`), blocks `tool_origin` text from entering standing rules (`02-kaidah-memori.md`), and uses structured `open`/`claimed`/`closed` cross-agent handoff envelopes (`06-konteks-kini.md`) so unrelated sessions never silently consume a pending baton.
@@ -99,16 +100,16 @@ git clone https://github.com/Aydrz/karsa.git "My-Karsa-Vault"
 cd "My-Karsa-Vault"
 ```
 
-### 2. Install the 53 upstream skills, 3 auto-synced references, companion CLIs, and global rules
+### 2. Install the 53 upstream skills, 3 auto-synced references, MCP servers, Task Scheduler, and global rules
 
-Run both scripts once in PowerShell (requires Git):
+Run both scripts once in PowerShell (requires Git; Node.js `24.15.0+` recommended for local `context-mode` MCP):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Bootstrap-Skills.ps1"
 powershell -ExecutionPolicy Bypass -File ".\5. Sistem\3. Otomasi\Install-KarsaSkills.ps1"
 ```
 
-Prerequisites, companion CLI notes (`codegraph` standalone bundle & `context-mode` Node `>= 24.15.0`), update schedules, and troubleshooting live in [INSTALL.md](INSTALL.md).
+Restart your AI IDE once after running `Bootstrap-Skills.ps1` so the auto-wired `codegraph` and `context-mode` MCP servers load on every chat. Prerequisites, optional skip flags (`-SkipCompanionCli`, `-SkipMcpConfig`, `-SkipAutoUpdateTask`), update schedules, and troubleshooting live in [INSTALL.md](INSTALL.md).
 
 ### 3. Run the AI onboarding interview
 

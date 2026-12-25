@@ -4,7 +4,7 @@ type: memory
 status: aktif
 area: sistem
 created: 2026-12-10
-updated: 2026-12-22
+updated: 2026-12-26
 tags: [jenis/memory, area/sistem, topik/session-log]
 source_of_truth: true
 review_cycle: on-change
@@ -15,6 +15,9 @@ review_cycle: on-change
 > Menyimpan maksimal 5-6 sesi terbaru. Jalankan `Trim-SessionLog.ps1` untuk memindahkan sesi lama ke [[6. Arsip/1. Sesi Lama/session-log-archive]].
 
 ## Riwayat Sesi AI Aktif
+
+## SES-2026-12-26-MANDATORY-CODEGRAPH-CONTEXT-MODE-CAVEMAN-AUTOUPDATE-M006
+2026-12-26: Mengintegrasikan 3 repositori efisiensi kode dan konteks berkredit penuh sebagai skill wajib auto-install, auto-pakai, & auto-update (`61` skill aktif: `8` lokal/jembatan + `53` upstream + `3` `sync_reference` di `24` repo GitHub, `5` preset incl. `core` & `efficiency`): `colbymchenry/codegraph` (MIT, skill wajib `codegraph` + `3. Referensi/codegraph.md` + auto-install/upgrade CLI & MCP `codegraph serve --mcp`), `mksglu/context-mode` (Elastic License 2.0 / ELv2, skill wajib `context-mode` + `3. Referensi/context-mode.md` + auto-wiring MCP `--agent gemini` & upgrade non-interaktif Node `>= 24.15.0`, melarang `npx @context-mode/cli`), dan `juliusbrussee/caveman` (Apache-2.0, 4 skill `sync_dir`: `caveman`, `caveman-compress`, `caveman-commit`, `caveman-review`); menambahkan `Register-KarsaAutoUpdate.ps1` (Windows Task Scheduler mingguan/harian `Karsa-AutoUpdate`), fast raw-fetch `sync_reference`, menyelaraskan seluruh SHA 24 repo, memperbarui `CREDITS-AND-LICENSES.md`, `NOTICE`, `README.md`, `INSTALL.md`, SOP, glosarium, serta `Karsa-v1.0.0-Starter.zip` (`Test-Karsa.ps1` `38/38` & `Audit-Karsa.ps1` `Exit Code 0`, `0` kebocoran PII).
 
 ## SES-2026-12-22-LEAN-CURATION-SYNC-REFERENCE-AND-PROMO-M005
 2026-12-22: Merampingkan daftar skill starter dari 67 ke 55 skill terkurasi bebas bloat (`6` lokal + `49` upstream dari `21` repo GitHub, membuang duplikat & skill eksperimental tak terpakai), menambahkan `update_mode: "sync_reference"` pada `Update-KarsaSkills.ps1` dan `Bootstrap-Skills.ps1` untuk menyinkronkan katalog 600+ repo video (`zhuyansen/awesome-claude-video-skills`) ke catatan referensi ringan `3. Referensi/katalog-skill-video.md`, menyelaraskan `skill-presets.json`, `CREDITS-AND-LICENSES.md`, `INSTALL.md`, `08-pustaka-skill.md`, dan `README.md`, serta memutakhirkan video promo HyperFrames 1080p30 + GIF (`Test-Karsa.ps1` & `Audit-Karsa.ps1` `Exit Code 0`).
