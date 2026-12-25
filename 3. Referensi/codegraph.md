@@ -4,7 +4,7 @@ type: reference
 status: aktif
 area: referensi
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [jenis/reference, topik/codegraph, topik/mcp, topik/skills]
 aliases: [codegraph-reference, colbymchenry-codegraph]
 source_of_truth: false
@@ -17,7 +17,7 @@ review_cycle: monthly
 - **Author & License:** Colby McHenry | **MIT License**
 - **Mandatory Companion Skill:** `.agents/skills/codegraph/SKILL.md` (auto-used before multi-file grep/read loops on source codebases and auto-installs the standalone CLI on first use).
 - **Sync Mode:** `sync_reference` via `5. Sistem/3. Otomasi/Update-KarsaSkills.ps1` and `Bootstrap-Skills.ps1` (also runs `codegraph upgrade` automatically when installed locally).
-- **Latest Upstream Commit:** `7e146f1425` (auto-synced 2026-12-25 23:56)
+- **Latest Upstream Commit:** `839577cc72` (auto-synced 2026-12-26 01:04)
 
 <!-- KARSA-AUTO-SYNC-START -->
 

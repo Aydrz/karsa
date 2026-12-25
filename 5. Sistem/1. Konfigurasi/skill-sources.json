@@ -256,8 +256,8 @@
         "heygen-com/hyperframes": {
             "url": "https://github.com/heygen-com/hyperframes.git",
             "branch": "HEAD",
-            "last_sha": "a85f1e62aee425559bda9077a8e794b29d15270f",
-            "last_checked": "2026-12-26 00:22",
+            "last_sha": "a33619358c7f7e51b64cc639a729644bf75027cb",
+            "last_checked": "2026-12-26 00:53",
             "last_updated": "2026-12-26",
             "update_mode": "sync_dir",
             "skills": [
@@ -339,9 +339,9 @@
         "colbymchenry/codegraph": {
             "url": "https://github.com/colbymchenry/codegraph.git",
             "branch": "HEAD",
-            "last_sha": "7e146f14258673120bc8bbe4c52489c9c3fbb6c3",
-            "last_checked": "2026-12-26 00:22",
-            "last_updated": "2026-12-25",
+            "last_sha": "839577cc72e6166a0ca7f6b5440a68c6edfc4bb6",
+            "last_checked": "2026-12-26 00:53",
+            "last_updated": "2026-12-26",
             "update_mode": "sync_reference",
             "reference_source": "README.md",
             "reference_target": "3. Referensi/codegraph.md",
